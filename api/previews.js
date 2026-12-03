@@ -52,3 +52,4 @@ module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', incomplete ? 'public, s-maxage=120' : 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
   res.status(200).send(JSON.stringify({ incomplete, artists: out }));
 }
+module.exports.find = find; module.exports.ART = ART;
