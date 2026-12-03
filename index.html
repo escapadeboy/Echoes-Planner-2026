@@ -116,6 +116,26 @@ details.more>div,details.filt>div{padding:0 14px 14px}
 .toprow{display:grid;gap:6px;margin-top:8px}
 .toprow div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
 .sync{font-size:13px;color:var(--mist)}
+/* music preview */
+.acts{display:flex;align-items:center;flex:none}
+.pr{grid-template-columns:54px minmax(0,1fr) auto}
+.set .pv{position:absolute;right:6px;bottom:6px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(7,31,29,.55);color:var(--ink);border:1px solid rgba(239,232,214,.35);z-index:2}
+.set.on .pv{background:rgba(10,31,29,.2);color:#0a1f1d;border-color:rgba(10,31,29,.4)}
+.set .pv.on{background:var(--river);color:#0a1f1d;border-color:var(--river)}
+.pvb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(95,198,232,.55);background:rgba(95,198,232,.08);color:var(--river);font-size:13px;margin-right:6px}
+.pvb.on{background:var(--river);color:#0a1f1d}
+a.ig{display:inline-block;margin-left:8px;color:var(--mist);font-size:12.5px;text-decoration:underline;text-underline-offset:2px;padding:4px 0}
+.player{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(94vw,560px);z-index:40;background:#0b3a44;border:1px solid rgba(95,198,232,.45);border-radius:18px;padding:10px 12px 0;box-shadow:0 12px 40px rgba(0,0,0,.45);overflow:hidden}
+.pbar{display:flex;align-items:center;gap:10px}
+.pbars{display:flex;gap:2px;align-items:flex-end;height:30px;width:40px;flex:none}.pbars i{flex:1;background:var(--neon);border-radius:2px;height:20%;transition:height .08s linear}
+.pinfo{flex:1;display:grid;line-height:1.25}.pinfo strong{font-size:15px}.pinfo span{font-size:13px;color:var(--mist);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--neon);color:#0a1f1d;font-weight:700;flex:none}.pbtn.x{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.plinks{display:flex;flex-wrap:wrap;gap:4px 14px;padding:6px 0 8px 50px;font-size:13px}.plinks a,.plinks .lnk{color:var(--cs);font-weight:700;min-height:32px;display:inline-flex;align-items:center;padding:0;font-size:13px}
+.spf{display:block;width:100%;border-radius:12px;margin:0 0 8px}
+.pprog{height:3px;margin:0 -12px;background:rgba(255,255,255,.08)}.pprog i{display:block;height:100%;width:0;background:var(--river)}
+body.playing{padding-bottom:150px}body.playing .toast{bottom:150px}
+body.viz .wave i{animation:none;transition:height .08s linear}
+@media(max-width:760px){.player{bottom:82px}body.playing{padding-bottom:230px}body.playing .toast{bottom:230px}}
 /* group flow v2 */
 .gcard{margin-top:18px;border:1px solid rgba(143,211,255,.35);border-radius:16px;padding:14px 16px;background:linear-gradient(150deg,rgba(143,211,255,.1),rgba(6,31,29,.5) 60%);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .gcard h2{margin:0;font-size:24px}.gcard h2 span{color:var(--cs)}
@@ -315,6 +335,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 </footer>
 </div>
 <div id="sheetwrap"><div class="back" id="back"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" id="sheet"></div></div>
+<div class="player" id="player" hidden role="region" aria-label="Music preview"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="/vendor/supabase.js"></script>
@@ -507,14 +528,14 @@ function grid(){
   let hours='',lines='';for(let h=14;h<=22;h++){hours+=`<span style="top:${y(h*60)}px">${h>12?h-12:h}${h<12?'am':'pm'}</span>`;lines+=`<div class="hl" style="top:${y(h*60)+44}px"></div>`}
   const cols=SK.map(k=>{const L=SETS.filter(s=>s.day===S.day&&s.st===k);
     return `<div class="col" style="--h:${H}px">${L.map(s=>{const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-      return `<button class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" data-set="${s.i}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}">${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}</span><span class="a">${esc(s.artist)}</span><span class="gq">${esc(genreOf(s.i))}</span>${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</button>`}).join('')}</div>`}).join('');
+      return `<button class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" data-set="${s.i}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}">${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}</span><span class="a">${esc(s.artist)}</span><span class="pv" data-play="${s.i}" role="button" aria-label="Play a preview of ${esc(s.artist)}">▶</span><span class="gq">${esc(genreOf(s.i))}</span>${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</button>`}).join('')}</div>`}).join('');
   const gs=GS[S.day].map((g,j,a)=>{const same=a.filter((o,k)=>k<j&&o[0]===g[0]).length;return `<div class="gsitem" style="top:${y(mins(g[0]))+same*34}px"><b>${fmtS(mins(g[0]))}</b> ${esc(g[1])}<br><span class="muted">${esc(g[2])}</span></div>`}).join('');
   const n=istNow(),fd=festDay(n),nl=fd===S.day&&n.m>t0&&n.m<t1?`<div class="nowline" style="top:${y(n.m)+44}px"></div>`:'';
   return `<p class="swipe small muted">Swipe sideways for all stages →</p><div class="scrollwrap"><div class="scroll"><div class="tl"><div></div>${SK.map(k=>`<div class="colh" style="--c:${STAGES[k].c}">${STAGES[k].n}</div>`).join('')}<div class="colh" style="--c:var(--gs)">Greener Side</div>
    <div class="hours" style="--h:${H}px">${hours}</div>${cols}<div class="col" style="--h:${H}px">${gs}</div>${lines}${nl}</div></div></div>`;
 }
 function liRow(s){const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><button style="all:unset;cursor:pointer" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="genre">${esc(genreOf(s.i))}</div><div class="meta"><span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button><button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div>`}
+  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><button style="all:unset;cursor:pointer" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="genre">${esc(genreOf(s.i))}</div><div class="meta"><span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button><div class="acts">${pvBtn(s)}<button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div></div>`}
 function list(){const L=SETS.filter(s=>s.day===S.day&&visible(s)).sort((a,b)=>a.start-b.start||SK.indexOf(a.st)-SK.indexOf(b.st));
   return L.length?`<div class="list">${L.map(liRow).join('')}</div>`:'<p class="empty">No sets match these filters.</p>'}
 
@@ -587,7 +608,7 @@ function vPlan(){
   const days=['sat','sun'].map(d=>{const L=all.filter(s=>s.day===d).sort((a,b)=>a.start-b.start);
     let body='';L.forEach((s,j)=>{const prev=L[j-1];if(prev&&s.start-prev.end>=45)body+=`<div class="gapr">${fmtS(prev.end)}–${fmtS(s.start)} · free time</div>`;
       if(prev&&prev.st!==s.st)body+=`<div class="walk">↓ about ${walk(prev.st,s.st)} min walk to ${STAGES[s.st].n}</div>`;
-      body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${flag(s,'nowalk')}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}</span></span><button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></div>`});
+      body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${flag(s,'nowalk')}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}${igLinks(s)}</span></span><span class="acts">${pvBtn(s)}<button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></span></div>`});
     if(S.pview==='river'&&L.length)body=riverDay(L);
     return `<div class="pday ${S.day===d?'act':''}"><h3 class="disp">${d==='sat'?'Saturday':'Sunday'} <span>${d==='sat'?'Dec 5':'Dec 6'}</span></h3>${body||`<p class="empty">Nothing picked for ${d==='sat'?'Saturday':'Sunday'} yet. <button class="lnk" data-act="tosched">Add from schedule</button></p>`}</div>`}).join('');
   const code=encode([...S.picks]);
@@ -619,7 +640,72 @@ const ICONS={
  access:'<circle cx=".3" cy="-3" r=".85" fill="#0a1f1d"/><path d="M.2 -1.6v2.3h2l.9 2M-.6 -.3a2.3 2.3 0 1 0 2.8 3" fill="none" stroke="#0a1f1d" stroke-width=".8" stroke-linecap="round"/>',
  smoke:'<rect x="-3.6" y="-.2" width="5.8" height="1.8" fill="#0a1f1d"/><path d="M3 -.2v1.8M2.6 -1.6c.8-.8-.4-1.4.4-2.2" stroke="#0a1f1d" stroke-width=".6" fill="none"/>',
  chill:'<path d="M-3 -.2v2.8M3 -.2v2.8M-3 1h6M-2.2 1V-1.8a.8.8 0 0 1 .8-.8h2.8a.8.8 0 0 1 .8.8V1" fill="none" stroke="#0a1f1d" stroke-width=".8" stroke-linecap="round"/>'};
+/* Artist links. am = Apple Music artist ID (exact match); q = name to match exactly in Apple's catalogue; sp = Spotify artist ID; ig = Instagram handles */
+const ART={'Sulk Station':{ig:['sulkstation'],q:'Sulk Station'},'Hashbass':{ig:['hashbass'],q:'Hashbass'},
+ 'When Chai Met Toast':{ig:['whenchaimettoast'],am:1202624284,sp:'04hYGGSjYtLekuuJXEGrIl'},'Thievery Corporation':{ig:['thieverycorporation'],am:2726532},
+ 'Akashalive':{ig:['akashalivemusic'],q:'Akashalive'},'Ulloo':{ig:['ulloo.who'],q:'Ulloo'},'HENGE':{ig:['henge_cosmicdross'],am:305386231},
+ 'Parra for Cuva':{ig:['parra_for_cuva'],am:643936015},'Priyansha':{ig:['priyanshamishra'],q:'Priyansha Mishra'},'Kamari':{ig:['kamari.sound']},
+ 'Film':{ig:['film011']},'Rafiki':{ig:['rafikisounds']},'Sweely':{ig:['sweely_music'],am:1044310328},'Hearthug':{ig:['hearthug_'],q:'Hearthug'},
+ 'Amit Nadig presents Amitharanga':{ig:['amith_nadig'],q:'Amith Nadig'},'Two Eyed Wizard':{ig:['twoeyedwizard'],q:'Two Eyed Wizard'},
+ 'Notep':{ig:['notep'],q:'NOTEP'},'Alboe':{ig:['iamalboe'],q:'Alboe'},'Monophonik':{ig:['monophonikmusic'],q:'Monophonik'},
+ 'Lubiana':{ig:['lubiana_k'],q:'Lubiana'},'Curtain Blue':{ig:['curtainblue'],q:'Curtain Blue'},"Cosmo's Midnight":{ig:['cosmos_midnight'],am:634557076},
+ 'MEUTE':{ig:['meute_official'],am:1074700244},'Tamil Jazz Collective':{ig:['tamiljazzcollective'],q:'Tamil Jazz Collective'},
+ 'Yussef Dayes':{ig:['yussefdayes'],am:1147722309},'Weval':{ig:['weval_'],am:606587384},'Santana':{ig:['santana_lambert_'],q:'Santana Lambert'},
+ 'Answer':{ig:['answermusic']},'Fish56Octagon':{ig:['fish56octagon'],q:'Fish56Octagon'},
+ 'Anyasa B2B Arjun Vagale presents Housewerk':{ig:['anyasamusic','arjunvagale'],q:'Arjun Vagale'},'Joris Voorn':{ig:['jorisvoorn'],am:121949655},
+ 'Sakré':{ig:['sakremusic'],q:'Sakré'},'GNDHI':{ig:[],q:'GNDHI'},'SYEYL':{ig:['syeylmusic'],q:'SYEYL'}};
+const artOf=s=>ART[s.artist]||(s.artist.startsWith('Sound Therapy')?{ig:['sound.therapy_goa','calmchor','lifeenjoyersclub','elvislobogoa','ranjitarapurakal']}:{ig:[]});
+const igLinks=(s,cls='ig')=>artOf(s).ig.map(h=>`<a class="${cls}" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener" aria-label="${esc(s.artist)} on Instagram: @${h}">@${esc(h)}</a>`).join('');
+const pvBtn=s=>`<button class="pvb" data-play="${s.i}" aria-label="Play a preview of ${esc(s.artist)}">${P.cur===s.i&&P.playing?'❚❚':'▶'}</button>`;
+const P={cur:null,playing:false,res:null,state:'',cache:{},ctx:null,an:null,a1:null,a2:null,fake:false,raf:0,sp:false};
+function jsonp(url){return new Promise((res,rej)=>{const cb='ep26cb'+Math.random().toString(36).slice(2),sc=document.createElement('script');
+ const done=()=>{clearTimeout(t);delete window[cb];sc.remove()},t=setTimeout(()=>{done();rej('timeout')},9000);
+ window[cb]=d=>{done();res(d)};sc.onerror=()=>{done();rej('error')};sc.src=url+'&callback='+cb;document.head.appendChild(sc)})}
+const norm=x=>(x||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+async function findPreview(s){const a=artOf(s),key=s.artist;if(key in P.cache)return P.cache[key];if(!a.am&&!a.q)return P.cache[key]=null;let r=null;
+ try{for(const c of ['IN','US']){
+   if(a.am){const d=await jsonp(`https://itunes.apple.com/lookup?id=${a.am}&entity=song&limit=15&country=${c}`);r=(d.results||[]).find(x=>x.wrapperType==='track'&&x.previewUrl)}
+   else{const d=await jsonp(`https://itunes.apple.com/search?term=${encodeURIComponent(a.q)}&entity=song&attribute=artistTerm&limit=50&country=${c}`),w=norm(a.q);
+     r=(d.results||[]).find(x=>x.previewUrl&&String(x.artistName).split(/\s*(?:,|&|\bx\b|\bfeat\.?|\bft\.?)\s*/i).some(p=>norm(p)===w))}
+   if(r)break}
+ }catch(e){return undefined}
+ return P.cache[key]=r||null}
+const WAVE0=[];
+function bars(){return [...document.querySelectorAll('#wave i,#pbars i')]}
+function vizLoop(){cancelAnimationFrame(P.raf);const b=bars();if(!P.playing){b.forEach((el,i)=>{el.style.height=el.parentNode.id==='wave'?WAVE0[i]:'20%'});document.body.classList.remove('viz');return}
+ document.body.classList.add('viz');let data=null;if(P.an&&!P.fake){data=new Uint8Array(P.an.frequencyBinCount)}
+ const tick=t=>{if(!P.playing)return vizLoop();if(data)P.an.getByteFrequencyData(data);
+  bars().forEach((el,i,arr)=>{const n=el.parentNode.id==='wave'?26:9,j=el.parentNode.id==='wave'?i:i-(arr.length-9);let v;
+   if(data){const bin=Math.floor(1+Math.pow((j%n)/n,1.7)*48);v=data[bin]/255}else v=.35+.3*Math.sin(t/180+j*1.3)*Math.sin(t/470+j*.7)+.2*Math.random();
+   el.style.height=Math.max(8,Math.min(100,v*100))+'%'});P.raf=requestAnimationFrame(tick)};P.raf=requestAnimationFrame(tick)}
+function audioFor(url){if(!P.a1){P.a1=new Audio();P.a1.crossOrigin='anonymous';P.a2=new Audio();
+  [P.a1,P.a2].forEach(a=>{a.addEventListener('ended',()=>{P.playing=false;paintPlayer();refreshPv();vizLoop()});a.addEventListener('timeupdate',()=>{const f=$('#pprog');if(f&&a.duration)f.style.width=(a.currentTime/a.duration*100)+'%'})});
+  P.a1.addEventListener('error',()=>{if(P.fake||!P.a1.src)return;P.fake=true;P.a2.src=P.a1.src;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{})})}
+ try{if(!P.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC){P.ctx=new AC();const src=P.ctx.createMediaElementSource(P.a1);P.an=P.ctx.createAnalyser();P.an.fftSize=256;src.connect(P.an);P.an.connect(P.ctx.destination)}}if(P.ctx&&P.ctx.state==='suspended')P.ctx.resume()}catch(e){}
+ P.fake=false;P.a2.pause();P.a1.src=url;return P.a1}
+function stopAudio(){[P.a1,P.a2].forEach(a=>{if(a)a.pause()});P.playing=false;vizLoop()}
+async function playSet(i){const s=SETS[i];
+ if(P.cur===i&&P.res){const a=P.fake?P.a2:P.a1;if(P.playing){a.pause();P.playing=false}else{a.play().catch(()=>{});P.playing=true;P.sp=false}paintPlayer();refreshPv();vizLoop();return}
+ stopAudio();P.cur=i;P.res=null;P.sp=false;P.state='loading';document.body.classList.add('playing');paintPlayer();refreshPv();
+ const r=await findPreview(s);if(P.cur!==i)return;
+ if(r===undefined){P.state='error';paintPlayer();return}if(!r){P.state='none';paintPlayer();return}
+ P.res=r;P.state='ok';const a=audioFor(r.previewUrl);try{await a.play();P.playing=true}catch(e){P.playing=false}
+ paintPlayer();refreshPv();vizLoop();ensureUser().then(()=>logE('preview',i))}
+function closePlayer(){stopAudio();P.cur=null;P.res=null;P.sp=false;document.body.classList.remove('playing');paintPlayer();refreshPv()}
+function refreshPv(){document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);if(b.tagName==='BUTTON')b.textContent=on?'❚❚':'▶';else b.textContent=on?'❚❚':'▶'})}
+function paintPlayer(){const el=$('#player');if(P.cur===null){el.hidden=true;el.innerHTML='';return}const s=SETS[P.cur],a=artOf(s),r=P.res;el.hidden=false;
+ const st={loading:'Finding a preview…',none:'No preview on Apple Music. Try Spotify or Instagram.',error:"Couldn't load a preview. Check your connection."}[P.state];
+ const spUrl=a.sp?`https://open.spotify.com/artist/${a.sp}`:`https://open.spotify.com/search/${encodeURIComponent((a.q||s.artist))}`;
+ el.innerHTML=`<div class="pbar"><div class="pbars" id="pbars" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+  <div class="pinfo"><strong>${esc(s.artist)}</strong><span>${r?`${esc(r.trackName)} · 30-sec preview`:st}</span></div>
+  ${r?`<button class="pbtn" data-play="${s.i}" aria-label="${P.playing?'Pause':'Play'}">${P.playing?'❚❚':'▶'}</button>`:''}
+  <button class="pbtn x" data-act="pclose" aria-label="Close player">✕</button></div>
+  <div class="plinks">${r?`<a href="${esc(r.trackViewUrl)}" target="_blank" rel="noopener">Apple Music ↗</a>`:''}${a.sp?`<button class="lnk" data-act="pspot">${P.sp?'Hide Spotify':'Play on Spotify'}</button>`:`<a href="${spUrl}" target="_blank" rel="noopener">Spotify ↗</a>`}${igLinks(s,'')}</div>
+  ${P.sp&&a.sp?`<iframe class="spf" title="${esc(s.artist)} on Spotify" src="https://open.spotify.com/embed/artist/${a.sp}?utm_source=generator&theme=0" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`:''}
+  <div class="pprog"><i id="pprog"></i></div>`;
+ if(P.playing)vizLoop()}
 const UNIT_PER_MIN=31;
+window.__ep=()=>({P,S});
 function mapView(){return S.mapView||[0,0,400,300]}
 function nearest(k,kind){const [x,y]=STGXY[k];let best=null;PLACES.forEach((p,i)=>{if(p[0]!==kind)return;const d=Math.hypot(p[2]-x,p[3]-y);if(!best||d<best.d)best={i,d,p}});if(!best)return null;best.min=Math.max(1,Math.round(best.d/UNIT_PER_MIN));return best}
 function liveInfo(){const n=istNow(),fd=festDay(n);if(!fd)return{live:{},route:null};const live={};SETS.forEach(x=>{if(x.day===fd&&x.start<=n.m&&n.m<x.end)live[x.st]=x});
@@ -628,7 +714,7 @@ function liveInfo(){const n=istNow(),fd=festDay(n);if(!fd)return{live:{},route:n
 function stageCard(k){const picked=SETS.filter(x=>x.day===S.day&&x.st===k).sort((a,b)=>a.start-b.start),n=istNow(),fd=festDay(n);
  const nb=['toilets','water'].map(kind=>{const r=nearest(k,kind);return r?`<button class="chip" data-near="${r.i}"><span class="dot" style="--c:${LAYERS[kind].c}"></span>Nearest ${kind==='water'?'water':'toilets'} · about ${r.min} min</button>`:''}).join('');
  return `<div class="planhead"><h3 class="disp" style="margin:0;font-size:24px;color:${STAGES[k].c}">${STAGES[k].n}</h3><span class="small muted">${S.day==='sat'?'Saturday':'Sunday'}</span></div>
-   ${picked.map(x=>{const now=fd===x.day&&n.m>=x.start&&n.m<x.end;return `<div class="pr"><span class="tm">${fmtS(x.start)}</span><span><strong>${esc(x.artist)}</strong>${now?' <span class="going">on now</span>':''}<span class="sub">${esc(genreOf(x.i))}</span></span><button class="rm" data-tog="${x.i}" aria-pressed="${S.picks.has(x.i)}" aria-label="${S.picks.has(x.i)?'Remove':'Add'} ${esc(x.artist)}" style="${S.picks.has(x.i)?'background:var(--neon);color:#0a1f1d;border-color:var(--neon)':''}">${S.picks.has(x.i)?'✓':'+'}</button></div>`}).join('')}
+   ${picked.map(x=>{const now=fd===x.day&&n.m>=x.start&&n.m<x.end;return `<div class="pr"><span class="tm">${fmtS(x.start)}</span><span><strong>${esc(x.artist)}</strong>${now?' <span class="going">on now</span>':''}<span class="sub">${esc(genreOf(x.i))}${igLinks(x)}</span></span><span class="acts">${pvBtn(x)}<button class="rm" data-tog="${x.i}" aria-pressed="${S.picks.has(x.i)}" aria-label="${S.picks.has(x.i)?'Remove':'Add'} ${esc(x.artist)}" style="${S.picks.has(x.i)?'background:var(--neon);color:#0a1f1d;border-color:var(--neon)':''}">${S.picks.has(x.i)?'✓':'+'}</button></span></div>`}).join('')}
    <div class="layers" style="margin-top:10px">${nb}</div>
    <div class="walktbl">${SK.filter(o=>o!==k).map(o=>`<span>About ${walk(k,o)} min to ${STAGES[o].n}</span>`).join('')}</div>`}
 const isPhone=()=>window.innerWidth<760;
@@ -699,7 +785,7 @@ const toSched=()=>{const el=document.getElementById('sched');if(el)el.scrollInto
 function render(){const v=route();const sc=document.getElementById('sched'),before=sc?sc.getBoundingClientRect().top:null;$('#main').innerHTML=VIEWS[v]();
  const sc2=document.getElementById('sched');if(before!==null&&sc2&&before<window.innerHeight*.6){window.scrollBy(0,sc2.getBoundingClientRect().top-before)}
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('#cnt').textContent=S.picks.size;strip();youChip();persist();const ss=$('#stsheet');if(ss&&S.mapStage)ss.innerHTML=stageCard(S.mapStage)}
+ $('#cnt').textContent=S.picks.size;strip();youChip();persist();refreshPv();const ss=$('#stsheet');if(ss&&S.mapStage)ss.innerHTML=stageCard(S.mapStage)}
 function rerenderSV(){const sv=$('#sv');if(sv)sv.innerHTML=S.view==='grid'?grid():list()}
 
 function toggle(i){i=+i;const s=SETS[i];
@@ -727,6 +813,9 @@ async function ics(){
 }
 
 document.addEventListener('click',e=>{
+ const pq=e.target.closest('[data-play]');if(pq){e.preventDefault();e.stopPropagation();playSet(+pq.dataset.play);return}
+ if(e.target.closest('a.ig')){e.stopPropagation();return}
+ const pa=e.target.closest('[data-act=pclose],[data-act=pspot]');if(pa){if(pa.dataset.act==='pclose')closePlayer();else{P.sp=!P.sp;if(P.sp){stopAudio();refreshPv()}paintPlayer()}return}
  const ms=e.target.closest('[data-mst]');if(ms){if(mapMoved)return;const k=ms.dataset.mst;if(isPhone()){S.mapStage=k;render();stageSheet(k)}else{S.mapStage=S.mapStage===k?null:k;render()}return}
  const ic=e.target.closest('[data-ico]');if(ic){if(mapMoved)return;const p=PLACES[+ic.dataset.ico];S.hl=+ic.dataset.ico;render();toast(p[1]);return}
  const nr=e.target.closest('[data-near]');if(nr){const i=+nr.dataset.near,p=PLACES[i];S.layers.add(p[0]);S.hl=i;S.mapView=clampV([p[2]-80,p[3]-60,160,120]);closeSheet();render();const m=$('#vmap');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});return}
@@ -794,6 +883,7 @@ document.addEventListener('input',e=>{const cb=e.target.dataset&&e.target.datase
 document.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k!==undefined){S.checks[k]=e.target.checked;render()}});
 window.addEventListener('hashchange',()=>{closeSheet();render();if(location.hash==='#schedule')toSched();else window.scrollTo(0,0)});
 $('#wave').innerHTML=Array.from({length:26},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*80}%;animation-delay:${(i%7)*.12}s"></i>`).join('');
+document.querySelectorAll('#wave i').forEach(el=>WAVE0.push(el.style.height));
 const qs=new URLSearchParams(location.search);
 {const fd0=festDay(istNow());if(fd0)S.day=fd0}
 if(qs.get('p')){const ids=decode(qs.get('p'));if(ids){S.friend=new Set(ids);S.open.more=true;setTimeout(()=>toast("A friend's plan is loaded. Their picks show as F marks."),400)}}

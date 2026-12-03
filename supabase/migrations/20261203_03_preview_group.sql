@@ -7,3 +7,8 @@ as $$
 $$;
 revoke all on function public.preview_group(text) from public;
 grant execute on function public.preview_group(text) to anon, authenticated;
+
+-- allow logging music previews
+alter table public.usage_events drop constraint if exists usage_events_event_check;
+alter table public.usage_events add constraint usage_events_event_check
+  check (event in ('visit','add','remove','preset','share','compare','calendar','group_create','group_join','preview'));
