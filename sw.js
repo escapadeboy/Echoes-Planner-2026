@@ -1,5 +1,5 @@
 // Echoes Planner '26 service worker: keeps the app usable with weak or no signal.
-const V = 'ep26-v7';
+const V = 'ep26-v8';
 const CORE = ['/', '/index.html', '/vendor/supabase.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

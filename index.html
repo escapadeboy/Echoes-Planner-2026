@@ -427,6 +427,61 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 .ckdel{all:unset;flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:22px;line-height:1;color:var(--mist);cursor:pointer}
 .ckdel:hover,.ckdel:focus-visible{background:rgba(255,255,255,.08);color:#fff;outline:2px solid var(--neon);outline-offset:-2px}
 .ckadd{display:flex;gap:8px;margin-top:12px}.ckadd input{flex:1;min-width:0}.ckadd .btn{flex:none}
+
+/* ===== Discover ===== */
+#disc{display:none;position:fixed;inset:0;z-index:12;background:#04110f;color:#fff}
+body.disc-open #disc{display:block}body.disc-open{overflow:hidden}body.disc-open #player{display:none!important}
+.dfeed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;outline:none}.dfeed::-webkit-scrollbar{display:none}
+.dcard{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;display:flex;justify-content:center}
+.dbg{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 20%,color-mix(in srgb,var(--c,#2aa39a) 55%,transparent),#04110f 75%)}
+.dbg .dbgimg{position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(42px) saturate(1.4) brightness(.55);transform:scale(1.05)}
+.dbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,17,15,.55) 0%,rgba(4,17,15,.1) 35%,rgba(4,17,15,.75) 78%,#04110f 100%)}
+.dbgx{background:radial-gradient(120% 80% at 50% 10%,rgba(95,214,198,.3),#04110f 70%)}
+.dinner{position:relative;z-index:1;width:100%;max-width:480px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:118px 22px 28px}
+.dcov{all:unset;cursor:pointer;position:relative;display:block;width:min(66vw,300px,34vh);aspect-ratio:1;margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.dtile{position:absolute;inset:0;display:grid;place-items:center;color:var(--link);background:linear-gradient(150deg,rgba(95,214,198,.22),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.12);border-radius:20px}
+.dtile>svg{width:34%;height:34%}.dtile .ci{border-radius:20px}
+.dpp{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.28);transition:opacity .2s}.dpp .ic{width:64px;height:64px;color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6))}
+.dcard.playing .dpp{opacity:0}.dcov:focus-visible{outline:3px solid var(--neon);outline-offset:4px}
+.deq{position:absolute;left:12px;bottom:12px;display:flex;gap:3px;align-items:flex-end;height:22px;opacity:0;transition:opacity .2s}.dcard.playing .deq{opacity:1}
+.deq i{width:4px;background:var(--neon);border-radius:2px;animation:deq 0.9s ease-in-out infinite}.deq i:nth-child(2){animation-delay:.15s}.deq i:nth-child(3){animation-delay:.3s}.deq i:nth-child(4){animation-delay:.45s}.deq i:nth-child(5){animation-delay:.6s}
+@keyframes deq{0%,100%{height:5px}50%{height:22px}}@media(prefers-reduced-motion:reduce){.deq i{animation:none;height:12px}}
+.dprog{width:min(66vw,300px,34vh);height:4px;margin:2px auto 0;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}.dprog i{display:block;height:100%;width:0;background:var(--neon)}
+.dtext{text-align:center}.dname{margin:6px 0 2px;font-size:clamp(30px,8.5vw,44px);line-height:1.02;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.dgenre{margin:0;color:var(--link);font-weight:600;font-size:16px}.dtrack{margin:6px 0 0;color:rgba(255,255,255,.78);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dslots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}.dslot{font-size:13px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid color-mix(in srgb,var(--c) 70%,transparent)}.dslot b{color:#fff}
+.dflag{margin-top:6px;min-height:0}.dflag .flag{font-size:13px}
+.dacts{display:flex;flex-direction:column;gap:8px;align-items:center;margin-top:4px}
+.dadd{all:unset;box-sizing:border-box;cursor:pointer;width:min(100%,340px);text-align:center;padding:14px 18px;border-radius:999px;background:var(--neon);color:#0a1f1d;font-weight:800;font-size:17px;box-shadow:0 8px 24px rgba(232,240,0,.25)}
+.dadd small{font-weight:700;opacity:.75;font-size:13px;margin-left:4px}.dadd.on{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+.dadd:focus-visible,.dig:focus-visible,.dfil button:focus-visible,.dside button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dig{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 10px;opacity:.9}.dig .igi{width:18px;height:18px}.dig:hover span{text-decoration:underline}
+.dtop{position:absolute;left:0;right:0;top:0;z-index:3;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:linear-gradient(180deg,rgba(4,17,15,.85),rgba(4,17,15,0));display:grid;grid-template-columns:auto 1fr;gap:8px 12px;align-items:center;pointer-events:none}
+.dtop>*{pointer-events:auto}.dclose{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;text-decoration:none;font-size:18px}
+.dtitle strong{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.01em}.dtitle span{font-size:13px;opacity:.75}
+.dfil{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.dfil::-webkit-scrollbar{display:none}
+.dfil button{all:unset;cursor:pointer;flex:none;padding:7px 13px;border-radius:999px;font-size:14px;font-weight:700;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2)}.dfil button[aria-pressed=true]{background:#fff;color:#0a1f1d}
+.dside{position:absolute;right:max(20px,calc(50% - 330px));top:50%;transform:translateY(-50%);z-index:3;display:none;flex-direction:column;gap:12px}
+.dside button{all:unset;cursor:pointer;width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font-size:22px;color:#fff}.dside button:hover{background:rgba(255,255,255,.22)}
+.dstart{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 24px;text-align:center;background:rgba(4,17,15,.55);backdrop-filter:blur(2px);cursor:pointer}
+.dstart[hidden]{display:none}.dstart .btn{background:var(--neon);color:#0a1f1d;border:0;font-size:17px;padding:14px 22px;display:inline-flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}.dstart .btn .ic{width:20px;height:20px}.dstart p{margin:0;font-size:13px;opacity:.8;max-width:320px}
+.dload{height:100%;display:grid;place-items:center;text-align:center;padding:30px;opacity:.85;gap:14px}
+.dmore .dinner{justify-content:flex-start;overflow-y:auto;padding-top:136px}.deyebrow{margin:0;color:var(--neon);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}.dsub{margin:0;opacity:.8}
+.dlist{list-style:none;margin:6px 0;padding:0;display:flex;flex-direction:column;gap:10px}.dlist li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.dlist strong{display:block}.dlist span{font-size:13px;opacity:.8;display:block}.dlist .dslot{display:inline-block;margin-top:6px;font-size:12px}.dlr{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.dlr .ig{font-size:13px;color:var(--link)}
+.dmini{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--neon);color:var(--neon);font-weight:800}.dmini.on{background:var(--neon);color:#0a1f1d}
+.dpromo{display:flex;align-items:center;gap:14px;padding:14px 16px;margin:0 0 16px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(120deg,rgba(232,240,0,.16),rgba(95,214,198,.16));border:1px solid rgba(232,240,0,.45)}
+.dpromo .dpi{font-size:26px}.dpromo strong{display:block;font-size:17px}.dpromo>span:nth-child(2) span{font-size:14px;opacity:.85}.dpromo .dgo{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--neon);color:#0a1f1d;font-size:16px}
+.padd{font-weight:800;font-size:18px}.padd.on{background:var(--neon);color:#0a1f1d}
+@media(max-width:760px){
+ body.disc-open nav.tabs{background:rgba(4,17,15,.96)}
+ .dinner{padding:112px 20px calc(86px + env(safe-area-inset-bottom))}
+  nav.tabs a{padding:8px 4px;font-size:14px}nav.tabs .tdisc span{display:none}
+ .dname{font-size:clamp(28px,8vw,38px)}
+}
+@media(max-height:700px){.dcov{width:min(56vw,240px,30vh)}.dname{font-size:28px}.dinner{gap:8px}}
+@media(min-width:761px){.dside{display:flex}.dtop{left:50%;transform:translateX(-50%);width:min(480px,100%);box-sizing:border-box;background:none}.dcard{background:#04110f}
+ .dcard .dbg{inset:0}.dinner{padding-top:130px}}
 </style>
 </head>
 <body>
@@ -444,6 +499,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 <div class="strip" id="strip" aria-live="polite"></div>
 <nav class="tabs" aria-label="Sections">
   <a href="#plan" data-v="plan">Plan <span class="count" id="cnt">0</span></a>
+  <a href="#discover" data-v="discover" class="tdisc"><span aria-hidden="true">🎧</span> Discover</a>
   <a href="#info" data-v="info">Info</a>
   <a href="#checklist" data-v="checklist">Checklist</a>
 </nav>
@@ -455,6 +511,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 </footer>
 </div>
 <div id="sheetwrap"><div class="back" id="back"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" id="sheet"></div></div>
+<div id="disc" role="region" aria-label="Swipe the lineup"></div>
 <div class="player" id="player" hidden role="region" aria-label="Music preview"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -661,7 +718,7 @@ function vSchedule(){
   const chipsSt=SK.map(k=>`<button class="chip" data-st="${k}" aria-pressed="${S.stages.has(k)}"><span class="dot" style="--c:${STAGES[k].c}"></span>${STAGES[k].n}</button>`).join('');
   const chipsTy=Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-ty="${k}" aria-pressed="${S.types.has(k)}">${v}</button>`).join('');
   const nAct=(SK.length-S.stages.size)+S.types.size;
-  return `<section id="sched" class="zone-sched"><span class="eyebrow">Browse all sets</span><h2 class="disp sechead" style="margin-top:0">The <span>schedule</span></h2><p class="muted small" style="margin:4px 0 12px">All 37 sets across four stages, plus the Greener Side. Tap any set to add it; tap again to remove it.</p>
+  return `<section id="sched" class="zone-sched"><a class="dpromo" href="#discover"><span class="dpi" aria-hidden="true">🎧</span><span><strong>Swipe the lineup</strong><span>Hear 30 seconds of every artist, Reels-style. Add sets as you go.</span></span><span class="dgo" aria-hidden="true">▶</span></a><span class="eyebrow">Browse all sets</span><h2 class="disp sechead" style="margin-top:0">The <span>schedule</span></h2><p class="muted small" style="margin:4px 0 12px">All 37 sets across four stages, plus the Greener Side. Tap any set to add it; tap again to remove it.</p>
   <div class="schedctl">
    <div class="seg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · Dec 5</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · Dec 6</button></div>
    <div class="seg" role="group" aria-label="View"><button data-view="list" aria-pressed="${S.view==='list'}">List</button><button data-view="grid" aria-pressed="${S.view==='grid'}">Timeline</button></div>
@@ -835,7 +892,7 @@ function vizLoop(){cancelAnimationFrame(P.raf);const b=bars();if(!P.playing||RM.
    el.style.height=Math.max(8,Math.min(100,v*100))+'%'});P.raf=requestAnimationFrame(tick)};P.raf=requestAnimationFrame(tick)}
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function audioFor(url){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const direct=url;url='/api/audio?u='+encodeURIComponent(url);if(!P.a1){P.a1=new Audio();P.a1.crossOrigin='anonymous';P.a2=new Audio();
-  [P.a1,P.a2].forEach(a=>{a.addEventListener('ended',()=>{P.playing=false;paintPlayer();refreshPv();vizLoop()});a.addEventListener('timeupdate',()=>{const f=$('#pprog');if(f&&a.duration)f.style.width=(a.currentTime/a.duration*100)+'%'})});
+  [P.a1,P.a2].forEach(a=>{a.addEventListener('ended',()=>{P.playing=false;paintPlayer();refreshPv();vizLoop();discEnded()});a.addEventListener('timeupdate',()=>{const f=$('#pprog');if(f&&a.duration)f.style.width=(a.currentTime/a.duration*100)+'%';discProg(a)})});
   P.a1.addEventListener('error',()=>{if(P.fake||!P.a1.src)return;P.fake=true;P.a2.src=P.direct||P.a1.src;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{})})}
  try{if(!P.ctx&&!IOS){const AC=window.AudioContext||window.webkitAudioContext;if(AC){P.ctx=new AC();const src=P.ctx.createMediaElementSource(P.a1);P.an=P.ctx.createAnalyser();P.an.fftSize=256;src.connect(P.an);P.an.connect(P.ctx.destination)}}if(P.ctx&&P.ctx.state==='suspended')P.ctx.resume()}catch(e){}
  P.fake=false;P.direct=direct;P.a2.pause();P.a1.src=url;return P.a1}
@@ -851,15 +908,16 @@ function playSet(i){const s=SETS[i];
  const direct=()=>{if(P.fake||P.cur!==i)return;P.fake=true;P.a1.pause();P.a2.src=P.direct;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{P.playing=false;paintPlayer();refreshPv();toast('Tap ▶ again to start the preview',0)})};
  P.playing=true;clearTimeout(P.wd);P.wd=setTimeout(()=>{if(P.cur===i&&!P.fake&&P.playing&&a.currentTime<.1)direct()},7000); // still silent after 7s: use Apple's file directly
  Promise.resolve(go).catch(e=>{if(e&&e.name==='NotAllowedError'){P.playing=false;paintPlayer();refreshPv();vizLoop();toast('Tap ▶ again to start the preview',0)}else direct()});
- paintPlayer();refreshPv();vizLoop();ensureUser().then(()=>logE('preview',i))}
+ paintPlayer();refreshPv();vizLoop();mediaMeta(s,r);ensureUser().then(()=>logE('preview',i))}
 function closePlayer(){stopAudio();P.cur=null;P.res=null;P.sp=false;document.body.classList.remove('playing');paintPlayer();refreshPv()}
-function refreshPv(){document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);if(b.classList.contains('lcov')){b.classList.toggle('on',+b.dataset.play===P.cur);b.classList.toggle('is-play',on);b.setAttribute('aria-label',(on?'Pause':'Play')+' a preview of '+b.getAttribute('aria-label').replace(/^(Play|Pause) a preview of /,''));return}const im=b.querySelector('.cov');b.innerHTML=(im?im.outerHTML:'')+(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
+function refreshPv(){try{dSync()}catch(e){}document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);if(b.classList.contains('lcov')){b.classList.toggle('on',+b.dataset.play===P.cur);b.classList.toggle('is-play',on);b.setAttribute('aria-label',(on?'Pause':'Play')+' a preview of '+b.getAttribute('aria-label').replace(/^(Play|Pause) a preview of /,''));return}const im=b.querySelector('.cov');b.innerHTML=(im?im.outerHTML:'')+(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
 function paintPlayer(){const el=$('#player');if(P.cur===null){el.hidden=true;el.innerHTML='';return}const s=SETS[P.cur],a=artOf(s),r=P.res;el.hidden=false;
  const st={loading:'Finding a preview…',none:'No preview available',error:"Couldn't load a preview"}[P.state];
  const spUrl=`https://open.spotify.com/search/${encodeURIComponent((a.q||s.artist))}`;
  el.innerHTML=`<div class="pbar"><div class="pcov">${covImg(s,200,'pimg ci')}<div class="pbars" id="pbars" aria-hidden="true">${'<i></i>'.repeat(9)}</div></div>
   <div class="pinfo"><strong>${esc(s.artist)}</strong><span>${r?`${esc(r.trackName)} · preview`:st}</span></div>
   <button class="pbtn ghost" data-act="pmore" aria-expanded="${!!P.more}" aria-label="More links">${P.more?'Less':'More'}</button>
+  <button class="pbtn padd ${S.picks.has(s.i)?'on':''}" data-tog="${s.i}" aria-pressed="${S.picks.has(s.i)}" aria-label="${S.picks.has(s.i)?'Remove '+esc(s.artist)+' from':'Add '+esc(s.artist)+' to'} your plan">${S.picks.has(s.i)?'✓':'+'}</button>
   ${r?`<button class="pbtn" data-play="${s.i}" aria-label="${P.playing?'Pause':'Play'}">${P.playing?ICS:ICP}</button>`:''}
   <button class="pbtn x" data-act="pclose" aria-label="Close player">✕</button></div>
   ${P.more||!r?`<div class="plinks">${r?`<a href="${esc(r.trackViewUrl)}" target="_blank" rel="noopener">Apple Music ↗</a>`:''}${a.sp?`<button class="lnk" data-act="pspot">${P.sp?'Hide Spotify':'Play on Spotify'}</button>`:`<a href="${spUrl}" target="_blank" rel="noopener">Find on Spotify ↗</a>`}${igLinks(s,'ig')}</div>`:''}
@@ -867,7 +925,7 @@ function paintPlayer(){const el=$('#player');if(P.cur===null){el.hidden=true;el.
   <div class="pprog"><i id="pprog"></i></div>`;
  if(P.playing)vizLoop()}
 const UNIT_PER_MIN=31;
-window.__ep=()=>({P,S});
+window.__ep=()=>({P,S,D});
 function mapView(){return S.mapView||[0,0,400,300]}
 function nearest(k,kind){const [x,y]=STGXY[k];let best=null;PLACES.forEach((p,i)=>{if(p[0]!==kind)return;const d=Math.hypot(p[2]-x,p[3]-y);if(!best||d<best.d)best={i,d,p}});if(!best)return null;best.min=Math.max(1,Math.round(best.d/UNIT_PER_MIN));return best}
 function liveInfo(){const n=istNow(),fd=festDay(n);if(!fd)return{live:{},route:null};const live={};SETS.forEach(x=>{if(x.day===fd&&x.start<=n.m&&n.m<x.end)live[x.st]=x});
@@ -955,12 +1013,96 @@ document.addEventListener('submit',e=>{if(e.target.id!=='ckadd')return;e.prevent
 
 const closeSheet=()=>document.body.classList.remove('open');
 
-const VIEWS={plan:vPlan,info:vInfo,checklist:vCheck};
+// ===== Discover: swipe through 30-second previews of the whole lineup, Reels-style =====
+const D={built:'',list:[],idx:0,started:false,f:'all',obs:null,t:null,more:null,lastPlayed:-1};
+const reduceMo=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dayLbl=d=>d==='sat'?'Sat':'Sun';
+function discItems(){const by={},order=[];
+ SETS.filter(s=>(D.f==='sat'||D.f==='sun')?s.day===D.f:true).filter(s=>D.f==='mine'?!S.picks.has(s.i):true)
+  .sort((a,b)=>(a.day===b.day?0:a.day==='sat'?-1:1)||a.start-b.start)
+  .forEach(s=>{if(!by[s.artist]){by[s.artist]=[];order.push(s.artist)}by[s.artist].push(s)});
+ const withPv=order.filter(n=>AV.map[n]).map(n=>({kind:'pv',artist:n,sets:by[n]}));
+ const without=order.filter(n=>!AV.map[n]).map(n=>({kind:'nopv',artist:n,sets:by[n]}));
+ return without.length?[...withPv,{kind:'more',items:without}]:withPv}
+function dChip(s){return `<span class="dslot" style="--c:${STAGES[s.st].c}"><b>${dayLbl(s.day)} ${fmtS(s.start)}</b> · ${STAGES[s.st].n}</span>`}
+function dAdd(s,multi){const on=S.picks.has(s.i);return `<button class="dadd ${on?'on':''}" data-tog="${s.i}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${dayLbl(s.day)} ${fmtS(s.start)}">${on?'✓ In your plan':'+ Add to my plan'}${multi?` <small>${dayLbl(s.day)} ${fmtS(s.start)}</small>`:''}</button>`}
+function dCard(it,k,clone){
+ if(it.kind==='more')return `<section class="dcard dmore" data-k="${k}"${clone?' data-clone="1"':''}><div class="dbg dbgx"></div><div class="dinner"><p class="deyebrow">Fresh finds</p><h2 class="disp dname">${it.items.length} more to explore</h2><p class="dsub">No preview for these yet. Their Instagram is the best place to hear them.</p><ul class="dlist">${it.items.map(x=>{const s=x.sets[0],a=artOf(s);return `<li><div><strong>${esc(x.artist)}</strong><span>${esc(genreOf(s.i))}</span>${x.sets.map(dChip).join('')}</div><div class="dlr">${a.ig.length?`<a class="ig" href="https://www.instagram.com/${a.ig[0]}/" target="_blank" rel="noopener">@${esc(a.ig[0])}</a>`:''}${x.sets.map(s=>`<button class="dmini ${S.picks.has(s.i)?'on':''}" data-tog="${s.i}" aria-label="${S.picks.has(s.i)?'Remove':'Add'} ${esc(x.artist)}">${S.picks.has(s.i)?'✓':'+'}</button>`).join('')}</div></li>`}).join('')}</ul><p class="dsub small">Keep swiping to start again from the top.</p></div></section>`;
+ const s=it.sets[0],r=AV.map[it.artist],a=artOf(s),img=covImg(s,600,'ci');
+ return `<section class="dcard" data-k="${k}"${clone?' data-clone="1"':''} aria-label="${esc(it.artist)}">
+  <div class="dbg" style="--c:${STAGES[s.st].c}">${covImg(s,200,'ci dbgimg')}</div>
+  <div class="dinner">
+   <button class="dcov" data-dplay="${k}" aria-label="Play or pause ${esc(it.artist)}"><span class="dtile">${NOTE}${img}</span><span class="dpp" aria-hidden="true">${ICP}</span><span class="deq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+   <div class="dprog"><i></i></div>
+   <div class="dtext"><h2 class="disp dname">${esc(it.artist)}</h2><p class="dgenre">${esc(genreOf(s.i))}</p>${r&&(r.track||r.trackName)?`<p class="dtrack">♪ ${esc(r.track||r.trackName)}${(r.by||r.artistName)&&(r.by||r.artistName).toLowerCase()!==it.artist.toLowerCase()?` · ${esc(r.by||r.artistName)}`:''}</p>`:''}
+    <div class="dslots">${it.sets.map(dChip).join('')}</div><div class="dflag">${it.sets.map(x=>flag(x,'walk')).join('')}</div></div>
+   <div class="dacts">${it.sets.map(x=>dAdd(x,it.sets.length>1)).join('')}${a.ig.length?`<a class="dig" href="https://www.instagram.com/${a.ig[0]}/" target="_blank" rel="noopener" aria-label="${esc(it.artist)} on Instagram"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>@${esc(a.ig[0])}</span></a>`:''}</div>
+  </div></section>`}
+function discShell(){return `<div class="dtop"><a class="dclose" href="#plan" aria-label="Close and go back to your plan">✕</a><div class="dtitle"><strong>Swipe the lineup</strong><span>30 seconds of every artist</span></div>
+ <div class="dfil" role="group" aria-label="Show">${[['all','All'],['sat','Saturday'],['sun','Sunday'],['mine','Not in my plan']].map(([k,l])=>`<button data-dfil="${k}" aria-pressed="${D.f===k}">${l}</button>`).join('')}</div></div>
+ <div class="dfeed" id="dfeed" tabindex="-1"></div>
+ <div class="dside" aria-hidden="false"><button data-dnav="-1" aria-label="Previous artist">↑</button><button data-dnav="1" aria-label="Next artist">↓</button></div>
+ <div class="dstart" id="dstart" data-dstart="1"><button class="btn" data-dstart="1">${ICP} Tap to start listening</button><p>Swipe up for the next artist · it moves on by itself after 30 seconds</p></div>`}
+function buildDisc(){const el=$('#disc');if(!AV.ready){el.innerHTML=discShell();$('#dfeed').innerHTML='<div class="dload">Loading the lineup…</div>';D.built='';return}
+ D.list=discItems();el.innerHTML=discShell();const f=$('#dfeed');
+ if(!D.list.length){f.innerHTML=`<div class="dload">You've added every artist here to your plan 🎉<br><button class="btn ghost" data-dfil="all">Show everyone</button></div>`;D.built=D.f;$('#dstart').hidden=true;return}
+ const n=D.list.length;f.innerHTML=(n>1?dCard(D.list[n-1],n-1,true):'')+D.list.map((it,k)=>dCard(it,k)).join('')+(n>1?dCard(D.list[0],0,true):'');
+ D.built=D.f;D.idx=Math.min(D.idx,n-1);
+ requestAnimationFrame(()=>{const c=realCard(D.idx);if(c)f.scrollTop=c.offsetTop;watchFeed()});
+ $('#dstart').hidden=D.started;dSync()}
+const realCard=k=>document.querySelector(`#dfeed .dcard[data-k="${k}"]:not([data-clone])`);
+function watchFeed(){if(D.obs)D.obs.disconnect();const f=$('#dfeed');if(!f)return;
+ D.obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.6){clearTimeout(D.t);D.t=setTimeout(()=>settle(e.target),140)}})},{root:f,threshold:[.6]});
+ f.querySelectorAll('.dcard').forEach(c=>D.obs.observe(c))}
+function settle(card){const f=$('#dfeed');if(!f)return;const k=+card.dataset.k;
+ if(card.dataset.clone){const c=realCard(k);if(c){f.style.scrollSnapType='none';f.scrollTop=c.offsetTop;requestAnimationFrame(()=>f.style.scrollSnapType='')}return} // the loop: jump to the real card
+ D.idx=k;f.querySelectorAll('.dcard').forEach(c=>c.classList.toggle('act',c===card));clearTimeout(D.more);
+ const it=D.list[k];if(!D.started)return;
+ if(it.kind==='more'){stopAudio();refreshPv();D.more=setTimeout(()=>{if(D.idx===k&&document.body.classList.contains('disc-open'))discGo(1)},9000);return}
+ playItem(k)}
+function playItem(k){const it=D.list[k];if(!it||it.kind!=='pv')return;const i=it.sets[0].i;
+ if(P.cur===i&&P.res&&P.playing)return; if(P.cur===i&&P.res&&!P.playing){playSet(i);return} playSet(i)}
+function discGo(dir){const f=$('#dfeed');if(!f||!D.list.length)return;const cards=[...f.querySelectorAll('.dcard')];
+ const cur=cards.findIndex(c=>c.classList.contains('act'));const next=cards[Math.max(0,Math.min(cards.length-1,(cur<0?1:cur)+dir))];
+ if(next)f.scrollTo({top:next.offsetTop,behavior:reduceMo()?'auto':'smooth'})}
+function discStart(){D.started=true;const s=$('#dstart');if(s)s.hidden=true;const c=realCard(D.idx);if(c){c.classList.add('act');playItem(D.idx)}}
+function dSync(){const f=$('#dfeed');if(!f)return;
+ f.querySelectorAll('.dcard').forEach(c=>{const it=D.list[+c.dataset.k];if(!it||it.kind!=='pv')return;const i=it.sets[0].i;
+  c.classList.toggle('playing',P.cur===i&&P.playing);c.classList.toggle('paused',!(P.cur===i&&P.playing));
+  c.querySelectorAll('.dadd').forEach(b=>{const s=SETS[+b.dataset.tog],on=S.picks.has(s.i);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.firstChild.textContent=on?'✓ In your plan':'+ Add to my plan'});
+  const fl=c.querySelector('.dflag');if(fl)fl.innerHTML=it.sets.map(x=>flag(x,'walk')).join('')});
+ f.querySelectorAll('.dmini').forEach(b=>{const on=S.picks.has(+b.dataset.tog);b.classList.toggle('on',on);b.textContent=on?'✓':'+'})}
+function discProg(a){if(!document.body.classList.contains('disc-open'))return;const it=D.list[D.idx];if(!it||it.kind!=='pv'||it.sets[0].i!==P.cur)return;const c=realCard(D.idx);const b=c&&c.querySelector('.dprog i');if(b&&a.duration)b.style.width=(a.currentTime/a.duration*100)+'%'}
+function discEnded(){if(!document.body.classList.contains('disc-open')||!D.started)return;const it=D.list[D.idx];if(it&&it.kind==='pv'&&it.sets[0].i===P.cur)discGo(1)}
+function openDisc(){document.body.classList.add('disc-open');if(D.built!==D.f||!$('#dfeed')||!$('#dfeed').children.length)buildDisc();else dSync();
+ if(D.started)playItem(D.idx);setTimeout(()=>{const f=$('#dfeed');if(f)f.focus({preventScroll:true})},50)}
+function closeDisc(){document.body.classList.remove('disc-open');clearTimeout(D.more)}
+// lock-screen and headphone controls
+function mediaMeta(s,r){if(!('mediaSession' in navigator)||!r)return;try{navigator.mediaSession.metadata=new MediaMetadata({title:r.trackName||s.artist,artist:s.artist,album:"Echoes of Earth '26 · "+dayLbl(s.day)+' '+fmtS(s.start),artwork:[{src:'/img/art/'+slugA(s.artist)+'.jpg',sizes:'200x200',type:'image/jpeg'}]})}catch(e){}}
+function stepPreview(dir){if(document.body.classList.contains('disc-open')){discGo(dir);return}
+ const L=SETS.filter(s=>AV.map[s.artist]).sort((a,b)=>(a.day===b.day?0:a.day==='sat'?-1:1)||a.start-b.start);if(!L.length)return;
+ const at=L.findIndex(s=>s.i===P.cur);playSet(L[(at+dir+L.length)%L.length].i)}
+try{if('mediaSession' in navigator){const ms=navigator.mediaSession;
+ ms.setActionHandler('play',()=>{if(P.cur!==null&&!P.playing)playSet(P.cur)});ms.setActionHandler('pause',()=>{if(P.cur!==null&&P.playing)playSet(P.cur)});
+ ms.setActionHandler('nexttrack',()=>stepPreview(1));ms.setActionHandler('previoustrack',()=>stepPreview(-1))}}catch(e){}
+document.addEventListener('click',e=>{const t=e.target;
+ const fl=t.closest('[data-dfil]');if(fl){D.f=fl.dataset.dfil;D.idx=0;buildDisc();if(D.started){const c=realCard(0);if(c){c.classList.add('act');playItem(0)}}return}
+ const st=t.closest('[data-dstart]');if(st){discStart();return}
+ const pl=t.closest('[data-dplay]');if(pl){if(!D.started){discStart();return}const k=+pl.dataset.dplay;if(k!==D.idx){const c=realCard(k);if(c)$('#dfeed').scrollTo({top:c.offsetTop,behavior:'smooth'});return}const it=D.list[k];if(it&&it.kind==='pv')playSet(it.sets[0].i);return}
+ const nv=t.closest('[data-dnav]');if(nv){if(!D.started)discStart();discGo(+nv.dataset.dnav)}});
+document.addEventListener('keydown',e=>{if(!document.body.classList.contains('disc-open')||document.body.classList.contains('open'))return;if(e.target.matches&&e.target.matches('input,textarea'))return;
+ if(e.key==='ArrowDown'||e.key==='j'||e.key==='PageDown'){e.preventDefault();if(!D.started)discStart();discGo(1)}
+ else if(e.key==='ArrowUp'||e.key==='k'||e.key==='PageUp'){e.preventDefault();if(!D.started)discStart();discGo(-1)}
+ else if(e.key===' '){e.preventDefault();if(!D.started){discStart();return}const it=D.list[D.idx];if(it&&it.kind==='pv')playSet(it.sets[0].i)}
+ else if(e.key==='Escape'){location.hash='#plan'}});
+
+const VIEWS={plan:vPlan,discover:vPlan,info:vInfo,checklist:vCheck};
 function route(){const v=(location.hash||'#plan').slice(1);return VIEWS[v]?v:'plan'}
 const toSched=()=>{const el=document.getElementById('sched');if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
 function render(){const v=route();const sc=document.getElementById('sched'),before=sc?sc.getBoundingClientRect().top:null;$('#main').innerHTML=VIEWS[v]();
  const sc2=document.getElementById('sched');if(before!==null&&sc2&&before<window.innerHeight*.6){window.scrollBy(0,sc2.getBoundingClientRect().top-before)}
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='discover')openDisc();else if(document.body.classList.contains('disc-open'))closeDisc();dSync();if(P.cur!==null)paintPlayer();
  $('#cnt').textContent=S.picks.size;fitSets();strip();youChip();persist();refreshPv();const ss=$('#stsheet');if(ss&&S.mapStage)ss.innerHTML=stageCard(S.mapStage)}
 function rerenderSV(){const sv=$('#sv');if(sv)sv.innerHTML=S.view==='grid'?grid():list();fitSets()}
 // a timeline card whose content doesn't fit moves its preview to a small cover next to the +
