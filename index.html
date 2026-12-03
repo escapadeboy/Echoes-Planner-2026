@@ -185,6 +185,12 @@ body.viz .wave i{animation:none;transition:height .08s linear}
 .lcov::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='white'/%3E%3C/svg%3E") center/24px no-repeat;opacity:.85;transition:opacity .15s}
 .lcov:hover::after{opacity:1}.lcov.on{box-shadow:0 0 0 3px var(--link)}
 @media(max-width:400px){.lcov{width:54px;height:54px}}
+.lcov.nocov{display:grid;place-items:center;color:var(--mist);background:linear-gradient(150deg,rgba(95,214,198,.16),rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:none}
+.lcov.nocov svg{width:26px;height:26px}.lcov.nocov::after{display:none}
+.lcov.nocov:not(.still){color:var(--link)}.lcov.still{cursor:default}
+.pvp .cov.nocov{display:inline-grid;place-items:center;background:rgba(95,214,198,.18);color:var(--link)}.pvp .cov.nocov svg{width:15px;height:15px}
+.set.on .pvp .cov.nocov{background:rgba(10,31,29,.15);color:#0a2a30}
+.li .pvp .cov.nocov{display:none}
 .pcov{position:relative;width:48px;height:48px;flex:none;border-radius:10px;overflow:hidden;background:rgba(95,214,198,.12)}
 .pcov img{width:100%;height:100%;object-fit:cover;display:block}
 .pcov .pbars{position:absolute;inset:auto 4px 3px;width:auto;height:22px}
@@ -767,8 +773,9 @@ const artOf=s=>ART[s.artist]||(s.artist.startsWith('Sound Therapy')?{ig:['sound.
 const igLinks=(s,cls='ig')=>artOf(s).ig.map(h=>`<a class="${cls}" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener" aria-label="${esc(s.artist)} on Instagram: @${h}"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@${esc(h)}</a>`).join('');
 const igSpans=s=>artOf(s).ig.length?`<span class="igs">${artOf(s).ig.map(h=>`<span class="ig" data-ig="${h}" role="link" tabindex="0" aria-label="${esc(s.artist)} on Instagram: @${h}"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@${esc(h)}</span>`).join('')}</span>`:'';
 const ICP='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',ICS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1" fill="currentColor"/></svg>';
-const coverBtn=s=>artOfPv(s)?`<button class="lcov${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="Play a preview of ${esc(s.artist)}"><img src="${artOfPv(s,200)}" alt="" width="64" height="64" loading="lazy"></button>`:'';
-const pvPill=s=>!hasPv(s)?'':`<button class="pvp${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="${P.cur===s.i&&P.playing?'Pause':'Play'} a preview of ${esc(s.artist)}">${artOfPv(s)?`<img class="cov" src="${artOfPv(s)}" alt="" loading="lazy" width="22" height="22">`:''}${P.cur===s.i&&P.playing?ICS:ICP}<span>${P.cur===s.i&&P.playing?'Pause':'Preview'}</span></button>`;
+const NOTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18.5V6.2l10-2.2v12.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.6" cy="18.5" r="2.5" fill="currentColor"/><circle cx="16.6" cy="16.3" r="2.5" fill="currentColor"/></svg>';
+const coverBtn=s=>artOfPv(s)?`<button class="lcov${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="Play a preview of ${esc(s.artist)}"><img src="${artOfPv(s,200)}" alt="" width="64" height="64" loading="lazy"></button>`:hasPv(s)?`<button class="lcov nocov${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="Play a preview of ${esc(s.artist)}">${NOTE}</button>`:`<span class="lcov nocov still" aria-hidden="true">${NOTE}</span>`;
+const pvPill=s=>!hasPv(s)?'':`<button class="pvp${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="${P.cur===s.i&&P.playing?'Pause':'Play'} a preview of ${esc(s.artist)}">${artOfPv(s)?`<img class="cov" src="${artOfPv(s)}" alt="" loading="lazy" width="22" height="22">`:`<span class="cov nocov">${NOTE}</span>`}${P.cur===s.i&&P.playing?ICS:ICP}<span>${P.cur===s.i&&P.playing?'Pause':'Preview'}</span></button>`;
 const pvBtn=s=>!hasPv(s)?'':`<button class="pvb" data-play="${s.i}" aria-label="Play a preview of ${esc(s.artist)}" title="Preview">${P.cur===s.i&&P.playing?ICS:ICP}</button>`;
 const AV={ready:false,map:{}};
 fetch('/api/previews').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.artists){AV.map=d.artists;AV.ready=true;render()}}).catch(()=>{});
@@ -799,7 +806,7 @@ async function playSet(i){const s=SETS[i];
  P.res=r;P.state='ok';const a=audioFor(r.previewUrl);try{if(P.ctx&&P.ctx.state!=='running')await P.ctx.resume();await a.play();P.playing=true}catch(e){if(!P.fake){try{P.fake=true;P.a2.src=P.direct;await P.a2.play();P.playing=true}catch(e2){P.playing=false;toast('Tap play to start the preview')}}}
  paintPlayer();refreshPv();vizLoop();ensureUser().then(()=>logE('preview',i))}
 function closePlayer(){stopAudio();P.cur=null;P.res=null;P.sp=false;document.body.classList.remove('playing');paintPlayer();refreshPv()}
-function refreshPv(){document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);if(b.classList.contains('lcov')){b.classList.toggle('on',+b.dataset.play===P.cur);return}const im=b.querySelector('img.cov');b.innerHTML=(im?im.outerHTML:'')+(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
+function refreshPv(){document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);if(b.classList.contains('lcov')){b.classList.toggle('on',+b.dataset.play===P.cur);return}const im=b.querySelector('.cov');b.innerHTML=(im?im.outerHTML:'')+(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
 function paintPlayer(){const el=$('#player');if(P.cur===null){el.hidden=true;el.innerHTML='';return}const s=SETS[P.cur],a=artOf(s),r=P.res;el.hidden=false;
  const st={loading:'Finding a preview…',none:'No preview available',error:"Couldn't load a preview"}[P.state];
  const spUrl=`https://open.spotify.com/search/${encodeURIComponent((a.q||s.artist))}`;
