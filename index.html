@@ -410,6 +410,10 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 .set.compact .t,.set.compact .a{padding-right:66px}
 /* Greener Side */
 .gsitem .gsrow+.gsrow{margin-top:4px}
+
+/* Instagram handles are real links, tappable on their own */
+.ltext{flex:1;min-width:0}.ltext .igs{display:flex;flex-wrap:wrap;gap:0 10px}.ltext a.ig{margin-left:0}
+.set .igt{z-index:2}.set .igt a{pointer-events:auto;position:relative;z-index:2;color:inherit;text-decoration:none;padding:2px 0}.set .igt a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -661,7 +665,7 @@ function grid(){
   let hours='',lines='';for(let h=14;h<=22;h++){hours+=`<span style="top:${y(h*60)}px">${h>12?h-12:h}${h<12?'am':'pm'}</span>`;lines+=`<div class="hl" style="top:${y(h*60)+44}px"></div>`}
   const cols=SK.map(k=>{const L=SETS.filter(s=>s.day===S.day&&s.st===k);
     return `<div class="col" style="--h:${H}px">${L.map(s=>{const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-      return `<div class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px"><button class="hit" data-set="${s.i}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}"></button>${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}</span><span class="a">${esc(s.artist)}</span><span class="gq">${esc(genreOf(s.i))}</span>${artOf(s).ig.length?`<span class="igt">${artOf(s).ig.map(h=>'@'+esc(h)).join(' ')}</span>`:''}${pvPill(s)}${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</div>`}).join('')}</div>`}).join('');
+      return `<div class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px"><button class="hit" data-set="${s.i}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}"></button>${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}</span><span class="a">${esc(s.artist)}</span><span class="gq">${esc(genreOf(s.i))}</span>${artOf(s).ig.length?`<span class="igt">${artOf(s).ig.map(h=>`<a href="https://www.instagram.com/${h}/" target="_blank" rel="noopener" aria-label="${esc(s.artist)} on Instagram: @${h}">@${esc(h)}</a>`).join(' ')}</span>`:''}${pvPill(s)}${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</div>`}).join('')}</div>`}).join('');
   const gsG=[];GS[S.day].forEach(g=>{const l=gsG[gsG.length-1];if(l&&l[0]===g[0])l[1].push(g);else gsG.push([g[0],[g]])});
   const gs=gsG.map(([t,it])=>`<div class="gsitem" style="top:${y(mins(t))}px"><b>${fmtS(mins(t))}</b> ${it.map(g=>`<div class="gsrow"${it.length>1?'':' style="display:inline"'}>${esc(g[1])}<br><span class="muted">${esc(g[2])}</span></div>`).join('')}</div>`).join('');
   const n=istNow(),fd=festDay(n),nl=fd===S.day&&n.m>t0&&n.m<t1?`<div class="nowline" style="top:${y(n.m)+44}px"></div>`:'';
@@ -669,7 +673,7 @@ function grid(){
    <div class="hours" style="--h:${H}px">${hours}</div>${cols}<div class="col" style="--h:${H}px">${gs}</div>${lines}${nl}</div></div></div>`;
 }
 function liRow(s){const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><div class="lmid"><div class="lhead">${coverBtn(s)}<button style="all:unset;cursor:pointer;display:block;min-width:0;flex:1" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="genre">${esc(genreOf(s.i))}</div>${igSpans(s)}</button></div><button style="all:unset;cursor:pointer;display:block" data-set="${s.i}" tabindex="-1" aria-hidden="true"><div class="meta"><span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button></div><div class="acts"><button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div></div>`}
+  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><div class="lmid"><div class="lhead">${coverBtn(s)}<div class="ltext"><button style="all:unset;cursor:pointer;display:block;min-width:0" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="genre">${esc(genreOf(s.i))}</div></button>${artOf(s).ig.length?`<span class="igs">${igLinks(s)}</span>`:''}</div></div><button style="all:unset;cursor:pointer;display:block" data-set="${s.i}" tabindex="-1" aria-hidden="true"><div class="meta"><span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button></div><div class="acts"><button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div></div>`}
 function list(){const L=SETS.filter(s=>s.day===S.day&&visible(s)).sort((a,b)=>a.start-b.start||SK.indexOf(a.st)-SK.indexOf(b.st));
   return L.length?`<div class="list">${L.map(liRow).join('')}</div>`:'<p class="empty">No sets match these filters.</p>'}
 
