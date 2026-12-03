@@ -482,6 +482,15 @@ body.disc-open #disc{display:block}body.disc-open{overflow:hidden}body.disc-open
 @media(max-height:700px){.dcov{width:min(56vw,240px,30vh)}.dname{font-size:28px}.dinner{gap:8px}}
 @media(min-width:761px){.dside{display:flex}.dtop{left:50%;transform:translateX(-50%);width:min(480px,100%);box-sizing:border-box;background:none}.dcard{background:#04110f}
  .dcard .dbg{inset:0}.dinner{padding-top:130px}}
+
+.dnext{all:unset;cursor:pointer;position:absolute;left:50%;transform:translateX(-50%);bottom:18px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:rgba(255,255,255,.85);text-align:center;white-space:nowrap;max-width:90%;padding:4px 10px}
+.dnext span:last-child{overflow:hidden;text-overflow:ellipsis;max-width:80vw}.dnext b{color:#fff}
+.dchev{width:26px;height:26px;color:var(--neon);animation:dchev 1.6s ease-in-out infinite}.dchev svg{width:100%;height:100%}
+@keyframes dchev{0%,100%{transform:translateY(3px);opacity:.6}50%{transform:translateY(-4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.dchev{animation:none}}
+#dcount{font-weight:700;color:#fff}
+@media(max-width:760px){.dnext{bottom:calc(78px + env(safe-area-inset-bottom))}.dinner{padding-bottom:calc(140px + env(safe-area-inset-bottom))}}
+@media(max-height:700px){.dnext .dchev{width:20px;height:20px}}
 </style>
 </head>
 <body>
@@ -1027,7 +1036,7 @@ function discItems(){const by={},order=[];
 function dChip(s){return `<span class="dslot" style="--c:${STAGES[s.st].c}"><b>${dayLbl(s.day)} ${fmtS(s.start)}</b> · ${STAGES[s.st].n}</span>`}
 function dAdd(s,multi){const on=S.picks.has(s.i);return `<button class="dadd ${on?'on':''}" data-tog="${s.i}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${dayLbl(s.day)} ${fmtS(s.start)}">${on?'✓ In your plan':'+ Add to my plan'}${multi?` <small>${dayLbl(s.day)} ${fmtS(s.start)}</small>`:''}</button>`}
 function dCard(it,k,clone){
- if(it.kind==='more')return `<section class="dcard dmore" data-k="${k}"${clone?' data-clone="1"':''}><div class="dbg dbgx"></div><div class="dinner"><p class="deyebrow">Fresh finds</p><h2 class="disp dname">${it.items.length} more to explore</h2><p class="dsub">No preview for these yet. Their Instagram is the best place to hear them.</p><ul class="dlist">${it.items.map(x=>{const s=x.sets[0],a=artOf(s);return `<li><div><strong>${esc(x.artist)}</strong><span>${esc(genreOf(s.i))}</span>${x.sets.map(dChip).join('')}</div><div class="dlr">${a.ig.length?`<a class="ig" href="https://www.instagram.com/${a.ig[0]}/" target="_blank" rel="noopener">@${esc(a.ig[0])}</a>`:''}${x.sets.map(s=>`<button class="dmini ${S.picks.has(s.i)?'on':''}" data-tog="${s.i}" aria-label="${S.picks.has(s.i)?'Remove':'Add'} ${esc(x.artist)}">${S.picks.has(s.i)?'✓':'+'}</button>`).join('')}</div></li>`}).join('')}</ul><p class="dsub small">Keep swiping to start again from the top.</p></div></section>`;
+ if(it.kind==='more')return `<section class="dcard dmore" data-k="${k}"${clone?' data-clone="1"':''}><div class="dbg dbgx"></div><div class="dinner"><p class="deyebrow">Fresh finds</p><h2 class="disp dname">${it.items.length} more to explore</h2><p class="dsub">No preview for these yet. Their Instagram is the best place to hear them.</p><ul class="dlist">${it.items.map(x=>{const s=x.sets[0],a=artOf(s);return `<li><div><strong>${esc(x.artist)}</strong><span>${esc(genreOf(s.i))}</span>${x.sets.map(dChip).join('')}</div><div class="dlr">${a.ig.length?`<a class="ig" href="https://www.instagram.com/${a.ig[0]}/" target="_blank" rel="noopener">@${esc(a.ig[0])}</a>`:''}${x.sets.map(s=>`<button class="dmini ${S.picks.has(s.i)?'on':''}" data-tog="${s.i}" aria-label="${S.picks.has(s.i)?'Remove':'Add'} ${esc(x.artist)}">${S.picks.has(s.i)?'✓':'+'}</button>`).join('')}</div></li>`}).join('')}</ul><p class="dsub small">Keep swiping to start again from the top.</p></div>${dNext(k)}</section>`;
  const s=it.sets[0],r=AV.map[it.artist],a=artOf(s),img=covImg(s,600,'ci');
  return `<section class="dcard" data-k="${k}"${clone?' data-clone="1"':''} aria-label="${esc(it.artist)}">
   <div class="dbg" style="--c:${STAGES[s.st].c}">${covImg(s,200,'ci dbgimg')}</div>
@@ -1037,8 +1046,10 @@ function dCard(it,k,clone){
    <div class="dtext"><h2 class="disp dname">${esc(it.artist)}</h2><p class="dgenre">${esc(genreOf(s.i))}</p>${r&&(r.track||r.trackName)?`<p class="dtrack">♪ ${esc(r.track||r.trackName)}${(r.by||r.artistName)&&(r.by||r.artistName).toLowerCase()!==it.artist.toLowerCase()?` · ${esc(r.by||r.artistName)}`:''}</p>`:''}
     <div class="dslots">${it.sets.map(dChip).join('')}</div><div class="dflag">${it.sets.map(x=>flag(x,'walk')).join('')}</div></div>
    <div class="dacts">${it.sets.map(x=>dAdd(x,it.sets.length>1)).join('')}${a.ig.length?`<a class="dig" href="https://www.instagram.com/${a.ig[0]}/" target="_blank" rel="noopener" aria-label="${esc(it.artist)} on Instagram"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>@${esc(a.ig[0])}</span></a>`:''}</div>
-  </div></section>`}
-function discShell(){return `<div class="dtop"><a class="dclose" href="#plan" aria-label="Close and go back to your plan">✕</a><div class="dtitle"><strong>Swipe the lineup</strong><span>30 seconds of every artist</span></div>
+  </div>${dNext(k)}</section>`}
+function dNext(k){const n=D.list.length;if(n<2)return '';const nx=D.list[(k+1)%n];const nm=nx.kind==='more'?'Fresh finds':nx.artist;
+ return `<button class="dnext" data-dnav="1" aria-label="Next artist: ${esc(nm)}"><span class="dchev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Swipe up · next: <b>${esc(nm)}</b></span></button>`}
+function discShell(){return `<div class="dtop"><a class="dclose" href="#plan" aria-label="Close and go back to your plan">✕</a><div class="dtitle"><strong>Swipe the lineup</strong><span>30 seconds of every artist · <b id="dcount"></b></span></div>
  <div class="dfil" role="group" aria-label="Show">${[['all','All'],['sat','Saturday'],['sun','Sunday'],['mine','Not in my plan']].map(([k,l])=>`<button data-dfil="${k}" aria-pressed="${D.f===k}">${l}</button>`).join('')}</div></div>
  <div class="dfeed" id="dfeed" tabindex="-1"></div>
  <div class="dside" aria-hidden="false"><button data-dnav="-1" aria-label="Previous artist">↑</button><button data-dnav="1" aria-label="Next artist">↓</button></div>
@@ -1056,7 +1067,7 @@ function watchFeed(){if(D.obs)D.obs.disconnect();const f=$('#dfeed');if(!f)retur
  f.querySelectorAll('.dcard').forEach(c=>D.obs.observe(c))}
 function settle(card){const f=$('#dfeed');if(!f)return;const k=+card.dataset.k;
  if(card.dataset.clone){const c=realCard(k);if(c){f.style.scrollSnapType='none';f.scrollTop=c.offsetTop;requestAnimationFrame(()=>f.style.scrollSnapType='')}return} // the loop: jump to the real card
- D.idx=k;f.querySelectorAll('.dcard').forEach(c=>c.classList.toggle('act',c===card));clearTimeout(D.more);
+ D.idx=k;f.querySelectorAll('.dcard').forEach(c=>c.classList.toggle('act',c===card));const dc=$('#dcount');if(dc)dc.textContent=(k+1)+' of '+D.list.length;clearTimeout(D.more);
  const it=D.list[k];if(!D.started)return;
  if(it.kind==='more'){stopAudio();refreshPv();D.more=setTimeout(()=>{if(D.idx===k&&document.body.classList.contains('disc-open'))discGo(1)},9000);return}
  playItem(k)}
@@ -1065,7 +1076,8 @@ function playItem(k){const it=D.list[k];if(!it||it.kind!=='pv')return;const i=it
 function discGo(dir){const f=$('#dfeed');if(!f||!D.list.length)return;const cards=[...f.querySelectorAll('.dcard')];
  const cur=cards.findIndex(c=>c.classList.contains('act'));const next=cards[Math.max(0,Math.min(cards.length-1,(cur<0?1:cur)+dir))];
  if(next)f.scrollTo({top:next.offsetTop,behavior:reduceMo()?'auto':'smooth'})}
-function discStart(){D.started=true;const s=$('#dstart');if(s)s.hidden=true;const c=realCard(D.idx);if(c){c.classList.add('act');playItem(D.idx)}}
+function dNudge(){if(load('ep26-dhint',0)>=2||reduceMo())return;setTimeout(()=>{const f=$('#dfeed');if(!f||!document.body.classList.contains('disc-open'))return;const c=realCard(D.idx);if(!c)return;const top=c.offsetTop;f.style.scrollSnapType='none';f.scrollTo({top:top+200,behavior:'smooth'});setTimeout(()=>{f.scrollTo({top,behavior:'smooth'});setTimeout(()=>{f.style.scrollSnapType=''},600)},900);save('ep26-dhint',load('ep26-dhint',0)+1)},2600)}
+function discStart(){D.started=true;dNudge();const s=$('#dstart');if(s)s.hidden=true;const c=realCard(D.idx);if(c){c.classList.add('act');playItem(D.idx)}}
 function dSync(){const f=$('#dfeed');if(!f)return;
  f.querySelectorAll('.dcard').forEach(c=>{const it=D.list[+c.dataset.k];if(!it||it.kind!=='pv')return;const i=it.sets[0].i;
   c.classList.toggle('playing',P.cur===i&&P.playing);c.classList.toggle('paused',!(P.cur===i&&P.playing));
