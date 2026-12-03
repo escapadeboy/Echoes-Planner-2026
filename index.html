@@ -177,6 +177,18 @@ body.viz .wave i{animation:none;transition:height .08s linear}
 .set.on .pvp:not(.on){background:rgba(10,31,29,.14);border-color:rgba(10,31,29,.45);color:#0a1f1d}
 .li .pvp{height:34px;margin:8px 0 4px}
 .li .lmid .meta{margin-top:4px}
+.pvp .cov{width:22px;height:22px;border-radius:5px;object-fit:cover;margin-left:-4px}
+.li .pvp .cov{width:26px;height:26px}
+.pcov{position:relative;width:48px;height:48px;flex:none;border-radius:10px;overflow:hidden;background:rgba(95,214,198,.12)}
+.pcov img{width:100%;height:100%;object-fit:cover;display:block}
+.pcov .pbars{position:absolute;inset:auto 4px 3px;width:auto;height:22px}
+.pcov img+.pbars i{background:#fff;opacity:.9;box-shadow:0 0 4px rgba(0,0,0,.6)}
+.maker{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start;padding:16px;border-radius:18px;border:1px solid rgba(95,214,198,.4);background:linear-gradient(150deg,rgba(95,214,198,.1),rgba(6,31,29,.4) 70%);margin-bottom:14px}
+.maker img{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--link)}
+.maker h3{margin:0 0 4px;font-size:30px}.maker p{margin:0 0 8px;font-size:15px}
+.mklinks{display:flex;flex-wrap:wrap;gap:4px 18px}.mklinks .ig{font-size:14.5px}
+@media(max-width:480px){.maker{flex-direction:column}.maker img{width:80px;height:80px}}
+footer .credit{font-weight:700;color:var(--ink)}footer .credit a{color:var(--link)}
 /* group flow v2 */
 .gcard{margin-top:18px;border:1px solid rgba(143,211,255,.35);border-radius:16px;padding:14px 16px;background:linear-gradient(150deg,rgba(143,211,255,.1),rgba(6,31,29,.5) 60%);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .gcard h2{margin:0;font-size:24px}.gcard h2 span{color:var(--cs)}
@@ -371,6 +383,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 </nav>
 <main id="main"></main>
 <footer>
+  <p class="credit">Made by Nithin · <a href="https://www.instagram.com/escapade_boy/" target="_blank" rel="noopener">@escapade_boy</a> · <a href="mailto:nithinnarayan995@gmail.com">nithinnarayan995@gmail.com</a></p>
   Unofficial fan-made planner. Not affiliated with Echoes of Earth. Times are set start times copied from the festival's official schedule post, last checked Dec 3, 2026 — always check the festival's own channels for changes.
   Your plan syncs to an anonymous account so groups work: no email or name needed, and only people in your groups see your nickname and picks. Your checklist stays in this browser.
 </footer>
@@ -700,11 +713,12 @@ const artOf=s=>ART[s.artist]||(s.artist.startsWith('Sound Therapy')?{ig:['sound.
 const igLinks=(s,cls='ig')=>artOf(s).ig.map(h=>`<a class="${cls}" href="https://www.instagram.com/${h}/" target="_blank" rel="noopener" aria-label="${esc(s.artist)} on Instagram: @${h}"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@${esc(h)}</a>`).join('');
 const igSpans=s=>artOf(s).ig.length?`<span class="igs">${artOf(s).ig.map(h=>`<span class="ig" data-ig="${h}" role="link" tabindex="0" aria-label="${esc(s.artist)} on Instagram: @${h}"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@${esc(h)}</span>`).join('')}</span>`:'';
 const ICP='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',ICS='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1" fill="currentColor"/></svg>';
-const pvPill=s=>!hasPv(s)?'':`<button class="pvp${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="${P.cur===s.i&&P.playing?'Pause':'Play'} a preview of ${esc(s.artist)}">${P.cur===s.i&&P.playing?ICS:ICP}<span>${P.cur===s.i&&P.playing?'Pause':'Preview'}</span></button>`;
+const pvPill=s=>!hasPv(s)?'':`<button class="pvp${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="${P.cur===s.i&&P.playing?'Pause':'Play'} a preview of ${esc(s.artist)}">${artOfPv(s)?`<img class="cov" src="${artOfPv(s)}" alt="" loading="lazy" width="22" height="22">`:''}${P.cur===s.i&&P.playing?ICS:ICP}<span>${P.cur===s.i&&P.playing?'Pause':'Preview'}</span></button>`;
 const pvBtn=s=>!hasPv(s)?'':`<button class="pvb" data-play="${s.i}" aria-label="Play a preview of ${esc(s.artist)}" title="Preview">${P.cur===s.i&&P.playing?ICS:ICP}</button>`;
 const AV={ready:false,map:{}};
 fetch('/api/previews').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.artists){AV.map=d.artists;AV.ready=true;render()}}).catch(()=>{});
 const hasPv=s=>!!AV.map[s.artist];
+const artOfPv=(s,n=60)=>{const r=AV.map[s.artist];return r&&r.art?r.art.replace(/\d+x\d+bb/,n+'x'+n+'bb'):''};
 const P={more:false,cur:null,playing:false,res:null,state:'',cache:{},ctx:null,an:null,a1:null,a2:null,fake:false,raf:0,sp:false};
 async function findPreview(s){const r=AV.map[s.artist];return r?{trackName:r.track,previewUrl:r.preview,trackViewUrl:r.url}:null}
 const WAVE0=[];
@@ -730,11 +744,11 @@ async function playSet(i){const s=SETS[i];
  P.res=r;P.state='ok';const a=audioFor(r.previewUrl);try{await a.play();P.playing=true}catch(e){P.playing=false}
  paintPlayer();refreshPv();vizLoop();ensureUser().then(()=>logE('preview',i))}
 function closePlayer(){stopAudio();P.cur=null;P.res=null;P.sp=false;document.body.classList.remove('playing');paintPlayer();refreshPv()}
-function refreshPv(){document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);b.innerHTML=(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
+function refreshPv(){document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);const im=b.querySelector('img.cov');b.innerHTML=(im?im.outerHTML:'')+(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
 function paintPlayer(){const el=$('#player');if(P.cur===null){el.hidden=true;el.innerHTML='';return}const s=SETS[P.cur],a=artOf(s),r=P.res;el.hidden=false;
  const st={loading:'Finding a preview…',none:'No preview available',error:"Couldn't load a preview"}[P.state];
  const spUrl=`https://open.spotify.com/search/${encodeURIComponent((a.q||s.artist))}`;
- el.innerHTML=`<div class="pbar"><div class="pbars" id="pbars" aria-hidden="true">${'<i></i>'.repeat(9)}</div>
+ el.innerHTML=`<div class="pbar"><div class="pcov">${artOfPv(s,200)?`<img src="${artOfPv(s,200)}" alt="" width="48" height="48">`:''}<div class="pbars" id="pbars" aria-hidden="true">${'<i></i>'.repeat(9)}</div></div>
   <div class="pinfo"><strong>${esc(s.artist)}</strong><span>${r?`${esc(r.trackName)} · preview`:st}</span></div>
   <button class="pbtn ghost" data-act="pmore" aria-expanded="${!!P.more}" aria-label="More links">${P.more?'Less':'More'}</button>
   ${r?`<button class="pbtn" data-play="${s.i}" aria-label="${P.playing?'Pause':'Play'}">${P.playing?ICS:ICP}</button>`:''}
@@ -808,6 +822,10 @@ function vInfo(){return `${venueMap()}<h2 class="disp sechead" style="margin:0 0
 <section class="panel"><h3>Greener Side</h3><ul><li>Best visited between 1 and 3 PM, while it's light</li><li>Ukulele and Darbuka workshops by Kadence both days (4:30 and 5:30)</li><li>Intuitive Music Exploration with XENKAT at 3:00</li><li>Full list in the timeline's Greener Side column</li></ul></section>
 <section class="panel"><h3>Getting around</h3><ul><li>Agree on the next stage before a set ends</li><li>Pick one meeting point per group, once you see the layout</li><li>Don't rely on mobile signal — open this page before you go</li><li>Eat before the evening run; most nights are back to back after 6 PM</li></ul></section>
 <section class="panel"><h3>Getting home</h3><ul><li>Book cabs or agree on a sober driver before the last set</li><li>Leave 10 minutes early to beat the exit and parking rush</li><li>Expect slow pickups and surge pricing right after the final sets</li></ul></section>
+<section class="maker" aria-labelledby="mk-h"><img src="/img/nithin.webp" alt="Nithin at a festival in a purple feathered hat and white face paint" width="96" height="96">
+ <div><span class="rsub" style="margin:0">Made by</span><h3 id="mk-h" class="disp">Nithin</h3>
+ <p>I work across design, motion and code. I built this planner for my friends and me for Echoes of Earth 2026, then opened it up for everyone going. Say hi, send feedback, or tell me what to add.</p>
+ <div class="mklinks"><a class="ig" href="https://www.instagram.com/escapade_boy/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@escapade_boy</a><a class="ig" href="mailto:nithinnarayan995@gmail.com?subject=Echoes%20Planner%20%2726"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>nithinnarayan995@gmail.com</a></div></div></section>
 <section class="panel"><h3>About this planner</h3><ul><li>Unofficial and fan-made; not affiliated with the festival</li><li>Times copied from the official schedule post, last checked Dec 3, 2026</li><li>Set lengths aren't published — allow time to move between stages</li><li>Genres come from artist pages and press; "Discovery" means we couldn't confirm an act's style, so go and find out</li></ul></section>
 </div>`}
 

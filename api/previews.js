@@ -31,7 +31,7 @@ async function find(a) {
       const w = norm(a.q);
       hit = (d.results || []).find(x => x.previewUrl && String(x.artistName).split(/\s*(?:,|&|\bx\b|\bfeat\.?|\bft\.?)\s*/i).some(p => norm(p) === w));
     }
-    if (hit) return { track: hit.trackName, by: hit.artistName, preview: hit.previewUrl, url: hit.trackViewUrl };
+    if (hit) return { track: hit.trackName, by: hit.artistName, preview: hit.previewUrl, url: hit.trackViewUrl, art: hit.artworkUrl100 };
   }
   return null;
 }
