@@ -408,12 +408,13 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 .pvp .cov.nocov{position:relative;overflow:hidden}
 .lcov.is-play::after{background:rgba(0,0,0,.4) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6.5' y='5.5' width='4' height='13' rx='1' fill='white'/%3E%3Crect x='13.5' y='5.5' width='4' height='13' rx='1' fill='white'/%3E%3C/svg%3E") center/24px no-repeat;opacity:1}
 /* timeline: compact preview for short cards */
-.set.compact .pvp{position:absolute;top:4px;right:36px;margin:0;width:28px;height:28px;padding:0;border-radius:8px;overflow:hidden;justify-content:center;border:1.5px solid var(--neon);background:rgba(7,31,29,.55)}
+.set.compact .pvp{position:absolute;top:auto;bottom:5px;right:5px;margin:0;width:28px;height:28px;padding:0;border-radius:8px;overflow:hidden;justify-content:center;border:1.5px solid var(--neon);background:rgba(7,31,29,.55)}
 .set.compact .pvp>span:not(.cov){display:none}
 .set.compact .pvp .cov{position:absolute;inset:0;width:100%;height:100%;margin:0;border-radius:0;box-shadow:none}.set.compact .pvp .cov>svg{display:none}
 .set.compact .pvp .ic{position:relative;z-index:1;width:14px;height:14px;color:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
 .set.on.compact .pvp{border-color:#0a1f1d}
-.set.compact .t,.set.compact .a{padding-right:66px}
+.set.compact .igt,.set.compact .gq{padding-right:38px}
+.tl .set>*{flex-shrink:0}
 /* Greener Side */
 .gsitem .gsrow+.gsrow{margin-top:4px}
 
@@ -466,7 +467,7 @@ const RAW=[
 ['sun','cs','15:00','Tamil Jazz Collective','jazz live'],['sun','cs','16:45','Notep','electronic'],['sun','cs','18:15','Yussef Dayes','jazz live'],['sun','cs','20:00','Weval','electronic live'],
 ['sun','dr','14:00','Santana','discovery'],['sun','dr','15:15','Answer','discovery'],['sun','dr','16:45','Fish56Octagon','techno'],['sun','dr','18:30','Anyasa B2B Arjun Vagale presents Housewerk','techno'],['sun','dr','20:30','Joris Voorn','techno'],
 ['sun','bt','15:00','Sakré','electronic'],['sun','bt','16:30','GNDHI','live electronic'],['sun','bt','18:00','SYEYL','electronic'],['sun','bt','19:30','Akashalive','discovery'],['sun','bt','20:45','Sound Therapy ft. Calm Chor, Life Enjoyers Club, Elvis Lobo, Ranjit Arapurakal','live']];
-const GENRE=["Electro trip-hop", "Bass · hip-hop grooves", "Indie folk-pop", "Downtempo · dub", "Live percussion · electronica", "Noisy electro-pop", "Cosmic rave · live band", "Melodic house", "Singer-songwriter", "Fresh find · tap to explore", "Breaks · electro · house", "House · disco · breaks", "House", "Acid house grooves", "Flute · Indian fusion", "Didgeridoo · psychedelic dance", "Organic electronica · ambient", "Indian classical meets dance", "Live modular techno", "Soul · kora", "Indo-Western electronica", "Nu-disco · dance pop", "Techno marching band", "Jazz · Carnatic fusion", "Organic electronica · ambient", "Jazz · broken beat", "Experimental electronica", "House · breaks · techno", "Hypnotic house", "House · trance · rave classics", "Techno · house", "Melodic techno", "Lo-fi beats", "Live electronic · Afro-Indian fusion", "Downtempo electronica", "Live percussion · electronica", "Live percussion jam"];
+const GENRE=["Electro trip-hop", "Bass · hip-hop grooves", "Indie folk-pop", "Downtempo · dub", "Live percussion · electronica", "Noisy electro-pop", "Cosmic rave · live band", "Melodic house", "Singer-songwriter", "Electronic · go explore", "Breaks · electro · house", "House · disco · breaks", "House", "Acid house grooves", "Flute · Indian fusion", "Didgeridoo · psychedelic dance", "Organic electronica · ambient", "Indian classical meets dance", "Live modular techno", "Soul · kora", "Indo-Western electronica", "Nu-disco · dance pop", "Techno marching band", "Jazz · Carnatic fusion", "Organic electronica · ambient", "Jazz · broken beat", "Experimental electronica", "House · breaks · techno", "Hypnotic house", "House · trance · rave classics", "Techno · house", "Melodic techno", "Lo-fi beats", "Live electronic · Afro-Indian fusion", "Downtempo electronica", "Live percussion · electronica", "Live percussion jam"];
 const genreOf=i=>GENRE[i]||'Fresh find';
 // approximate walking minutes between stages (estimated from the official site map; not to scale)
 const WALK={'rr-cs':8,'rr-dr':6,'rr-bt':7,'cs-dr':4,'cs-bt':6,'dr-bt':7};
