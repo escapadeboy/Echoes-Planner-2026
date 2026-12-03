@@ -18,7 +18,7 @@
    COLOUR and TYPE: night-forest teal, sand text, one neon accent; stage colours as wayfinding. Anton + DM Sans.
    LAYOUT: countdown/now strip, tab row, then the working view; stacks to one column on phones. */
 :root{color-scheme:dark;--bg:#082826;--bg2:#0d3d39;--deep:#061f1d;--card:rgba(255,255,255,.06);--line:rgba(239,232,214,.14);
---ink:#efe8d6;--mist:#b9d3cc;--neon:#e8f000;--rr:#ff6b4a;--cs:#8fd3ff;--dr:#c79bff;--bt:#62d68a;--gs:#d4f04a;--bad:#ff6b6b;--amber:#ffb347}
+--ink:#efe8d6;--mist:#b9d3cc;--neon:#e8f000;--rr:#ff6b4a;--cs:#8fd3ff;--dr:#c79bff;--bt:#62d68a;--gs:#d4f04a;--bad:#ff6b6b;--amber:#ffb347;--river:#5fc6e8;--river2:#2aa39a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -89,7 +89,7 @@ details.more>div,details.filt>div{padding:0 14px 14px}
 .schedctl input[type=search]{flex:1 1 180px;order:3}
 .scrollwrap{position:relative}
 .swipe{display:none}
-.venue.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.venue.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;white-space:normal}
 @media(min-width:900px){.pday{display:block}.pdays{grid-template-columns:1fr 1fr}.pday h3{display:block}.pseg{display:none}}
 @media(max-width:760px){.scrollwrap::after{content:'';position:absolute;top:0;right:0;bottom:0;width:32px;background:linear-gradient(90deg,rgba(8,40,38,0),var(--bg));pointer-events:none}.swipe{display:block;margin:0 0 8px}}
 @media(max-width:600px){.wave{display:none}header{padding:14px 0 4px}header h1{font-size:32px}.strip{padding:9px 12px;margin:6px 0 10px}.strip b{font-size:18px}}
@@ -140,6 +140,39 @@ details.more>div,details.filt>div{padding:0 14px 14px}
 .pcard .tops{display:flex;flex-wrap:wrap;gap:6px}
 .pcard .btn{margin-top:auto;align-self:flex-start}
 .sechead{margin:28px 0 0;font-size:32px}
+.sechead::after{content:'';display:block;width:120px;height:12px;margin-top:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 C15 0 30 0 45 6 S75 12 90 6 S112 0 120 3' fill='none' stroke='%235fc6e8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center;opacity:.9}
+header{position:relative}
+.riverhead{position:absolute;left:calc(-1*max(4vw,14px));width:calc(100% + 2*max(4vw,14px));bottom:-14px;height:48px;pointer-events:none;overflow:visible}
+.riverhead path{fill:none;stroke-linecap:round}
+.riverhead .r1{stroke:url(#rg);stroke-width:3;opacity:.9}
+.riverhead .r2{stroke:var(--river);stroke-width:1.2;opacity:.35;stroke-dasharray:2 10}
+@media (prefers-reduced-motion:no-preference){.riverhead .r2{animation:flow 6s linear infinite}}
+@keyframes flow{to{stroke-dashoffset:-120}}
+.strip{border-left:3px solid var(--river)}
+/* genres */
+.set .gq{font-size:12.5px;line-height:1.2;opacity:.85;padding-right:30px}
+.set.on .gq{opacity:.8}
+.genre{font-size:13px;color:var(--river)}
+.li.on .genre{color:var(--river)}
+/* map */
+.mapwrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0a2f2c;max-width:780px}
+.map{display:block;width:100%;height:auto;touch-action:manipulation}
+.map .stg-n{cursor:pointer}
+.map text{font-family:"DM Sans",sans-serif}
+.map .lbl{font-size:11px;fill:#efe8d6;font-weight:700}
+.map .lbls{font-size:9px;fill:#b9d3cc}
+.map .ico text{font-size:6.5px;font-weight:700;fill:#0a1f1d}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.layers .chip .dot{width:12px;height:12px}
+.stagecard{margin-top:12px}
+.walktbl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.walktbl span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.walk{font-size:13px;color:var(--river);padding:4px 0 4px 62px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:10px}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.facts b{display:block;color:var(--ink)}
+.facts .k{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;color:#0a1f1d;margin-right:6px;vertical-align:-4px}
+
 .sechead span{color:var(--neon)}
 .venue{color:var(--neon);font-weight:700;text-decoration:none;white-space:nowrap}.venue:hover{text-decoration:underline}
 .cf{display:grid;gap:8px;margin:12px 0}.cf div{border-left:3px solid var(--c);padding:6px 10px;background:rgba(255,255,255,.05);border-radius:0 10px 10px 0}
@@ -204,6 +237,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
     <a class="venue pill" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Venue on Google Maps ↗</a>
   </div>
   <div class="wave" id="wave" aria-hidden="true"></div>
+  <svg class="riverhead" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2aa39a" stop-opacity="0"/><stop offset=".25" stop-color="#2aa39a"/><stop offset=".7" stop-color="#5fc6e8"/><stop offset="1" stop-color="#5fc6e8" stop-opacity=".2"/></linearGradient></defs>
+   <path class="r1" d="M0 30 C120 10 220 44 360 28 S600 6 760 24 S1020 44 1200 18"/><path class="r2" d="M0 36 C120 16 220 50 360 34 S600 12 760 30 S1020 50 1200 24"/></svg>
 </header>
 <div class="strip" id="strip" aria-live="polite"></div>
 <nav class="tabs" aria-label="Sections">
@@ -233,8 +268,29 @@ const RAW=[
 ['sat','bt','14:00','Amit Nadig presents Amitharanga','live'],['sat','bt','15:30','Two Eyed Wizard','live electronic'],['sat','bt','17:15','Notep','electronic'],['sat','bt','19:00','Alboe','discovery'],['sat','bt','20:30','Monophonik','techno live'],
 ['sun','rr','16:00','Lubiana','live'],['sun','rr','17:30','Curtain Blue','electronic'],['sun','rr','19:15',"Cosmo's Midnight",'electronic'],['sun','rr','20:45','MEUTE','techno live'],
 ['sun','cs','15:00','Tamil Jazz Collective','jazz live'],['sun','cs','16:45','Notep','electronic'],['sun','cs','18:15','Yussef Dayes','jazz live'],['sun','cs','20:00','Weval','electronic live'],
-['sun','dr','14:00','Santana','discovery'],['sun','dr','15:15','Answer','discovery'],['sun','dr','16:45','Fish56Octagon','discovery'],['sun','dr','18:30','Anyasa B2B Arjun Vagale presents Housewerk','techno'],['sun','dr','20:30','Joris Voorn','techno'],
-['sun','bt','15:00','Sakré','electronic'],['sun','bt','16:30','Gndhi','discovery'],['sun','bt','18:00','SYEYL','electronic'],['sun','bt','19:30','Akashalive','discovery'],['sun','bt','20:45','Sound Therapy ft. Calm Chor, Life Enjoyers Club, Elvis Lobo, Ranjit Arapurakal','live']];
+['sun','dr','14:00','Santana','discovery'],['sun','dr','15:15','Answer','discovery'],['sun','dr','16:45','Fish56Octagon','techno'],['sun','dr','18:30','Anyasa B2B Arjun Vagale presents Housewerk','techno'],['sun','dr','20:30','Joris Voorn','techno'],
+['sun','bt','15:00','Sakré','electronic'],['sun','bt','16:30','GNDHI','live electronic'],['sun','bt','18:00','SYEYL','electronic'],['sun','bt','19:30','Akashalive','discovery'],['sun','bt','20:45','Sound Therapy ft. Calm Chor, Life Enjoyers Club, Elvis Lobo, Ranjit Arapurakal','live']];
+const GENRE=['Electro trip-hop','Bass · hip-hop grooves','Indie folk-pop','Downtempo · dub','','','Cosmic rave · live band','Melodic house','','','','','House','','Flute · Indian fusion','Didgeridoo · psychedelic dance','','','Live modular techno',
+'Soul · kora','Indo-Western electronica',"Nu-disco · dance pop",'Techno marching band','Jazz · Carnatic fusion','','Jazz · broken beat','Experimental electronica','','','House · trance · rave classics','Techno · house','Melodic techno','Lo-fi beats','Live electronic · Afro-Indian fusion','Downtempo electronica','','Live percussion jam'];
+const genreOf=i=>GENRE[i]||'Discovery · style unconfirmed';
+// approximate walking minutes between stages (estimated from the official site map; not to scale)
+const WALK={'rr-cs':8,'rr-dr':6,'rr-bt':7,'cs-dr':4,'cs-bt':6,'dr-bt':7};
+const walk=(a,b)=>a===b?0:WALK[[a,b].sort((x,y)=>['rr','cs','dr','bt'].indexOf(x)-['rr','cs','dr','bt'].indexOf(y)).join('-')];
+const STGXY={rr:[92,150],cs:[338,118],dr:[238,58],bt:[252,238]};
+const LAYERS={water:{n:'Water',c:'#5fc6e8',k:'e'},toilets:{n:'Toilets',c:'#f4d35e',k:'c'},food:{n:'Food & bars',c:'#ff9f5a',k:'F'},aid:{n:'First aid',c:'#ff6b6b',k:'+'},topup:{n:'Top-up',c:'#e8a33d',k:'g'},info:{n:'Info & lockers',c:'#c79bff',k:'i'},access:{n:'Accessibility',c:'#e9e2cf',k:'A'},smoke:{n:'Smoking',c:'#8a8f8c',k:'h'},chill:{n:'Lounges',c:'#62d68a',k:'L'}};
+const PLACES=[
+ ['food','Food Court',204,104],['food','Food Court',148,128],['food',"Dewar's Bar",116,202],['food','Corona Bar',292,110],['food','Corona Bar',302,138],['food','Red Bull Bar',204,74],['food','Red Bull Bar',236,226],['food','Bacardi Bar',276,92],['food','Bar',234,160],['food','Bar',150,226],['food','Bar',282,262],
+ ['water','RO water',152,140],['water','RO water',214,120],['water','RO water',300,152],['water','RO water',256,194],['water','RO water',186,236],
+ ['toilets','Toilets',138,114],['toilets','Toilets',206,90],['toilets','Toilets',326,148],['toilets','Toilets',100,190],
+ ['aid','Medical room + first aid',166,128],['aid','First aid',306,150],
+ ['topup','Top-up counter',130,176],['topup','Top-up counter',230,96],['topup','Top-up counter',216,190],['topup','Top-up counter',262,214],
+ ['info','Info desk / lost & found',170,192],['info','Locker room',62,256],['info','Box office',36,276],
+ ['access','Wheelchair ramp',120,136],['access','Wheelchair ramp',286,166],['access','Accessibility buggies',74,266],['access','Accessible toilets',326,160],
+ ['smoke','Smoking zone',212,82],['smoke','Smoking zone',110,216],['smoke','Smoking zone',320,132],
+ ['chill','Gate Z Lounge',160,152],['chill',"Dewar's Discoveries Lounge",150,174],['chill','Corona Vista',216,118],['chill','Elder Chill Zone + Nuvedo Rest Pod',158,108]];
+const ZONES=[['Entry Arch',58,262],['Echoes Cafe',186,168],['Greener Side · Kids',150,200],['Science Museum',128,232],['Photo exhibit',206,214],['Flow Zone',188,148],['Handcraft Market',292,200]];
+const LANDMARKS=['Entry Arch','Echoes Cafe','Info Desk','Food Court','Flow Zone','Gate Z Lounge','Handcraft Market',"Dewar's Bar (Red Riddler)",'Corona Bar (Corona Striker)','Red Bull Bar (The Dragon)','The Big Trees stage'];
+const LMXY={'Entry Arch':[58,270],'Echoes Cafe':[186,168],'Info Desk':[170,192],'Food Court':[204,104],'Flow Zone':[200,148],'Gate Z Lounge':[160,152],'Handcraft Market':[292,200],"Dewar's Bar (Red Riddler)":[116,202],'Corona Bar (Corona Striker)':[292,110],'Red Bull Bar (The Dragon)':[204,74],'The Big Trees stage':[252,238]};
 const mins=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
 const SETS=RAW.map((r,i)=>({i,day:r[0],st:r[1],start:mins(r[2]),artist:r[3],types:r[4].split(' ')}));
 for(const s of SETS){const nx=SETS.filter(o=>o.day===s.day&&o.st===s.st&&o.start>s.start).sort((a,b)=>a.start-b.start)[0];s.end=nx?nx.start:s.start+60}
@@ -258,13 +314,13 @@ const DAYN={sat:'Saturday · Dec 5',sun:'Sunday · Dec 6'};
 
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-view',window.innerWidth<600?'list':'grid'),planDay:load('ep26-pday','sat'),open:{},stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
+const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-view',window.innerWidth<600?'list':'grid'),planDay:load('ep26-pday','sat'),open:{},layers:new Set(['water','toilets','aid']),mapStage:null,stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
 const persist=()=>{save('ep26-picks',[...S.picks]);save('ep26-checks',S.checks);save('ep26-day',S.day);save('ep26-view',S.view);save('ep26-pday',S.planDay)};
 
 const lvl=(s,o)=>o.i===s.i||o.day!==s.day||o.st===s.st?0:Math.abs(o.start-s.start)<30?2:(o.start<s.end&&s.start<o.end?1:0);
 const clashesOf=s=>[...S.picks].map(i=>SETS[i]).filter(o=>lvl(s,o)===2);
 const tightOf=s=>[...S.picks].map(i=>SETS[i]).filter(o=>lvl(s,o)===1);
-const flag=(s,names)=>{const c=clashesOf(s),t=tightOf(s);const nm=L=>names?' with '+L.map(o=>esc(o.artist.replace(' presents Housewerk',''))).join(', '):'';
+const flag=(s,names)=>{const c=clashesOf(s),t=tightOf(s);const nm=L=>names?' with '+L.map(o=>esc(o.artist.replace(' presents Housewerk',''))+' · '+walk(s.st,o.st)+' min walk').join(', '):'';
  return c.length?`<span class="flag bad"><i></i>Clash${nm(c)}</span>`:t.length?`<span class="flag tight"><i></i>Tight${nm(t)}</span>`:''};
 const flagCls=s=>S.picks.has(s.i)?(clashesOf(s).length?'clash':tightOf(s).length?'tight':''):'';
 const SB_URL='https://eikqbvuuonplwhdfprta.supabase.co',SB_KEY='sb_publishable_rzJTGA5YKbZuzoi0WQm-SQ_T9R2TWoT';
@@ -361,14 +417,14 @@ function grid(){
   let hours='',lines='';for(let h=14;h<=22;h++){hours+=`<span style="top:${y(h*60)}px">${h>12?h-12:h}${h<12?'am':'pm'}</span>`;lines+=`<div class="hl" style="top:${y(h*60)+44}px"></div>`}
   const cols=SK.map(k=>{const L=SETS.filter(s=>s.day===S.day&&s.st===k);
     return `<div class="col" style="--h:${H}px">${L.map(s=>{const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-      return `<button class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" data-set="${s.i}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}">${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}</span><span class="a">${esc(s.artist)}</span>${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</button>`}).join('')}</div>`}).join('');
+      return `<button class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" data-set="${s.i}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}">${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}</span><span class="a">${esc(s.artist)}</span><span class="gq">${esc(genreOf(s.i))}</span>${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</button>`}).join('')}</div>`}).join('');
   const gs=GS[S.day].map((g,j,a)=>{const same=a.filter((o,k)=>k<j&&o[0]===g[0]).length;return `<div class="gsitem" style="top:${y(mins(g[0]))+same*34}px"><b>${fmtS(mins(g[0]))}</b> ${esc(g[1])}<br><span class="muted">${esc(g[2])}</span></div>`}).join('');
   const n=istNow(),fd=festDay(n),nl=fd===S.day&&n.m>t0&&n.m<t1?`<div class="nowline" style="top:${y(n.m)+44}px"></div>`:'';
   return `<p class="swipe small muted">Swipe sideways for all stages →</p><div class="scrollwrap"><div class="scroll"><div class="tl"><div></div>${SK.map(k=>`<div class="colh" style="--c:${STAGES[k].c}">${STAGES[k].n}</div>`).join('')}<div class="colh" style="--c:var(--gs)">Greener Side</div>
    <div class="hours" style="--h:${H}px">${hours}</div>${cols}<div class="col" style="--h:${H}px">${gs}</div>${lines}${nl}</div></div></div>`;
 }
 function liRow(s){const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><button style="all:unset;cursor:pointer" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="meta"><span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button><button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div>`}
+  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><button style="all:unset;cursor:pointer" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="genre">${esc(genreOf(s.i))}</div><div class="meta"><span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button><button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div>`}
 function list(){const L=SETS.filter(s=>s.day===S.day&&visible(s)).sort((a,b)=>a.start-b.start||SK.indexOf(a.st)-SK.indexOf(b.st));
   return L.length?`<div class="list">${L.map(liRow).join('')}</div>`:'<p class="empty">No sets match these filters.</p>'}
 
@@ -389,7 +445,9 @@ function groupPanel(){if(!sb)return'';const g=grp(),f=G.form;
    <div class="row"><button class="btn pri" data-act="ginvite" data-link="${esc(link)}">Invite friends</button><button class="btn" data-act="gcopy" data-link="${esc(link)}">Copy link</button></div></div>
   ${top.length?`<h3 class="disp" style="font-size:20px;margin:16px 0 0">Most picked in your group</h3><div class="toprow">${top.map(([i,n])=>{const s=SETS[i];return `<div><span><strong>${esc(s.artist)}</strong> <span class="muted">· ${s.day==='sat'?'Sat':'Sun'} ${fmtS(s.start)} · ${STAGES[s.st].n}</span></span><span class="going">${n} going</span></div>`}).join('')}</div>`:'<p class="small muted">Once your friends add sets, the group favourites show here and on the schedule.</p>'}
   <h3 class="disp" style="font-size:20px;margin:16px 0 6px">Meeting points</h3>
-  ${['sat','sun'].map(d=>`<div class="row" style="margin-bottom:8px"><label class="small muted" for="meet-${d}" style="width:72px">${d==='sat'?'Saturday':'Sunday'}</label><input type="text" id="meet-${d}" data-f="meet_${d}" maxlength="80" placeholder="e.g. Red Riddler sound desk, 5 PM" value="${esc(f['meet_'+d]??g['meet_'+d]??'')}" style="flex:1 1 200px"><button class="btn" data-act="gmeet" data-day="${d}" data-noday="1">Save</button></div>`).join('')}
+  ${['sat','sun'].map(d=>`<div class="row" style="margin-bottom:8px"><label class="small muted" for="meet-${d}" style="width:72px">${d==='sat'?'Saturday':'Sunday'}</label><input type="text" id="meet-${d}" data-f="meet_${d}" maxlength="80" placeholder="Pick a landmark, e.g. Echoes Cafe, 5 PM" list="landmarks" value="${esc(f['meet_'+d]??g['meet_'+d]??'')}" style="flex:1 1 200px"><button class="btn" data-act="gmeet" data-day="${d}" data-noday="1">Save</button></div>`).join('')}
+  <datalist id="landmarks">${LANDMARKS.map(l=>`<option value="${esc(l)}">`).join('')}</datalist>
+  <p class="small muted" style="margin:0">Start with a landmark name and it shows as a marker on the venue map under Festival info.</p>
   ${G.err?`<p class="err" role="alert">${esc(G.err)}</p>`:''}
   <p style="margin:10px 0 0">${G.confirmLeave?`<span class="warn">Leave ${esc(g.name)}?</span> <button class="btn" data-act="gleaveyes">Yes, leave</button> <button class="btn ghost" data-act="gleaveno">Stay</button>`:`<button class="btn ghost small" data-act="gleave">Leave group</button> <button class="btn ghost small" data-act="gnew">Join or create another</button>`}</p></section>`}
 
@@ -419,6 +477,7 @@ function vPlan(){
   const cnt=d=>all.filter(s=>s.day===d).length;
   const days=['sat','sun'].map(d=>{const L=all.filter(s=>s.day===d).sort((a,b)=>a.start-b.start);
     let body='';L.forEach((s,j)=>{const prev=L[j-1];if(prev&&s.start-prev.end>=45)body+=`<div class="gapr">${fmtS(prev.end)}–${fmtS(s.start)} · free time</div>`;
+      if(prev&&prev.st!==s.st)body+=`<div class="walk">↓ about ${walk(prev.st,s.st)} min walk to ${STAGES[s.st].n}</div>`;
       body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${flag(s,true)}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}</span></span><button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></div>`});
     return `<div class="pday ${S.planDay===d?'act':''}"><h3 class="disp">${d==='sat'?'Saturday':'Sunday'} <span>${d==='sat'?'Dec 5':'Dec 6'}</span></h3>${body||`<p class="empty">Nothing picked for ${d==='sat'?'Saturday':'Sunday'} yet.</p>`}</div>`}).join('');
   const code=encode([...S.picks]);
@@ -437,7 +496,50 @@ function vPlan(){
   ${presetCards()}`;
 }
 
-function vInfo(){return `<h2 class="disp sechead" style="margin:0 0 14px">Festival <span>info</span></h2><div class="cards">
+function venueMap(){
+ const lay=S.layers,g=grp();
+ const meets=g?['sat','sun'].map(d=>{const v=(g['meet_'+d]||'').toLowerCase();const k=LANDMARKS.find(l=>v.startsWith(l.toLowerCase().split(' (')[0]));return k?{d,k,xy:LMXY[k]}:null}).filter(Boolean):[];
+ const ico=PLACES.filter(p=>lay.has(p[0])).map(([k,n,x,y])=>`<g class="ico" transform="translate(${x} ${y})"><title>${esc(n)}</title><circle r="5.2" fill="${LAYERS[k].c}" stroke="#0a1f1d" stroke-width="1"/><text text-anchor="middle" y="2.3">${LAYERS[k].k}</text></g>`).join('');
+ const zones=ZONES.map(([n,x,y])=>`<g><circle cx="${x}" cy="${y}" r="2.4" fill="#efe8d6" opacity=".8"/><text class="lbls" x="${x+4}" y="${y+3}">${esc(n)}</text></g>`).join('');
+ const st=SK.map(k=>{const [x,y]=STGXY[k],on=S.mapStage===k;return `<g class="stg-n" data-mst="${k}" role="button" tabindex="0" aria-label="${STAGES[k].n}: show sets"><circle cx="${x}" cy="${y}" r="${on?17:14}" fill="${STAGES[k].c}" stroke="${on?'#e8f000':'#0a1f1d'}" stroke-width="${on?3:1.5}"/><text text-anchor="middle" x="${x}" y="${y+3}" style="font:700 8px Anton,sans-serif;fill:#0a1f1d">${{rr:'RR',cs:'CS',dr:'DR',bt:'BT'}[k]}</text><text class="lbl" text-anchor="middle" x="${x}" y="${y+(k==='dr'||k==='cs'?-20:27)}">${STAGES[k].n}</text></g>`}).join('');
+ const mk=meets.map(m=>`<g transform="translate(${m.xy[0]} ${m.xy[1]-12})"><path d="M0 -7 L2 -2 L7 -2 L3 1 L5 6 L0 3 L-5 6 L-3 1 L-7 -2 L-2 -2Z" fill="#e8f000" stroke="#0a1f1d" stroke-width=".8"/><text class="lbl" x="8" y="2">Meet ${m.d==='sat'?'Sat':'Sun'}</text></g>`).join('');
+ const picked=S.mapStage?SETS.filter(x=>x.day===S.day&&x.st===S.mapStage).sort((a,b)=>a.start-b.start):[];
+ const n=istNow(),fd=festDay(n);
+ const card=S.mapStage?`<div class="panel stagecard"><div class="planhead"><h3 class="disp" style="margin:0;font-size:24px;color:${STAGES[S.mapStage].c}">${STAGES[S.mapStage].n}</h3><span class="small muted">${S.day==='sat'?'Saturday':'Sunday'}</span></div>
+   ${picked.map(x=>{const now=fd===x.day&&n.m>=x.start&&n.m<x.end;return `<div class="pr"><span class="tm">${fmtS(x.start)}</span><span><strong>${esc(x.artist)}</strong>${now?' <span class="going">on now</span>':''}<span class="sub">${esc(genreOf(x.i))}</span></span><button class="rm" data-tog="${x.i}" aria-pressed="${S.picks.has(x.i)}" aria-label="${S.picks.has(x.i)?'Remove':'Add'} ${esc(x.artist)}" style="${S.picks.has(x.i)?'background:var(--neon);color:#0a1f1d;border-color:var(--neon)':''}">${S.picks.has(x.i)?'✓':'+'}</button></div>`}).join('')}
+   <div class="walktbl">${SK.filter(k=>k!==S.mapStage).map(k=>`<span>About ${walk(S.mapStage,k)} min to ${STAGES[k].n}</span>`).join('')}</div></div>`:'<p class="small muted" style="margin:10px 0 0">Tap a stage to see its sets and walking times.</p>';
+ return `<section style="margin-bottom:26px"><h2 class="disp sechead" style="margin:0 0 12px">Venue <span>map</span></h2>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · Dec 5</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · Dec 6</button></div>
+  <a class="venue pill" href="https://www.instagram.com/echoesofearthfestival/" target="_blank" rel="noopener">Official map on Instagram ↗</a></div>
+  <div class="mapwrap"><svg class="map" viewBox="0 0 400 300" role="img" aria-label="Approximate venue map with the four stages and facilities">
+   <defs><linearGradient id="rv" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2aa39a"/><stop offset="1" stop-color="#5fc6e8"/></linearGradient></defs>
+   <rect width="400" height="300" fill="#0b3532"/>
+   <path d="M0 0 H170 C150 30 110 40 80 70 C60 90 40 95 0 100Z" fill="#0e4a63" opacity=".9"/>
+   <text x="18" y="34" style="font:italic 9px 'DM Sans',sans-serif;fill:#9fd8ea">water's edge</text>
+   <path d="M400 150 C360 175 372 205 338 222 C300 242 330 272 300 300 H400Z" fill="#0e4a63" opacity=".85"/>
+   <path d="M396 150 C356 176 368 206 336 222 C300 240 326 270 296 300" fill="none" stroke="url(#rv)" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+   <path d="M58 270 C110 240 130 220 170 196 M170 196 C190 180 205 160 214 140 C222 118 230 90 238 70 M214 140 C250 135 300 128 338 118 M170 196 C140 180 110 165 92 150 M214 140 C226 175 238 205 252 238" fill="none" stroke="#e9d9a8" stroke-width="3" stroke-dasharray="1 6" stroke-linecap="round" opacity=".55"/>
+   <text x="8" y="226" style="font:700 9px 'DM Sans',sans-serif;fill:#b9d3cc" transform="rotate(-35 8 226)">Parking</text>
+   ${zones}${ico}${st}${mk}
+   <text x="8" y="292" class="lbls">Approximate · not to scale</text>
+  </svg></div>
+  <div class="layers" role="group" aria-label="Map layers">${Object.entries(LAYERS).map(([k,v])=>`<button class="chip" data-lay="${k}" aria-pressed="${lay.has(k)}"><span class="dot" style="--c:${v.c}"></span>${v.n}</button>`).join('')}</div>
+  ${card}
+  <h3 class="disp" style="font-size:22px;margin:22px 0 0">Facilities</h3>
+  <div class="facts">
+   <div><span class="k" style="background:#5fc6e8">e</span><b>RO water stations</b>Spread across the site. Bring a refillable bottle.</div>
+   <div><span class="k" style="background:#e8a33d">g</span><b>Top-up counters</b>Near the stages and food court. Check how payments work at the gate.</div>
+   <div><span class="k" style="background:#ff6b6b">+</span><b>Medical room + first aid</b>Main room near the food court, plus a first-aid point by Corona Striker.</div>
+   <div><span class="k" style="background:#c79bff">i</span><b>Info desk, lost &amp; found, lockers</b>Info desk in the centre; locker room and box office at the entry.</div>
+   <div><span class="k" style="background:#e9e2cf">A</span><b>Accessibility</b>Support buggies at the entry, wheelchair ramps and accessible toilets.</div>
+   <div><span class="k" style="background:#62d68a">L</span><b>Lounges</b>Gate Z Lounge, Dewar's Discoveries Lounge, Corona Vista, Elder Chill Zone + Nuvedo Rest Pod.</div>
+   <div><span class="k" style="background:#ff9f5a">F</span><b>Food &amp; bars</b>Two food courts, Echoes Cafe, and Dewar's, Corona, Red Bull and Bacardi bars.</div>
+   <div><span class="k" style="background:#8a8f8c">h</span><b>Smoking zones</b>Marked areas only. Emergency assembly points are signposted around the site.</div>
+  </div>
+  <p class="small muted" style="margin:10px 0 0">Positions and walking times are our estimates from the festival's published map. Follow on-site signs.</p>
+ </section>`}
+
+function vInfo(){return `${venueMap()}<h2 class="disp sechead" style="margin:0 0 14px">Festival <span>info</span></h2><div class="cards">
 <section class="panel"><h3>When &amp; where</h3><ul><li>Saturday Dec 5 and Sunday Dec 6, 2026</li><li>Gates open 1 PM both days; first sets 2 PM</li><li>Last sets start 8:45 PM</li><li>Venue: Echoes of Earth, north of Bengaluru · <a class="venue" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Open in Google Maps ↗</a></li><li>Check the festival's official channels for entry and parking details</li></ul></section>
 <section class="panel"><h3>Stages</h3><ul>${SK.map(k=>`<li><span class="stg" style="--c:${STAGES[k].c}">${STAGES[k].n}</span></li>`).join('')}<li><span class="stg" style="--c:var(--gs)">Greener Side</span> workshops, exhibits and activities</li></ul></section>
 <section class="panel"><h3>Greener Side</h3><ul><li>Best visited between 1 and 3 PM, while it's light</li><li>Ukulele and Darbuka workshops by Kadence both days (4:30 and 5:30)</li><li>Intuitive Music Exploration with XENKAT at 3:00</li><li>Full list in the timeline's Greener Side column</li></ul></section>
@@ -467,7 +569,7 @@ function toggle(i){i=+i;const s=SETS[i];
  const c=clashesOf(s);if(c.length){conflict(s,c);return}
  const t=tightOf(s);S.picks.add(i);toast('Added '+s.artist+' · '+(s.day==='sat'?'Sat':'Sun')+' '+fmt(s.start)+(t.length?' · tight with '+t[0].artist:''));render();pushPlan();ensureUser().then(()=>logE('add',i))}
 function conflict(s,c){
- const row=o=>`<div style="--c:${STAGES[o.st].c}"><strong>${esc(o.artist)}</strong><br><span class="small muted">${STAGES[o.st].n} · ${fmtS(o.start)}–${fmtS(o.end)}</span></div>`;
+ const row=o=>`<div style="--c:${STAGES[o.st].c}"><strong>${esc(o.artist)}</strong><br><span class="small muted">${STAGES[o.st].n} · ${fmtS(o.start)}–${fmtS(o.end)} · about ${walk(s.st,o.st)} min walk apart</span></div>`;
  $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><p class="flag bad" style="margin:0"><i></i>Clash</p><h3 id="sh-t" class="disp">${esc(s.artist)} clashes with your plan</h3>
   <p class="small muted" style="margin:4px 0 0">${STAGES[s.st].n} · ${s.day==='sat'?'Saturday':'Sunday'} ${fmt(s.start)} starts within 30 minutes of:</p>
   <div class="cf">${c.map(row).join('')}</div>
@@ -487,8 +589,10 @@ async function ics(){
 }
 
 document.addEventListener('click',e=>{
+ const ms=e.target.closest('[data-mst]');if(ms){S.mapStage=S.mapStage===ms.dataset.mst?null:ms.dataset.mst;render();return}
  const b=e.target.closest('[data-tog],button,[data-set]');if(!b)return;const d=b.dataset;
- if(d.pday){S.planDay=d.pday;render()}
+ if(d.lay){S.layers.has(d.lay)?S.layers.delete(d.lay):S.layers.add(d.lay);render()}
+ else if(d.pday){S.planDay=d.pday;render()}
  else if(d.day&&!d.noday){S.day=d.day;render()}
  else if(d.view){S.view=d.view;render()}
  else if(d.st){S.stages.has(d.st)&&S.stages.size>1?S.stages.delete(d.st):S.stages.add(d.st);render()}
@@ -524,7 +628,7 @@ document.addEventListener('click',e=>{
 });
 $('#back').addEventListener('click',closeSheet);
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)S.open[k]=e.target.open},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const ms=e.target.closest&&e.target.closest('[data-mst]');if(ms&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.mapStage=S.mapStage===ms.dataset.mst?null:ms.dataset.mst;render()}});
 const copyText=(t,ok)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(ok),()=>{window.prompt('Copy this link:',t)})};
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value.toLowerCase().trim();rerenderSV()}const f=e.target.dataset&&e.target.dataset.f;if(f)G.form[f]=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.f==='code'){e.preventDefault();gAction('join')}});
