@@ -782,9 +782,12 @@ const pvBtn=s=>!hasPv(s)?'':`<button class="pvb" data-play="${s.i}" aria-label="
 const AV={ready:false,map:{}};
 fetch('/api/previews').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.artists){AV.map=d.artists;AV.ready=true;render()}}).catch(()=>{});
 const hasPv=s=>!!AV.map[s.artist];
-const artOfPv=(s,n=60)=>{const r=AV.map[s.artist];return r&&r.art?r.art.replace(/\d+x\d+bb/,n+'x'+n+'bb'):''};
+const artOfPv=(s,n=60)=>{const r=AV.map[s.artist];return r&&r.art?'/api/art?u='+encodeURIComponent(r.art.replace(/\d+x\d+bb/,n+'x'+n+'bb')):''};
+// a cover that fails to load becomes the music-note tile instead of a broken image
+document.addEventListener('error',e=>{const im=e.target;if(!(im instanceof HTMLImageElement))return;const p=im.parentElement;if(!p)return;
+ if(p.classList.contains('lcov')){p.classList.add('nocov');p.innerHTML=NOTE}else if(im.classList.contains('cov')){const t=document.createElement('span');t.className='cov nocov';t.innerHTML=NOTE;im.replaceWith(t)}else if(p.classList.contains('pcov'))im.remove()},true);
 const P={more:false,cur:null,playing:false,res:null,state:'',cache:{},ctx:null,an:null,a1:null,a2:null,fake:false,raf:0,sp:false};
-async function findPreview(s){const r=AV.map[s.artist];return r?{trackName:r.track,previewUrl:r.preview,trackViewUrl:r.url}:null}
+function findPreview(s){const r=AV.map[s.artist];return r?{trackName:r.track,previewUrl:r.preview,trackViewUrl:r.url}:null}
 const WAVE0=[];
 function bars(){return [...document.querySelectorAll('#wave i,#pbars i')]}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -794,18 +797,24 @@ function vizLoop(){cancelAnimationFrame(P.raf);const b=bars();if(!P.playing||RM.
   bars().forEach((el,i,arr)=>{const n=el.parentNode.id==='wave'?26:9,j=el.parentNode.id==='wave'?i:i-(arr.length-9);let v;
    if(data){const bin=Math.floor(1+Math.pow((j%n)/n,1.7)*48);v=data[bin]/255}else v=.35+.3*Math.sin(t/180+j*1.3)*Math.sin(t/470+j*.7)+.2*Math.random();
    el.style.height=Math.max(8,Math.min(100,v*100))+'%'});P.raf=requestAnimationFrame(tick)};P.raf=requestAnimationFrame(tick)}
-function audioFor(url){const direct=url;url='/api/audio?u='+encodeURIComponent(url);if(!P.a1){P.a1=new Audio();P.a1.crossOrigin='anonymous';P.a2=new Audio();
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function audioFor(url){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const direct=url;url='/api/audio?u='+encodeURIComponent(url);if(!P.a1){P.a1=new Audio();P.a1.crossOrigin='anonymous';P.a2=new Audio();
   [P.a1,P.a2].forEach(a=>{a.addEventListener('ended',()=>{P.playing=false;paintPlayer();refreshPv();vizLoop()});a.addEventListener('timeupdate',()=>{const f=$('#pprog');if(f&&a.duration)f.style.width=(a.currentTime/a.duration*100)+'%'})});
   P.a1.addEventListener('error',()=>{if(P.fake||!P.a1.src)return;P.fake=true;P.a2.src=P.direct||P.a1.src;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{})})}
- try{if(!P.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC){P.ctx=new AC();const src=P.ctx.createMediaElementSource(P.a1);P.an=P.ctx.createAnalyser();P.an.fftSize=256;src.connect(P.an);P.an.connect(P.ctx.destination)}}if(P.ctx&&P.ctx.state==='suspended')P.ctx.resume()}catch(e){}
+ try{if(!P.ctx&&!IOS){const AC=window.AudioContext||window.webkitAudioContext;if(AC){P.ctx=new AC();const src=P.ctx.createMediaElementSource(P.a1);P.an=P.ctx.createAnalyser();P.an.fftSize=256;src.connect(P.an);P.an.connect(P.ctx.destination)}}if(P.ctx&&P.ctx.state==='suspended')P.ctx.resume()}catch(e){}
  P.fake=false;P.direct=direct;P.a2.pause();P.a1.src=url;return P.a1}
 function stopAudio(){[P.a1,P.a2].forEach(a=>{if(a)a.pause()});P.playing=false;vizLoop()}
-async function playSet(i){const s=SETS[i];
+function playSet(i){const s=SETS[i];
  if(P.cur===i&&P.res){const a=P.fake?P.a2:P.a1;if(P.playing){a.pause();P.playing=false}else{a.play().catch(()=>{});P.playing=true;P.sp=false}paintPlayer();refreshPv();vizLoop();return}
  stopAudio();P.cur=i;P.res=null;P.sp=false;P.state='loading';document.body.classList.add('playing');paintPlayer();refreshPv();
- const r=await findPreview(s);if(P.cur!==i)return;
- if(r===undefined){P.state='error';paintPlayer();return}if(!r){P.state='none';paintPlayer();return}
- P.res=r;P.state='ok';const a=audioFor(r.previewUrl);try{if(P.ctx&&P.ctx.state!=='running')await P.ctx.resume();await a.play();P.playing=true}catch(e){if(!P.fake){try{P.fake=true;P.a2.src=P.direct;await P.a2.play();P.playing=true}catch(e2){P.playing=false;toast('Tap play to start the preview')}}}
+ const r=findPreview(s);
+ if(!r){P.state='none';paintPlayer();return}
+ P.res=r;P.state='ok';const a=audioFor(r.previewUrl);
+ // play() runs straight from the tap, before anything is awaited, so phones allow it
+ const go=a.play();if(P.ctx&&P.ctx.state!=='running')P.ctx.resume().catch(()=>{});
+ const direct=()=>{if(P.fake||P.cur!==i)return;P.fake=true;P.a1.pause();P.a2.src=P.direct;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{P.playing=false;paintPlayer();refreshPv();toast('Tap ▶ again to start the preview',0)})};
+ P.playing=true;clearTimeout(P.wd);P.wd=setTimeout(()=>{if(P.cur===i&&!P.fake&&P.playing&&a.currentTime<.1)direct()},7000); // still silent after 7s: use Apple's file directly
+ Promise.resolve(go).catch(e=>{if(e&&e.name==='NotAllowedError'){P.playing=false;paintPlayer();refreshPv();vizLoop();toast('Tap ▶ again to start the preview',0)}else direct()});
  paintPlayer();refreshPv();vizLoop();ensureUser().then(()=>logE('preview',i))}
 function closePlayer(){stopAudio();P.cur=null;P.res=null;P.sp=false;document.body.classList.remove('playing');paintPlayer();refreshPv()}
 function refreshPv(){document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);if(b.classList.contains('lcov')){b.classList.toggle('on',+b.dataset.play===P.cur);return}const im=b.querySelector('.cov');b.innerHTML=(im?im.outerHTML:'')+(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
