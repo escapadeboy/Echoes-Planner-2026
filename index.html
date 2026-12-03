@@ -17,7 +17,7 @@
    PICTURE: the live stage timeline itself, picks glowing neon.
    COLOUR and TYPE: night-forest teal, sand text, one neon accent; stage colours as wayfinding. Anton + DM Sans.
    LAYOUT: countdown/now strip, tab row, then the working view; stacks to one column on phones. */
-:root{color-scheme:dark;--bg:#082826;--bg2:#0d3d39;--deep:#061f1d;--card:rgba(255,255,255,.06);--line:rgba(239,232,214,.14);
+:root{color-scheme:dark;--bg:#072a33;--bg2:#0b4048;--deep:#041a20;--card:rgba(255,255,255,.06);--line:rgba(239,232,214,.14);
 --ink:#efe8d6;--mist:#b9d3cc;--neon:#e8f000;--rr:#ff6b4a;--cs:#8fd3ff;--dr:#c79bff;--bt:#62d68a;--gs:#d4f04a;--bad:#ff6b6b;--amber:#ffb347;--river:#5fc6e8;--river2:#2aa39a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -161,6 +161,27 @@ details.more>div,details.filt>div{padding:0 14px 14px}
 .sechead{margin:28px 0 0;font-size:32px}
 .sechead::after{content:'';display:block;width:120px;height:12px;margin-top:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 C15 0 30 0 45 6 S75 12 90 6 S112 0 120 3' fill='none' stroke='%235fc6e8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center;opacity:.9}
 header{position:relative}
+header::before{content:'';position:absolute;inset:-14px calc(-1*max(4vw,14px)) 0;pointer-events:none;opacity:.5;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='16'%3E%3Cpath d='M0 10 Q15 4 30 10 T60 10' fill='none' stroke='%235fc6e8' stroke-width='.8' opacity='.35'/%3E%3C/svg%3E");
+ -webkit-mask:linear-gradient(180deg,transparent,#000 55%,#000);mask:linear-gradient(180deg,transparent,#000 55%,#000)}
+header>*{position:relative}
+.rsub{display:block;font:italic 14px 'DM Sans',sans-serif;color:var(--river);margin:2px 0 10px;letter-spacing:.01em}
+/* river view */
+.pvseg{margin-left:auto}
+.rv{display:block;width:100%;max-width:440px;height:auto;margin:6px 0 4px}
+.rv .lane{fill:rgba(255,255,255,.03)}
+.rv .lh{font:700 9px 'DM Sans',sans-serif;fill:var(--mist)}
+.rv .tk{font:10px 'DM Sans',sans-serif;fill:var(--mist)}
+.rv .nm{font:700 9.5px 'DM Sans',sans-serif;fill:#0a1f1d}
+.rv .tm2{font:9px 'DM Sans',sans-serif;fill:#0a1f1d;opacity:.8}
+.rv .flow{fill:none;stroke:url(#rvg);stroke-width:4;stroke-linecap:round}
+.rv .flow2{fill:none;stroke:#e9fbff;stroke-width:1.2;stroke-dasharray:2 9;opacity:.7}
+.rv .wk{font:700 9.5px 'DM Sans',sans-serif;fill:var(--river);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.rv .free{font:italic 9.5px 'DM Sans',sans-serif;fill:var(--mist)}
+.rv .clash{stroke:var(--bad);stroke-width:2}
+@media (prefers-reduced-motion:no-preference){.rv .flow2{animation:flow 6s linear infinite}
+ .add.ripple,.rm.ripple{animation:ripple .7s ease-out}}
+@keyframes ripple{0%{box-shadow:0 0 0 0 rgba(95,198,232,.7)}100%{box-shadow:0 0 0 18px rgba(95,198,232,0)}}
 .riverhead{position:absolute;left:calc(-1*max(4vw,14px));width:calc(100% + 2*max(4vw,14px));bottom:-6px;height:34px;pointer-events:none;overflow:visible}
 .riverhead path{fill:none;stroke-linecap:round}
 .riverhead .r1{stroke:url(#rg);stroke-width:3;opacity:.9}
@@ -355,7 +376,7 @@ const DAYN={sat:'Saturday · Dec 5',sun:'Sunday · Dec 6'};
 
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-view',window.innerWidth<600?'list':'grid'),open:{},layers:new Set(['water','toilets','aid']),mapStage:null,stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
+const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-view',window.innerWidth<600?'list':'grid'),open:{},layers:new Set(['water','toilets','aid']),mapStage:null,pview:load('ep26-pview','list'),stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
 const persist=()=>{save('ep26-picks',[...S.picks]);save('ep26-checks',S.checks);save('ep26-day',S.day);save('ep26-view',S.view);};
 
 const lvl=(s,o)=>{if(o.i===s.i||o.day!==s.day||o.st===s.st)return 0;if(Math.abs(o.start-s.start)<30)return 2;
@@ -534,6 +555,20 @@ function presetCards(){const has=S.picks.size>0;
    <div class="tops">${tops.map(s=>`<span class="stg" style="--c:${STAGES[s.st].c}">${esc(s.artist.replace(' presents Housewerk',''))}</span>`).join('')}</div>
    <button class="btn pri" data-preset="${j}">Use this plan</button></article>`}).join('')}</div>`}
 
+function riverDay(L){if(!L.length)return'';const LX={rr:0,cs:1,dr:2,bt:3},x0=40,lw=72,pm=.9;
+ const t0=Math.floor((L[0].start-20)/60)*60,t1=Math.max(...L.map(s=>s.end))+20,H=(t1-t0)*pm+28,Y=t=>24+(t-t0)*pm;
+ let g=`<svg class="rv" viewBox="0 0 ${x0+lw*4+4} ${H}" role="img" aria-label="Your day drawn as a river through the stages"><defs><linearGradient id="rvg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2aa39a"/><stop offset="1" stop-color="#5fc6e8"/></linearGradient></defs>`;
+ SK.forEach(k=>{const x=x0+LX[k]*lw;g+=`<rect class="lane" x="${x+2}" y="18" width="${lw-4}" height="${H-18}" rx="8"/><text class="lh" x="${x+lw/2}" y="12" text-anchor="middle" style="fill:${STAGES[k].c}">${STAGES[k].n.replace('The ','')}</text>`});
+ for(let t=t0;t<=t1;t+=60)g+=`<text class="tk" x="0" y="${Y(t)+3}">${fmtS(t)}</text><line x1="${x0}" x2="${x0+lw*4}" y1="${Y(t)}" y2="${Y(t)}" stroke="rgba(239,232,214,.07)"/>`;
+ const cx=s=>x0+LX[s.st]*lw+lw/2;let path='',labels='';
+ L.forEach((s,j)=>{const p=L[j-1];if(!p)return;const a=[cx(p),Y(Math.max(p.start+15,Math.min(p.end,s.start-walk(p.st,s.st))))],b=[cx(s),Y(s.start)],my=(a[1]+b[1])/2;
+  path+=`M${a[0]} ${a[1]} C${a[0]} ${my} ${b[0]} ${my} ${b[0]} ${b[1]} `;
+  if(p.st!==s.st)labels+=`<text class="wk" x="${(a[0]+b[0])/2}" y="${my+3}" text-anchor="middle">${walk(p.st,s.st)} min</text>`;
+  if(s.start-p.end>=45)labels+=`<text class="free" x="${x0+2}" y="${my+3}">free ${Math.round((s.start-p.end)/15)*15>=60?((s.start-p.end)/60).toFixed(1).replace('.0','')+' h':(s.start-p.end)+' min'}</text>`});
+ g+=`<path class="flow" d="${path}"/><path class="flow2" d="${path}"/>`;
+ L.forEach(s=>{const x=x0+LX[s.st]*lw+5,y=Y(s.start),h=Math.max(26,(s.end-s.start)*pm),bad=clashesOf(s).length;
+  g+=`<g data-set="${s.i}" style="cursor:pointer"><title>${esc(s.artist)} · ${fmt(s.start)}</title><rect x="${x}" y="${y}" width="${lw-10}" height="${h}" rx="7" fill="${STAGES[s.st].c}" class="${bad?'clash':''}"/><text class="nm" x="${x+5}" y="${y+12}">${esc(s.artist.length>11?s.artist.slice(0,10)+'…':s.artist)}</text><text class="tm2" x="${x+5}" y="${y+22}">${fmtS(s.start)}</text></g>`});
+ return g+labels+'</svg>'}
 function vPlan(){
   const has=S.picks.size>0;
   const both=S.friend?[...S.picks].filter(i=>S.friend.has(i)).map(i=>SETS[i]).sort((a,b)=>a.day.localeCompare(b.day)||a.start-b.start):[];
@@ -553,11 +588,14 @@ function vPlan(){
     let body='';L.forEach((s,j)=>{const prev=L[j-1];if(prev&&s.start-prev.end>=45)body+=`<div class="gapr">${fmtS(prev.end)}–${fmtS(s.start)} · free time</div>`;
       if(prev&&prev.st!==s.st)body+=`<div class="walk">↓ about ${walk(prev.st,s.st)} min walk to ${STAGES[s.st].n}</div>`;
       body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${flag(s,'nowalk')}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}</span></span><button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></div>`});
+    if(S.pview==='river'&&L.length)body=riverDay(L);
     return `<div class="pday ${S.day===d?'act':''}"><h3 class="disp">${d==='sat'?'Saturday':'Sunday'} <span>${d==='sat'?'Dec 5':'Dec 6'}</span></h3>${body||`<p class="empty">Nothing picked for ${d==='sat'?'Saturday':'Sunday'} yet. <button class="lnk" data-act="tosched">Add from schedule</button></p>`}</div>`}).join('');
   const code=encode([...S.picks]);
   return `<section id="myplan"><div class="planhead"><h2 class="disp sechead" style="margin:0">My <span>plan</span></h2><span class="muted small">${S.picks.size} set${S.picks.size===1?'':'s'}${nC?` · ${nC} clashing`:''}${nT?` · ${nT} tight`:''}<span id="sync">${sb&&G.user?(G.synced?' · saved':' · saving…'):''}</span></span></div>
   <div class="pctl"><div class="seg pseg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · ${cnt('sat')}</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · ${cnt('sun')}</button></div>
+  <div class="seg pvseg" role="group" aria-label="Plan view"><button data-pv="list" aria-pressed="${S.pview==='list'}">List</button><button data-pv="river" aria-pressed="${S.pview==='river'}">River</button></div>
   <button class="lnk" data-act="tosched">+ Add from schedule</button></div>
+  ${S.pview==='river'?'<span class="rsub">Your day as a river · tap a set for details</span>':''}
   ${sb&&!G.nick&&!G.nskip?`<div class="nickcard"><p><strong>Add your name</strong> so friends can see your picks when you plan together.</p><input type="text" data-f="nick" maxlength="24" placeholder="Your nickname" value="${esc(G.form.nick||'')}" aria-label="Your nickname" autocomplete="nickname"><button class="btn sky" data-act="nickcardsave">Save</button><button class="lnk" data-act="nickskip">Skip</button></div>`:''}
   <div class="pdays">${days}</div>
   ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> after the walk you\'d catch under 40 min of the earlier set':''}</p>`:''}
@@ -609,7 +647,7 @@ function venueMap(){
  const mk=meets.map(m=>`<g transform="translate(${m.xy[0]} ${m.xy[1]-12*zk}) scale(${zk})"><path d="M0 -7 L2 -2 L7 -2 L3 1 L5 6 L0 3 L-5 6 L-3 1 L-7 -2 L-2 -2Z" fill="#e8f000" stroke="#0a1f1d" stroke-width=".8"/><text class="lbl" x="8" y="2">Meet ${m.d==='sat'?'Sat':'Sun'}</text></g>`).join('');
  const card=S.mapStage&&!isPhone()?`<div class="panel stagecard">${stageCard(S.mapStage)}</div>`:`<p class="small muted" style="margin:10px 0 0">Tap a stage for its sets, nearest toilets and water, and walking times. Tap an icon to see what it is.</p>`;
  const zoomed=vw<400;
- return `<section style="margin-bottom:26px"><h2 class="disp sechead" style="margin:0 0 12px">Venue <span>map</span></h2>
+ return `<section style="margin-bottom:26px"><h2 class="disp sechead" style="margin:0">Venue <span>map</span></h2><span class="rsub">Where the rivers meet</span>
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · Dec 5</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · Dec 6</button></div>
   <a class="venue pill" href="https://www.instagram.com/echoesofearthfestival/" target="_blank" rel="noopener">Official map on Instagram ↗</a></div>
   <div class="mapwrap${S.mapFull?' full':''}">
@@ -667,7 +705,7 @@ function rerenderSV(){const sv=$('#sv');if(sv)sv.innerHTML=S.view==='grid'?grid(
 function toggle(i){i=+i;const s=SETS[i];
  if(S.picks.has(i)){S.picks.delete(i);toast('Removed '+s.artist);render();pushPlan();ensureUser().then(()=>logE('remove',i));return}
  const c=clashesOf(s);if(c.length){conflict(s,c);return}
- const t=tightOf(s);S.picks.add(i);toast('Added '+s.artist+' · '+(s.day==='sat'?'Sat':'Sun')+' '+fmt(s.start)+(t.length?' · tight with '+t[0].artist:''));render();pushPlan();ensureUser().then(()=>logE('add',i))}
+ const t=tightOf(s);S.picks.add(i);toast('Added '+s.artist+' · '+(s.day==='sat'?'Sat':'Sun')+' '+fmt(s.start)+(t.length?' · tight with '+t[0].artist:''));render();document.querySelectorAll(`[data-tog="${i}"]`).forEach(b=>{b.classList.add('ripple');setTimeout(()=>b.classList.remove('ripple'),800)});pushPlan();ensureUser().then(()=>logE('add',i))}
 function conflict(s,c){
  const row=o=>`<div style="--c:${STAGES[o.st].c}"><strong>${esc(o.artist)}</strong><br><span class="small muted">${STAGES[o.st].n} · ${fmtS(o.start)}–${fmtS(o.end)} · about ${walk(s.st,o.st)} min walk apart</span></div>`;
  $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><p class="flag bad" style="margin:0"><i></i>Clash</p><h3 id="sh-t" class="disp">${esc(s.artist)} clashes with your plan</h3>
@@ -692,6 +730,7 @@ document.addEventListener('click',e=>{
  const ms=e.target.closest('[data-mst]');if(ms){if(mapMoved)return;const k=ms.dataset.mst;if(isPhone()){S.mapStage=k;render();stageSheet(k)}else{S.mapStage=S.mapStage===k?null:k;render()}return}
  const ic=e.target.closest('[data-ico]');if(ic){if(mapMoved)return;const p=PLACES[+ic.dataset.ico];S.hl=+ic.dataset.ico;render();toast(p[1]);return}
  const nr=e.target.closest('[data-near]');if(nr){const i=+nr.dataset.near,p=PLACES[i];S.layers.add(p[0]);S.hl=i;S.mapView=clampV([p[2]-80,p[3]-60,160,120]);closeSheet();render();const m=$('#vmap');if(m)m.scrollIntoView({behavior:'smooth',block:'center'});return}
+ const pv=e.target.closest('[data-pv]');if(pv){S.pview=pv.dataset.pv;save('ep26-pview',S.pview);render();return}
  const zm=e.target.closest('[data-zoom]');if(zm){zoomMap(zm.dataset.zoom);return}
  const b=e.target.closest('[data-tog],button,[data-set]');if(!b)return;const d=b.dataset;
  if(d.lay){S.layers.has(d.lay)?S.layers.delete(d.lay):S.layers.add(d.lay);render()}
