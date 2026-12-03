@@ -450,7 +450,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 {
 const STAGES={rr:{n:'Red Riddler',c:'var(--rr)'},cs:{n:'Corona Striker',c:'var(--cs)'},dr:{n:'The Dragon',c:'var(--dr)'},bt:{n:'The Big Trees',c:'var(--bt)'}};
 const SK=['rr','cs','dr','bt'];
-const TYPES={live:'Live',electronic:'Electronic',techno:'Techno / House',jazz:'Jazz',discovery:'Discovery'};
+const TYPES={live:'Live',electronic:'Electronic',techno:'Techno / House',jazz:'Jazz',discovery:'Fresh find'};
 const RAW=[
 ['sat','rr','15:00','Sulk Station','live electronic'],['sat','rr','16:30','Hashbass','electronic'],['sat','rr','18:00','When Chai Met Toast','live'],['sat','rr','19:45','Thievery Corporation','live electronic'],
 ['sat','cs','15:45','Akashalive','discovery'],['sat','cs','17:15','Ulloo','discovery'],['sat','cs','18:45','HENGE','live'],['sat','cs','20:45','Parra for Cuva','electronic'],
@@ -460,9 +460,8 @@ const RAW=[
 ['sun','cs','15:00','Tamil Jazz Collective','jazz live'],['sun','cs','16:45','Notep','electronic'],['sun','cs','18:15','Yussef Dayes','jazz live'],['sun','cs','20:00','Weval','electronic live'],
 ['sun','dr','14:00','Santana','discovery'],['sun','dr','15:15','Answer','discovery'],['sun','dr','16:45','Fish56Octagon','techno'],['sun','dr','18:30','Anyasa B2B Arjun Vagale presents Housewerk','techno'],['sun','dr','20:30','Joris Voorn','techno'],
 ['sun','bt','15:00','Sakré','electronic'],['sun','bt','16:30','GNDHI','live electronic'],['sun','bt','18:00','SYEYL','electronic'],['sun','bt','19:30','Akashalive','discovery'],['sun','bt','20:45','Sound Therapy ft. Calm Chor, Life Enjoyers Club, Elvis Lobo, Ranjit Arapurakal','live']];
-const GENRE=['Electro trip-hop','Bass · hip-hop grooves','Indie folk-pop','Downtempo · dub','','','Cosmic rave · live band','Melodic house','','','','','House','','Flute · Indian fusion','Didgeridoo · psychedelic dance','','','Live modular techno',
-'Soul · kora','Indo-Western electronica',"Nu-disco · dance pop",'Techno marching band','Jazz · Carnatic fusion','','Jazz · broken beat','Experimental electronica','','','House · trance · rave classics','Techno · house','Melodic techno','Lo-fi beats','Live electronic · Afro-Indian fusion','Downtempo electronica','','Live percussion jam'];
-const genreOf=i=>GENRE[i]||'Discovery';
+const GENRE=["Electro trip-hop", "Bass · hip-hop grooves", "Indie folk-pop", "Downtempo · dub", "Live percussion · electronica", "Noisy electro-pop", "Cosmic rave · live band", "Melodic house", "Singer-songwriter", "Fresh find · tap to explore", "Breaks · electro · house", "House · disco · breaks", "House", "Acid house grooves", "Flute · Indian fusion", "Didgeridoo · psychedelic dance", "Organic electronica · ambient", "Indian classical meets dance", "Live modular techno", "Soul · kora", "Indo-Western electronica", "Nu-disco · dance pop", "Techno marching band", "Jazz · Carnatic fusion", "Organic electronica · ambient", "Jazz · broken beat", "Experimental electronica", "House · breaks · techno", "Hypnotic house", "House · trance · rave classics", "Techno · house", "Melodic techno", "Lo-fi beats", "Live electronic · Afro-Indian fusion", "Downtempo electronica", "Live percussion · electronica", "Live percussion jam"];
+const genreOf=i=>GENRE[i]||'Fresh find';
 // approximate walking minutes between stages (estimated from the official site map; not to scale)
 const WALK={'rr-cs':8,'rr-dr':6,'rr-bt':7,'cs-dr':4,'cs-bt':6,'dr-bt':7};
 const walk=(a,b)=>a===b?0:WALK[[a,b].sort((x,y)=>['rr','cs','dr','bt'].indexOf(x)-['rr','cs','dr','bt'].indexOf(y)).join('-')];
@@ -923,7 +922,7 @@ function vInfo(){return `${venueMap()}<h2 class="disp sechead" style="margin:0 0
  <div><span class="rsub" style="margin:0">Made by</span><h3 id="mk-h" class="disp">Nithin</h3>
  <p>I work across design, motion and code. I built this planner for my friends and me for Echoes of Earth 2026, then opened it up for everyone going. Say hi, send feedback, or tell me what to add.</p>
  <div class="mklinks"><a class="ig" href="https://www.instagram.com/escapade_boy/" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>@escapade_boy</a><a class="ig" href="mailto:nithinnarayan995@gmail.com?subject=Echoes%20Planner%20%2726"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>nithinnarayan995@gmail.com</a></div></div></section>
-<section class="panel"><h3>About this planner</h3><ul><li>Unofficial and fan-made; not affiliated with the festival</li><li>Times copied from the official schedule post, last checked Dec 3, 2026</li><li>Set lengths aren't published — allow time to move between stages</li><li>Genres come from artist pages and press; "Discovery" means we couldn't confirm an act's style, so go and find out</li></ul></section>
+<section class="panel"><h3>About this planner</h3><ul><li>Unofficial and fan-made; not affiliated with the festival</li><li>Times copied from the official schedule post, last checked Dec 3, 2026</li><li>Set lengths aren't published — allow time to move between stages</li><li>Genres come from artist pages and press; "Fresh find" marks acts we couldn't pin to a style yet, so tap play or their Instagram and find out</li></ul></section>
 </div>`}
 
 function vCheck(){const all=Object.values(CHECK).flat().length,done=Object.values(S.checks).filter(Boolean).length;
