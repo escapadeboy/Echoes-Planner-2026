@@ -890,7 +890,7 @@ function venueMap(){
  const zoomed=vw<400;
  return `<section style="margin-bottom:26px"><h2 class="disp sechead" style="margin:0">Venue <span>map</span></h2><span class="rsub">Where the rivers meet</span>
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="seg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · Dec 5</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · Dec 6</button></div>
-  <a class="venue pill" href="https://www.instagram.com/echoesofearthfestival/" target="_blank" rel="noopener">Official map on Instagram ↗</a></div>
+  <a class="venue pill" href="https://www.instagram.com/p/DgeNbLEkl6W/" target="_blank" rel="noopener">Official map on Instagram ↗</a></div>
   <div class="mapwrap${S.mapFull?' full':''}">
    <div class="mapctl" role="group" aria-label="Map controls"><button data-zoom="in" aria-label="Zoom in">+</button><button data-zoom="out" aria-label="Zoom out" ${zoomed?'':'disabled'}>−</button><button data-zoom="fit" aria-label="Fit whole map" ${zoomed?'':'disabled'}>Fit</button><button data-act="mapfull" aria-label="${S.mapFull?'Exit full screen':'Full screen'}">${S.mapFull?'✕':'⛶'}</button></div>
    <svg class="map ${vw<=230?'z2':''}" id="vmap" viewBox="${vx} ${vy} ${vw} ${vh}" role="img" aria-label="Approximate venue map with the four stages and facilities">
