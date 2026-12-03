@@ -203,6 +203,10 @@ footer .credit{font-weight:700;color:var(--ink)}footer .credit a{color:var(--lin
 .share-wa{border-color:rgba(37,211,102,.6)}.share-wa .ic{color:#25d366}.share-ig .ic{color:#f58ab8}
 .savecard{border-style:solid}.savecard p{font-size:15px}
 #ahandle,#apin{box-sizing:border-box}
+.zone-presets{margin-top:44px;padding-top:28px;border-top:1.5px solid rgba(232,240,0,.3)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(232,240,0,.6)}100%{box-shadow:0 0 0 22px rgba(232,240,0,0)}}
+.zone-plan.flash{animation:flash 1.4s ease-out 1}
+@media(prefers-reduced-motion:reduce){.zone-plan.flash{animation:none}}
 /* group flow v2 */
 .gcard{margin-top:18px;border:1px solid rgba(143,211,255,.35);border-radius:16px;padding:14px 16px;background:linear-gradient(150deg,rgba(143,211,255,.1),rgba(6,31,29,.5) 60%);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .gcard h2{margin:0;font-size:24px}.gcard h2 span{color:var(--cs)}
@@ -572,7 +576,7 @@ async function gAction(kind){if(G.busy)return;G.err='';G.busy=true;render();
   else if(kind==='leave'){await sb.from('group_members').delete().eq('group_id',G.gid).eq('user_id',G.user.id);G.gid=null;G.confirmLeave=false;await loadGroups();toast('Left the group')}}
  catch(e){G.err=(e&&e.message&&!/JWT|fetch/i.test(e.message))?e.message:'Something went wrong. Try again.'}
  finally{G.busy=false;render()}}
-const toast=(m,plan)=>{const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${plan?'<span class="tgo">View my plan →</span>':''}`;t.classList.toggle('go',!!plan);t.style.display='flex';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',plan?3600:2200)};
+const toast=(m,plan)=>{plan=plan!==0;const t=$('#toast');t.innerHTML=`<span>${esc(m)}</span>${plan?'<span class="tgo">View my plan →</span>':''}`;t.classList.toggle('go',!!plan);t.style.display='flex';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',plan?3600:2200)};
 function goPlan(){const t=$('#toast');t.style.display='none';closeSheet();const go=()=>{const el=document.getElementById('myplan')||document.querySelector('.zone-plan');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};if(location.hash&&location.hash!=='#plan'){location.hash='#plan';setTimeout(go,60)}else go()}
 
 // share code: bitmask of set indices -> base36
@@ -680,6 +684,15 @@ function riverDay(L){if(!L.length)return'';const LX={rr:0,cs:1,dr:2,bt:3},x0=40,
   g+=`<g data-set="${s.i}" style="cursor:pointer"><title>${esc(s.artist)} · ${fmt(s.start)}</title><rect x="${x}" y="${y}" width="${lw-10}" height="${h}" rx="7" fill="${STAGES[s.st].c}" class="${bad?'clash':''}"/>${(()=>{const w=s.artist.split(' '),L=[''];w.forEach(t=>{if((L[L.length-1]+' '+t).trim().length<=12||!L[L.length-1])L[L.length-1]=(L[L.length-1]+' '+t).trim();else L.push(t)});const two=L.slice(0,2);if(L.length>2)two[1]=two[1].slice(0,11)+'…';else if(two[1]&&two[1].length>12)two[1]=two[1].slice(0,11)+'…';if(two[0].length>12)two[0]=two[0].slice(0,11)+'…';
   return two.map((t,q)=>`<text class="nm" x="${x+5}" y="${y+12+q*11}">${esc(t)}</text>`).join('')+`<text class="tm2" x="${x+5}" y="${y+12+two.length*11}">${fmtS(s.start)}</text>`})()}</g>`});
  return g+labels+'</svg>'}
+function presetCards(){const has=S.picks.size>0;
+ return `<h2 class="disp sechead">Start from <span>a plan</span></h2><p class="muted small" style="margin:4px 0 0">Ready-made weekends you can load in one tap, then tweak.${has?' Loading one replaces your current picks.':''}</p>
+ <div class="presets">${PRESETS.map((p,j)=>{const L=p.ids.map(i=>SETS[i]);const sat=L.filter(s=>s.day==='sat').length,sun=L.length-sat;const stg=new Set(L.map(s=>s.st));
+  const tops=p.top.map(a=>L.find(s=>s.artist===a)).filter(Boolean);
+  return `<article class="pcard"><h3 class="disp">${esc(p.n)}</h3><p class="muted small" style="margin:0">${esc(p.d)}</p>
+   <p class="small" style="margin:0"><strong>${L.length} sets</strong> · ${sat} Sat · ${sun} Sun · ${stg.size} stages</p>
+   <div class="tops">${tops.map(s=>`<span class="stg" style="--c:${STAGES[s.st].c}">${esc(s.artist.replace(' presents Housewerk',''))}</span>`).join('')}</div>
+   <button class="btn pri" data-preset="${j}">Use this plan</button></article>`}).join('')}</div>`}
+
 function vPlan(){
   const has=S.picks.size>0;
   const both=S.friend?[...S.picks].filter(i=>S.friend.has(i)).map(i=>SETS[i]).sort((a,b)=>a.day.localeCompare(b.day)||a.start-b.start):[];
@@ -690,7 +703,8 @@ function vPlan(){
    <div class="row"><button class="btn pri" data-act="tosched">Add from schedule ↓</button>${sb&&!G.ident?'<button class="btn" data-act="acctlogin">Log in to a saved plan</button>':''}</div></section>
    ${groupPanel()}
    ${vSchedule()}
-   <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Compare with a friend</summary><div>${compare}</div></details>`;
+   <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Compare with a friend</summary><div>${compare}</div></details>
+   <section class="zone-presets">${presetCards()}</section>`;
   const all=[...S.picks].map(i=>SETS[i]);
   const nC=all.filter(s=>clashesOf(s).length).length,nT=all.filter(s=>!clashesOf(s).length&&tightOf(s).length).length;
   const cnt=d=>all.filter(s=>s.day===d).length;
@@ -715,7 +729,8 @@ function vPlan(){
    <p style="margin:14px 0 0">${S.confirmClear?`<span class="warn">Remove all ${S.picks.size} picks?</span> <button class="btn" data-act="clearyes">Yes, clear</button> <button class="btn ghost" data-act="clearno">Keep them</button>`:'<button class="btn ghost" data-act="clear">Clear my plan</button>'}</p>
   </div></details></section>
   ${groupPanel()}
-  ${vSchedule()}`;
+  ${vSchedule()}
+  <section class="zone-presets">${presetCards()}</section>`;
 }
 
 const ICONS={
@@ -921,7 +936,7 @@ document.addEventListener('click',e=>{
  else if(d.ty){S.types.has(d.ty)?S.types.delete(d.ty):S.types.add(d.ty);render()}
  else if(d.tog!==undefined){toggle(d.tog)}
  else if(d.set!==undefined){toggle(d.set)}
- else if(d.preset!==undefined){S.picks=new Set(PRESETS[+d.preset].ids);const n=[...S.picks].filter(i=>clashesOf(SETS[i]).length).length;toast('Plan added: '+PRESETS[+d.preset].n+(n?' · '+n+' clashing sets':''));render();pushPlan();ensureUser().then(()=>logE('preset'))}
+ else if(d.preset!==undefined){S.picks=new Set(PRESETS[+d.preset].ids);const n=[...S.picks].filter(i=>clashesOf(SETS[i]).length).length;render();toast('Plan added: '+PRESETS[+d.preset].n+(n?' · '+n+' clashing sets':''));pushPlan();ensureUser().then(()=>logE('preset'));setTimeout(()=>{const el=document.getElementById('myplan');if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},80)}
  else if(d.cf){resolve(d.cf,+d.i)}
  else if(d.act==='close'){closeSheet()}
  else if(d.act==='tosched'){toSched()}
