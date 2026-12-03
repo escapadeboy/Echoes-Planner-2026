@@ -1,5 +1,5 @@
 // Echoes Planner '26 service worker: keeps the app usable with weak or no signal.
-const V = 'ep26-v4';
+const V = 'ep26-v5';
 const CORE = ['/', '/index.html', '/vendor/supabase.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.hostname.endsWith('supabase.co')) return; // live data: never cache
-  if (u.origin === location.origin && u.pathname.startsWith('/api/')) return; // previews and audio: always fresh, range requests intact
+  if (u.origin === location.origin && (u.pathname.startsWith('/api/') || u.pathname.startsWith('/_vercel/'))) return; // previews and audio: always fresh, range requests intact
   if (r.mode === 'navigate') {
     // network first, fall back to the cached app when offline
     e.respondWith(fetch(r).then(res => { const c = res.clone(); caches.open(V).then(x => x.put('/index.html', c)); return res; })
