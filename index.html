@@ -27,7 +27,7 @@ h1,h2,h3,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
-header{padding:22px 0 10px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+header{padding:22px 0 30px;display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 header h1{margin:0;font-size:clamp(32px,6vw,48px);text-wrap:balance}
 header h1 span{color:var(--neon)}
 header p{margin:4px 0 0;color:var(--mist);font-size:14px}
@@ -37,6 +37,12 @@ header p{margin:4px 0 0;color:var(--mist);font-size:14px}
 @keyframes pulse{to{transform:scaleY(.45)}}
 .strip{margin:8px 0 14px;border:1px solid rgba(232,240,0,.35);border-radius:14px;padding:12px 14px;background:rgba(6,31,29,.6)}
 .strip b{color:var(--neon);font-family:Anton,sans-serif;font-weight:400;font-size:20px;letter-spacing:.02em}
+.nextup{display:grid;gap:2px;margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:rgba(232,240,0,.1);border:1px solid rgba(232,240,0,.4)}
+.nextup .lbl2{font-size:12px;letter-spacing:.06em;color:var(--neon);font-weight:700}
+.nextup strong{font-size:20px;font-family:Anton,sans-serif;font-weight:400}
+.nextup .leave{font-weight:700;color:var(--river)}.nextup .leave.now{color:var(--neon)}
+.nowd summary{cursor:pointer;font-size:14px;color:var(--mist);min-height:40px;display:flex;align-items:center}
+.offl{font-size:13px;font-weight:700;color:#0a1f1d;background:var(--amber);border-radius:8px;padding:4px 10px;margin-bottom:8px;display:inline-block}
 .nowgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
 .nowgrid div{font-size:14px;border-left:3px solid var(--c);padding-left:8px}
 .nowgrid small{display:block;color:var(--mist);font-size:13px}
@@ -92,7 +98,7 @@ details.more>div,details.filt>div{padding:0 14px 14px}
 .venue.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;white-space:normal}
 @media(min-width:900px){.pday{display:block}.pdays{grid-template-columns:1fr 1fr}.pday h3{display:block}.pseg{display:none}}
 @media(max-width:760px){.scrollwrap::after{content:'';position:absolute;top:0;right:0;bottom:0;width:32px;background:linear-gradient(90deg,rgba(8,40,38,0),var(--bg));pointer-events:none}.swipe{display:block;margin:0 0 8px}}
-@media(max-width:600px){.wave{display:none}header{padding:14px 0 4px}header h1{font-size:32px}.strip{padding:9px 12px;margin:6px 0 10px}.strip b{font-size:18px}}
+@media(max-width:600px){.wave{display:none}header{padding:14px 0 28px}header h1{font-size:32px}.strip{padding:9px 12px;margin:6px 0 10px}.strip b{font-size:18px}}
 /* groups */
 .gpanel{margin-top:22px;border:1px solid rgba(143,211,255,.35);border-radius:16px;padding:16px;background:linear-gradient(150deg,rgba(143,211,255,.08),rgba(6,31,29,.5) 60%)}
 .gpanel h2{margin:0;font-size:28px}.gpanel h2 span{color:var(--cs)}
@@ -110,6 +116,19 @@ details.more>div,details.filt>div{padding:0 14px 14px}
 .toprow{display:grid;gap:6px;margin-top:8px}
 .toprow div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}
 .sync{font-size:13px;color:var(--mist)}
+/* group flow v2 */
+.gcard{margin-top:18px;border:1px solid rgba(143,211,255,.35);border-radius:16px;padding:14px 16px;background:linear-gradient(150deg,rgba(143,211,255,.1),rgba(6,31,29,.5) 60%);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.gcard h2{margin:0;font-size:24px}.gcard h2 span{color:var(--cs)}
+.gcard p{margin:2px 0 0;color:var(--mist);font-size:14px}
+.btn.sky{background:var(--cs);border-color:var(--cs);color:#0a1f1d}
+.cboxes{display:flex;gap:6px;margin:12px 0 4px}
+.cboxes input{width:44px;height:52px;text-align:center;font:400 24px Anton,sans-serif;text-transform:uppercase;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:0}
+.cboxes input:focus{border-color:var(--cs);outline:2px solid var(--cs);outline-offset:1px}
+.nickcard{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:12px 14px;border:1px dashed rgba(143,211,255,.5);border-radius:14px;background:rgba(143,211,255,.06)}
+.nickcard p{margin:0;flex:1 1 100%;font-size:14px}
+.nickcard input{flex:1 1 160px}
+.youchip{border:1px solid rgba(143,211,255,.5);background:rgba(143,211,255,.08);color:var(--cs);border-radius:999px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px}
+@media(max-width:400px){.cboxes input{width:40px;height:48px}}
 /* timeline */
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tl{display:grid;grid-template-columns:46px repeat(5,minmax(130px,1fr));gap:6px;min-width:760px;position:relative}
@@ -142,7 +161,7 @@ details.more>div,details.filt>div{padding:0 14px 14px}
 .sechead{margin:28px 0 0;font-size:32px}
 .sechead::after{content:'';display:block;width:120px;height:12px;margin-top:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12' viewBox='0 0 120 12'%3E%3Cpath d='M0 6 C15 0 30 0 45 6 S75 12 90 6 S112 0 120 3' fill='none' stroke='%235fc6e8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left center;opacity:.9}
 header{position:relative}
-.riverhead{position:absolute;left:calc(-1*max(4vw,14px));width:calc(100% + 2*max(4vw,14px));bottom:-14px;height:48px;pointer-events:none;overflow:visible}
+.riverhead{position:absolute;left:calc(-1*max(4vw,14px));width:calc(100% + 2*max(4vw,14px));bottom:-6px;height:34px;pointer-events:none;overflow:visible}
 .riverhead path{fill:none;stroke-linecap:round}
 .riverhead .r1{stroke:url(#rg);stroke-width:3;opacity:.9}
 .riverhead .r2{stroke:var(--river);stroke-width:1.2;opacity:.35;stroke-dasharray:2 10}
@@ -150,7 +169,7 @@ header{position:relative}
 @keyframes flow{to{stroke-dashoffset:-120}}
 .strip{border-left:3px solid var(--river)}
 /* genres */
-.set .gq{font-size:12.5px;line-height:1.2;opacity:.85;padding-right:30px}
+.set .gq{font-size:13px;line-height:1.2;opacity:.85;padding-right:30px}
 .set.on .gq{opacity:.8}
 .genre{font-size:13px;color:var(--river)}
 .li.on .genre{color:var(--river)}
@@ -206,6 +225,7 @@ header{position:relative}
 .gap{color:var(--mist);font-size:13px;padding:6px 0 6px 72px;border-bottom:1px dashed var(--line)}
 .empty{color:var(--mist);padding:18px 0}
 .code{font-family:Anton,sans-serif;font-size:24px;letter-spacing:.06em;color:var(--neon);user-select:all;word-break:break-all}
+.lnk{background:none;border:0;color:var(--neon);font-weight:700;padding:10px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .toolrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
 /* info + checklist */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
@@ -225,6 +245,9 @@ header{position:relative}
 .sheet .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px}
 footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);font-size:13px}
 .toast{max-width:min(92vw,520px);text-align:center;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--neon);color:#0a1f1d;font-weight:700;padding:10px 18px;border-radius:999px;z-index:30;display:none}
+@media(max-width:760px){nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border-bottom:0;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:15;overflow:visible}
+ nav.tabs a{flex:1;justify-content:center;padding:8px 6px;font-size:15px}
+ body{padding-bottom:78px}.toast{bottom:90px}footer{padding-bottom:20px}}
 @media(max-width:600px){.li{grid-template-columns:54px minmax(0,1fr) auto}.li .tm{font-size:19px}.sheet h3{font-size:28px}}
 </style>
 </head>
@@ -234,7 +257,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
   <div>
     <h1>Echoes Planner <span>'26</span></h1>
     <p>Build your weekend at Echoes of Earth · Bengaluru · Dec 5–6, 2026 · Gates 1 PM</p>
-    <a class="venue pill" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Venue on Google Maps ↗</a>
+    <div class="row" style="gap:6px 14px"><a class="venue pill" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Venue on Google Maps ↗</a><span id="you"></span></div>
   </div>
   <div class="wave" id="wave" aria-hidden="true"></div>
   <svg class="riverhead" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2aa39a" stop-opacity="0"/><stop offset=".25" stop-color="#2aa39a"/><stop offset=".7" stop-color="#5fc6e8"/><stop offset="1" stop-color="#5fc6e8" stop-opacity=".2"/></linearGradient></defs>
@@ -242,8 +265,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 </header>
 <div class="strip" id="strip" aria-live="polite"></div>
 <nav class="tabs" aria-label="Sections">
-  <a href="#plan" data-v="plan">Plan &amp; schedule <span class="count" id="cnt">0</span></a>
-  <a href="#info" data-v="info">Festival info</a>
+  <a href="#plan" data-v="plan">Plan <span class="count" id="cnt">0</span></a>
+  <a href="#info" data-v="info">Info</a>
   <a href="#checklist" data-v="checklist">Checklist</a>
 </nav>
 <main id="main"></main>
@@ -272,7 +295,7 @@ const RAW=[
 ['sun','bt','15:00','Sakré','electronic'],['sun','bt','16:30','GNDHI','live electronic'],['sun','bt','18:00','SYEYL','electronic'],['sun','bt','19:30','Akashalive','discovery'],['sun','bt','20:45','Sound Therapy ft. Calm Chor, Life Enjoyers Club, Elvis Lobo, Ranjit Arapurakal','live']];
 const GENRE=['Electro trip-hop','Bass · hip-hop grooves','Indie folk-pop','Downtempo · dub','','','Cosmic rave · live band','Melodic house','','','','','House','','Flute · Indian fusion','Didgeridoo · psychedelic dance','','','Live modular techno',
 'Soul · kora','Indo-Western electronica',"Nu-disco · dance pop",'Techno marching band','Jazz · Carnatic fusion','','Jazz · broken beat','Experimental electronica','','','House · trance · rave classics','Techno · house','Melodic techno','Lo-fi beats','Live electronic · Afro-Indian fusion','Downtempo electronica','','Live percussion jam'];
-const genreOf=i=>GENRE[i]||'Discovery · style unconfirmed';
+const genreOf=i=>GENRE[i]||'Discovery';
 // approximate walking minutes between stages (estimated from the official site map; not to scale)
 const WALK={'rr-cs':8,'rr-dr':6,'rr-bt':7,'cs-dr':4,'cs-bt':6,'dr-bt':7};
 const walk=(a,b)=>a===b?0:WALK[[a,b].sort((x,y)=>['rr','cs','dr','bt'].indexOf(x)-['rr','cs','dr','bt'].indexOf(y)).join('-')];
@@ -314,18 +337,19 @@ const DAYN={sat:'Saturday · Dec 5',sun:'Sunday · Dec 6'};
 
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-view',window.innerWidth<600?'list':'grid'),planDay:load('ep26-pday','sat'),open:{},layers:new Set(['water','toilets','aid']),mapStage:null,stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
-const persist=()=>{save('ep26-picks',[...S.picks]);save('ep26-checks',S.checks);save('ep26-day',S.day);save('ep26-view',S.view);save('ep26-pday',S.planDay)};
+const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-view',window.innerWidth<600?'list':'grid'),open:{},layers:new Set(['water','toilets','aid']),mapStage:null,stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
+const persist=()=>{save('ep26-picks',[...S.picks]);save('ep26-checks',S.checks);save('ep26-day',S.day);save('ep26-view',S.view);};
 
-const lvl=(s,o)=>o.i===s.i||o.day!==s.day||o.st===s.st?0:Math.abs(o.start-s.start)<30?2:(o.start<s.end&&s.start<o.end?1:0);
+const lvl=(s,o)=>{if(o.i===s.i||o.day!==s.day||o.st===s.st)return 0;if(Math.abs(o.start-s.start)<30)return 2;
+ const [a,b]=o.start<s.start?[o,s]:[s,o];if(a.end<=b.start)return 0;return (b.start-walk(a.st,b.st)-a.start)<40?1:0};
 const clashesOf=s=>[...S.picks].map(i=>SETS[i]).filter(o=>lvl(s,o)===2);
 const tightOf=s=>[...S.picks].map(i=>SETS[i]).filter(o=>lvl(s,o)===1);
-const flag=(s,names)=>{const c=clashesOf(s),t=tightOf(s);const nm=L=>names?' with '+L.map(o=>esc(o.artist.replace(' presents Housewerk',''))+' · '+walk(s.st,o.st)+' min walk').join(', '):'';
+const flag=(s,names)=>{const c=clashesOf(s),t=tightOf(s);const nm=L=>names?' with '+L.map(o=>esc(o.artist.replace(' presents Housewerk',''))+(names==='nowalk'?'':' · '+walk(s.st,o.st)+' min walk')).join(', '):'';
  return c.length?`<span class="flag bad"><i></i>Clash${nm(c)}</span>`:t.length?`<span class="flag tight"><i></i>Tight${nm(t)}</span>`:''};
 const flagCls=s=>S.picks.has(s.i)?(clashesOf(s).length?'clash':tightOf(s).length?'tight':''):'';
 const SB_URL='https://eikqbvuuonplwhdfprta.supabase.co',SB_KEY='sb_publishable_rzJTGA5YKbZuzoi0WQm-SQ_T9R2TWoT';
 let sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){sb=null}
-const G={user:null,nick:'',groups:[],gid:load('ep26-gid',null),members:[],err:'',busy:false,chan:null,form:{nick:'',gname:'',code:''},confirmLeave:false,synced:false};
+const G={user:null,nick:'',groups:[],gid:load('ep26-gid',null),members:[],err:'',busy:false,chan:null,form:{nick:'',gname:'',code:''},confirmLeave:false,synced:false,mode:'',preview:null,nskip:load('ep26-nskip',false),after:null};
 async function ensureUser(){if(!sb)return null;if(G.user)return G.user;
  try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;return G.user}
   const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;G.user=data.user;return G.user}catch(e){G.err='Could not connect right now. Your plan is still saved on this phone.';return null}}
@@ -359,14 +383,26 @@ function subscribe(){if(!sb)return;if(G.chan){sb.removeChannel(G.chan);G.chan=nu
   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'groups',filter:'id=eq.'+G.gid},refreshGroup).subscribe()}
 const others=i=>G.members.filter(m=>!m.me&&m.picks.has(i));
 const grp=()=>G.groups.find(g=>g.id===G.gid);
-async function setNick(){const n=(G.form.nick||'').trim().slice(0,24);if(!n){G.err='Add a nickname first so your group knows who you are.';return false}
+async function setNick(){const n=(G.form.nick||G.nick||'').trim().slice(0,24);if(!n){G.err='Add a nickname first so your group knows who you are.';return false}
  const u=await ensureUser();if(!u)return false;const {error}=await sb.from('profiles').upsert({id:u.id,nickname:n});if(error){G.err='Could not save your nickname.';return false}G.nick=n;
  await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks]});return true}
+function nickSheet(title,after){G.after=after||null;
+ $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">${esc(title)}</h3>
+  <p class="small muted" style="margin:0 0 12px">Only people in your groups see it. No email, no sign-up.</p>
+  <div class="row"><input type="text" id="nickin" data-f="nick" maxlength="24" placeholder="e.g. Nithin" value="${esc(G.form.nick||G.nick||'')}" autocomplete="nickname" style="flex:1 1 200px"><button class="btn sky" data-act="nicksave">Save</button></div>`;
+ document.body.classList.add('open');setTimeout(()=>{const i=$('#nickin');if(i)i.focus()},50)}
+function renameSheet(){const g=grp();if(!g)return;
+ $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Rename group</h3>
+  <div class="row"><input type="text" id="gnamein" maxlength="40" value="${esc(g.name)}" style="flex:1 1 200px"><button class="btn sky" data-act="grenamesave">Save</button></div>`;
+ document.body.classList.add('open');setTimeout(()=>{const i=$('#gnamein');if(i)i.select()},50)}
+async function withNick(next){if(G.nick){next();return}nickSheet('What should friends call you?',next)}
+async function loadPreview(code){if(!sb)return;try{const {data}=await sb.rpc('preview_group',{p_code:code});if(data&&data[0])G.preview=data[0];render()}catch(e){}}
+function youChip(){const el=$('#you');if(!el)return;el.innerHTML=sb&&G.nick?`<button class="youchip" data-act="editnick" aria-label="Change your nickname">You: ${esc(G.nick)} ✎</button>`:''}
 async function gAction(kind){if(G.busy)return;G.err='';G.busy=true;render();
- try{if(kind==='create'){const name=(G.form.gname||'').trim().slice(0,40)||((G.form.nick||'My')+"'s crew");if(!(await setNick()))return;
-   const {data,error}=await sb.rpc('create_group',{p_name:name});if(error)throw error;G.pending=false;await loadGroups();const g=G.groups.find(x=>x.code===data);if(g){G.gid=g.id;await loadGroup();subscribe()}logE('group_create');toast('Group created · code '+data)}
-  else if(kind==='join'){const code=(G.form.code||'').trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(code)){G.err='Group codes are 6 letters and numbers.';return}if(!(await setNick()))return;
-   const {data,error}=await sb.rpc('join_group',{p_code:code});if(error)throw error;G.pending=false;G.gid=data;await loadGroups();logE('group_join');toast('Joined '+(grp()?.name||'group'));
+ try{if(kind==='create'){const name=((G.nick||G.form.nick||'My')+"'s crew").slice(0,40);
+   const {data,error}=await sb.rpc('create_group',{p_name:name});if(error)throw error;G.pending=false;await loadGroups();const g=G.groups.find(x=>x.code===data);if(g){G.gid=g.id;await loadGroup();subscribe()}logE('group_create');G.mode='';toast('Group created. Invite your friends.')}
+  else if(kind==='join'){const code=(G.form.code||'').trim().toUpperCase();if(!/^[A-Z2-9]{6}$/.test(code)){G.err='Group codes are 6 letters and numbers.';return}const u=await ensureUser();if(!u)return;
+   const {data,error}=await sb.rpc('join_group',{p_code:code});if(error)throw error;G.pending=false;G.mode='';G.gid=data;await loadGroups();logE('group_join');toast('Joined '+(grp()?.name||'group'));
    if(location.search)history.replaceState(null,'',location.pathname+location.hash)}
   else if(kind==='leave'){await sb.from('group_members').delete().eq('group_id',G.gid).eq('user_id',G.user.id);G.gid=null;G.confirmLeave=false;await loadGroups();toast('Left the group')}}
  catch(e){G.err=(e&&e.message&&!/JWT|fetch/i.test(e.message))?e.message:'Something went wrong. Try again.'}
@@ -377,7 +413,8 @@ const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clea
 const encode=ids=>{let b=0n;for(const i of ids)b|=1n<<BigInt(i);return 'EP26-'+b.toString(36).toUpperCase()};
 const decode=c=>{const m=String(c).trim().toUpperCase().replace(/^EP26-?/,'');if(!/^[0-9A-Z]+$/.test(m))return null;let b=0n;for(const ch of m.toLowerCase())b=b*36n+BigInt(parseInt(ch,36));const out=[];for(let i=0;i<SETS.length;i++)if(b>>BigInt(i)&1n)out.push(i);return out.length?out:null};
 
-function istNow(){const d=new Date(Date.now()+5.5*3600e3);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),m:d.getUTCHours()*60+d.getUTCMinutes(),ms:Date.now()}}
+const OVR=(()=>{const v=new URLSearchParams(location.search).get('now');if(!v)return 0;const t=Date.parse(v+':00+05:30');return isNaN(t)?0:t-Date.now()})();
+function istNow(){const ms=Date.now()+OVR,d=new Date(ms+5.5*3600e3);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),m:d.getUTCHours()*60+d.getUTCMinutes(),ms}}
 function festDay(n){if(n.y===2026&&n.mo===12&&n.d===5)return'sat';if(n.y===2026&&n.mo===12&&n.d===6)return'sun';return null}
 
 function strip(){
@@ -388,11 +425,17 @@ function strip(){
   else if(fd&&n.m>=13*60&&n.m<23*60){
     const cells=SK.map(k=>{const L=SETS.filter(s=>s.day===fd&&s.st===k);const now=L.find(s=>n.m>=s.start&&n.m<s.end);const nx=L.filter(s=>s.start>n.m).sort((a,b)=>a.start-b.start)[0];
       return `<div style="--c:${STAGES[k].c}"><strong>${esc(STAGES[k].n)}</strong><small>Now: ${now?esc(now.artist):'—'}</small><small>Next: ${nx?esc(nx.artist)+' · '+fmt(nx.start):'—'}</small></div>`}).join('');
-    const mine=[...S.picks].map(i=>SETS[i]).filter(s=>s.day===fd&&s.end>n.m).sort((a,b)=>a.start-b.start)[0];
-    h=`<b>Live now · ${fd==='sat'?'Saturday':'Sunday'}</b>${mine?`<div class="small">Next in your plan: <strong>${esc(mine.artist)}</strong> · ${fmt(mine.start)} · ${esc(STAGES[mine.st].n)}</div>`:''}<div class="nowgrid">${cells}</div>`}
+    const today=[...S.picks].map(i=>SETS[i]).filter(s=>s.day===fd).sort((a,b)=>a.start-b.start);
+    const cur=today.filter(s=>s.start<=n.m&&n.m<s.end).pop(),nx=today.find(s=>s.start>n.m);
+    let nu='';
+    if(nx){const w=cur&&cur.st!==nx.st?walk(cur.st,nx.st):0,leave=nx.start-w-n.m;
+      nu=`<div class="nextup"><span class="lbl2">Next up</span><strong>${esc(nx.artist)}</strong><span>${fmt(nx.start)} · ${esc(STAGES[nx.st].n)}</span>
+       <span class="leave ${leave<=5?'now':''}">${leave<=0?'Head over now':leave<=5?'Leave now':'Leave in '+leave+' min'}${w?` · ${w} min walk${cur?' from '+esc(cur.artist):''}`:cur?'':' '}</span></div>`}
+    else nu=today.length?'<div class="nextup"><span class="lbl2">Next up</span><strong>That\'s your last pick today</strong></div>':'<div class="nextup"><span class="lbl2">Next up</span><strong>Add sets to see what\'s next</strong></div>';
+    h=`<b>Live now · ${fd==='sat'?'Saturday':'Sunday'}</b>${cur?`<div class="small">You're at <strong>${esc(cur.artist)}</strong> · ${esc(STAGES[cur.st].n)}</div>`:''}${nu}<details class="nowd"><summary>On every stage now</summary><div class="nowgrid">${cells}</div></details>`}
   else if(n.ms>end+6*36e5){h='<b>That\'s a wrap</b><div class="muted small">Thanks for planning with Echoes Planner \'26.</div>'}
   else{h=`<b>Day one done — see you at 1 PM</b><div class="muted small">Sunday Dec 6 · ${[...S.picks].filter(i=>SETS[i].day==='sun').length} Sunday sets in your plan</div>`}
-  $('#strip').innerHTML=h;
+  $('#strip').innerHTML=(navigator.onLine?'':'<div class="offl">Offline · showing your saved plan. Changes sync when you\'re back online.</div>')+h;
 }
 
 const visible=s=>S.stages.has(s.st)&&(!S.types.size||s.types.some(t=>S.types.has(t)))&&(!S.q||s.artist.toLowerCase().includes(S.q));
@@ -429,16 +472,21 @@ function list(){const L=SETS.filter(s=>s.day===S.day&&visible(s)).sort((a,b)=>a.
   return L.length?`<div class="list">${L.map(liRow).join('')}</div>`:'<p class="empty">No sets match these filters.</p>'}
 
 function groupPanel(){if(!sb)return'';const g=grp(),f=G.form;
- if(!g){return `<section class="gpanel" id="group"><h2 class="disp">Plan with your <span>group</span></h2>
-  <p class="small muted" style="margin:6px 0 0">Make a group, send the link, and see how many of your friends are going to each set. No sign-up: just a nickname.</p>
-  <div class="gform"><label for="gnick">Your nickname</label><input type="text" id="gnick" data-f="nick" maxlength="24" placeholder="e.g. Nithin" value="${esc(f.nick||G.nick||'')}" autocomplete="nickname">
-  <label for="gcode">Have a code? Join a group</label><div class="row"><input type="text" id="gcode" data-f="code" maxlength="6" placeholder="6-letter code" value="${esc(f.code||'')}" style="text-transform:uppercase" autocomplete="off"><button class="btn pri" data-act="gjoin" ${G.busy?'disabled':''}>Join</button></div>
-  <label for="gname">Or start a new group</label><div class="row"><input type="text" id="gname" data-f="gname" maxlength="40" placeholder="Group name (optional)" value="${esc(f.gname||'')}"><button class="btn" data-act="gcreate" ${G.busy?'disabled':''}>Create group</button></div>
-  ${G.err?`<p class="err" role="alert" style="margin:0">${esc(G.err)}</p>`:''}</div></section>`}
+ if(!g){
+  const err=G.err?`<p class="err" role="alert" style="margin:8px 0 0;flex-basis:100%">${esc(G.err)}</p>`:'';
+  if(G.pending&&f.code){const p=G.preview;
+   return `<section class="gcard" id="group"><div><h2 class="disp">${p?`Join <span>${esc(p.name)}</span>`:`Join group <span>${esc(f.code)}</span>`}</h2><p>${p?`${p.members} ${p.members===1?'person':'people'} planning together · code ${esc(f.code)}`:'A friend invited you to plan together.'}</p></div>
+    <div class="row"><button class="btn sky" data-act="gjoin" ${G.busy?'disabled':''}>${G.busy?'Joining…':'Join'}</button><button class="lnk" data-act="gcancel">Not now</button></div>${err}</section>`}
+  if(G.mode==='join'){const c=(f.code||'').padEnd(6,' ');
+   return `<section class="gcard" id="group" style="display:block"><h2 class="disp">Join with a <span>code</span></h2><p>Type or paste the 6-letter code your friend sent.</p>
+    <div class="cboxes" role="group" aria-label="Group code">${[0,1,2,3,4,5].map(i=>`<input data-cb="${i}" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="1" aria-label="Letter ${i+1}" value="${esc(c[i].trim())}">`).join('')}</div>
+    <div class="row"><button class="btn sky" data-act="gjoin" ${G.busy?'disabled':''}>${G.busy?'Joining…':'Join'}</button><button class="lnk" data-act="gcancel">Back</button></div>${err}</section>`}
+  return `<section class="gcard" id="group"><div><h2 class="disp">Going with <span>friends?</span></h2><p>Plan together and see who's going to each set.</p></div>
+   <div class="row"><button class="btn sky" data-act="gstart" ${G.busy?'disabled':''}>${G.busy?'Creating…':'Start a group'}</button><button class="btn" data-act="gjoinmode">Join with a code</button></div>${err}</section>`}
  const link=location.origin+location.pathname+'?g='+g.code;
  const tally={};G.members.forEach(m=>m.picks.forEach(i=>{if(SETS[i])tally[i]=(tally[i]||0)+1}));
  const top=Object.entries(tally).filter(([,n])=>n>1).sort((a,b)=>b[1]-a[1]||SETS[a[0]].start-SETS[b[0]].start).slice(0,6);
- return `<section class="gpanel" id="group"><div class="planhead"><h2 class="disp">${esc(g.name)}</h2><span class="muted small">${G.members.length} ${G.members.length===1?'person':'people'}</span></div>
+ return `<section class="gpanel" id="group"><div class="planhead"><h2 class="disp">${esc(g.name)}</h2><span class="muted small">${G.members.length} ${G.members.length===1?'person':'people'}</span><button class="lnk" data-act="grename" style="margin-left:auto">Rename</button></div>
   ${G.groups.length>1?`<div class="row" style="margin-top:8px">${G.groups.map(x=>`<button class="chip" data-gsw="${esc(x.id)}" aria-pressed="${x.id===G.gid}">${esc(x.name)}</button>`).join('')}</div>`:''}
   <div class="mem">${G.members.map(m=>`<span class="${m.me?'me':''}">${esc(m.nick)}${m.me?' (you)':''} · ${m.picks.size}</span>`).join('')}</div>
   <div class="row" style="align-items:center;justify-content:space-between"><div><div class="small muted">Invite code</div><div class="gcode">${esc(g.code)}</div></div>
@@ -478,14 +526,15 @@ function vPlan(){
   const days=['sat','sun'].map(d=>{const L=all.filter(s=>s.day===d).sort((a,b)=>a.start-b.start);
     let body='';L.forEach((s,j)=>{const prev=L[j-1];if(prev&&s.start-prev.end>=45)body+=`<div class="gapr">${fmtS(prev.end)}–${fmtS(s.start)} · free time</div>`;
       if(prev&&prev.st!==s.st)body+=`<div class="walk">↓ about ${walk(prev.st,s.st)} min walk to ${STAGES[s.st].n}</div>`;
-      body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${flag(s,true)}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}</span></span><button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></div>`});
-    return `<div class="pday ${S.planDay===d?'act':''}"><h3 class="disp">${d==='sat'?'Saturday':'Sunday'} <span>${d==='sat'?'Dec 5':'Dec 6'}</span></h3>${body||`<p class="empty">Nothing picked for ${d==='sat'?'Saturday':'Sunday'} yet.</p>`}</div>`}).join('');
+      body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${flag(s,'nowalk')}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}</span></span><button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></div>`});
+    return `<div class="pday ${S.day===d?'act':''}"><h3 class="disp">${d==='sat'?'Saturday':'Sunday'} <span>${d==='sat'?'Dec 5':'Dec 6'}</span></h3>${body||`<p class="empty">Nothing picked for ${d==='sat'?'Saturday':'Sunday'} yet. <button class="lnk" data-act="tosched">Add from schedule</button></p>`}</div>`}).join('');
   const code=encode([...S.picks]);
   return `<section id="myplan"><div class="planhead"><h2 class="disp sechead" style="margin:0">My <span>plan</span></h2><span class="muted small">${S.picks.size} set${S.picks.size===1?'':'s'}${nC?` · ${nC} clashing`:''}${nT?` · ${nT} tight`:''}<span id="sync">${sb&&G.user?(G.synced?' · saved':' · saving…'):''}</span></span></div>
-  <div class="pctl"><div class="seg pseg" role="group" aria-label="Plan day"><button data-pday="sat" aria-pressed="${S.planDay==='sat'}">Sat · ${cnt('sat')}</button><button data-pday="sun" aria-pressed="${S.planDay==='sun'}">Sun · ${cnt('sun')}</button></div>
-  <button class="btn" data-act="tosched" style="color:var(--neon);border-color:var(--neon)">+ Add from schedule ↓</button></div>
+  <div class="pctl"><div class="seg pseg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · ${cnt('sat')}</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · ${cnt('sun')}</button></div>
+  <button class="lnk" data-act="tosched">+ Add from schedule</button></div>
+  ${sb&&!G.nick&&!G.nskip?`<div class="nickcard"><p><strong>Add your name</strong> so friends can see your picks when you plan together.</p><input type="text" data-f="nick" maxlength="24" placeholder="Your nickname" value="${esc(G.form.nick||'')}" aria-label="Your nickname" autocomplete="nickname"><button class="btn sky" data-act="nickcardsave">Save</button><button class="lnk" data-act="nickskip">Skip</button></div>`:''}
   <div class="pdays">${days}</div>
-  ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> slots overlap, so you\'ll catch part of each':''}</p>`:''}
+  ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> after the walk you\'d catch under 40 min of the earlier set':''}</p>`:''}
   <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Share, compare or export</summary><div>
    <div class="toolrow" style="margin-top:0"><section class="panel"><h3 class="disp" style="font-size:22px;margin:0 0 6px">Share with friends</h3><p class="small muted">Send the link, and friends see your plan next to theirs. Or send the code to paste under "Compare with a friend".</p><div class="code" id="mycode">${code}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="copylink">Copy share link</button><button class="btn" data-act="copy">Copy code</button><button class="btn" data-act="ics">Download calendar file</button></div></section>
    ${compare}</div>
@@ -545,7 +594,7 @@ function vInfo(){return `${venueMap()}<h2 class="disp sechead" style="margin:0 0
 <section class="panel"><h3>Greener Side</h3><ul><li>Best visited between 1 and 3 PM, while it's light</li><li>Ukulele and Darbuka workshops by Kadence both days (4:30 and 5:30)</li><li>Intuitive Music Exploration with XENKAT at 3:00</li><li>Full list in the timeline's Greener Side column</li></ul></section>
 <section class="panel"><h3>Getting around</h3><ul><li>Agree on the next stage before a set ends</li><li>Pick one meeting point per group, once you see the layout</li><li>Don't rely on mobile signal — open this page before you go</li><li>Eat before the evening run; most nights are back to back after 6 PM</li></ul></section>
 <section class="panel"><h3>Getting home</h3><ul><li>Book cabs or agree on a sober driver before the last set</li><li>Leave 10 minutes early to beat the exit and parking rush</li><li>Expect slow pickups and surge pricing right after the final sets</li></ul></section>
-<section class="panel"><h3>About this planner</h3><ul><li>Unofficial and fan-made; not affiliated with the festival</li><li>Times copied from the official schedule post, last checked Dec 3, 2026</li><li>Set lengths aren't published — allow time to move between stages</li><li>Type tags are best guesses; "Discovery" means we couldn't confirm a style</li></ul></section>
+<section class="panel"><h3>About this planner</h3><ul><li>Unofficial and fan-made; not affiliated with the festival</li><li>Times copied from the official schedule post, last checked Dec 3, 2026</li><li>Set lengths aren't published — allow time to move between stages</li><li>Genres come from artist pages and press; "Discovery" means we couldn't confirm an act's style, so go and find out</li></ul></section>
 </div>`}
 
 function vCheck(){const all=Object.values(CHECK).flat().length,done=Object.values(S.checks).filter(Boolean).length;
@@ -561,7 +610,7 @@ const toSched=()=>{const el=document.getElementById('sched');if(el)el.scrollInto
 function render(){const v=route();const sc=document.getElementById('sched'),before=sc?sc.getBoundingClientRect().top:null;$('#main').innerHTML=VIEWS[v]();
  const sc2=document.getElementById('sched');if(before!==null&&sc2&&before<window.innerHeight*.6){window.scrollBy(0,sc2.getBoundingClientRect().top-before)}
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('#cnt').textContent=S.picks.size;strip();persist()}
+ $('#cnt').textContent=S.picks.size;strip();youChip();persist()}
 function rerenderSV(){const sv=$('#sv');if(sv)sv.innerHTML=S.view==='grid'?grid():list()}
 
 function toggle(i){i=+i;const s=SETS[i];
@@ -592,7 +641,6 @@ document.addEventListener('click',e=>{
  const ms=e.target.closest('[data-mst]');if(ms){S.mapStage=S.mapStage===ms.dataset.mst?null:ms.dataset.mst;render();return}
  const b=e.target.closest('[data-tog],button,[data-set]');if(!b)return;const d=b.dataset;
  if(d.lay){S.layers.has(d.lay)?S.layers.delete(d.lay):S.layers.add(d.lay);render()}
- else if(d.pday){S.planDay=d.pday;render()}
  else if(d.day&&!d.noday){S.day=d.day;render()}
  else if(d.view){S.view=d.view;render()}
  else if(d.st){S.stages.has(d.st)&&S.stages.size>1?S.stages.delete(d.st):S.stages.add(d.st);render()}
@@ -602,17 +650,25 @@ document.addEventListener('click',e=>{
  else if(d.preset!==undefined){S.picks=new Set(PRESETS[+d.preset].ids);const n=[...S.picks].filter(i=>clashesOf(SETS[i]).length).length;toast('Plan added: '+PRESETS[+d.preset].n+(n?' · '+n+' clashing sets':''));render();pushPlan();ensureUser().then(()=>logE('preset'))}
  else if(d.cf){resolve(d.cf,+d.i)}
  else if(d.act==='close'){closeSheet()}
- else if(d.act==='tosched'){if(S.picks.size&&S.day!==S.planDay){S.day=S.planDay;render()}toSched()}
+ else if(d.act==='tosched'){toSched()}
  else if(d.act==='resetf'){S.stages=new Set(SK);S.types=new Set();render()}
  else if(d.act==='copy'){const c=$('#mycode').textContent;navigator.clipboard?.writeText(c).then(()=>toast('Code copied'),()=>toast('Select the code to copy it'))||toast('Select the code to copy it')}
  else if(d.act==='ics'){ics();logE('calendar')}
  else if(d.act==='copylink'){const u=location.origin+location.pathname+'?p='+encode([...S.picks]);copyText(u,'Share link copied');logE('share')}
- else if(d.act==='gjoin'){gAction('join')}
- else if(d.act==='gcreate'){gAction('create')}
+ else if(d.act==='gjoin'){withNick(()=>gAction('join'))}
+ else if(d.act==='gstart'){withNick(()=>gAction('create'))}
+ else if(d.act==='gjoinmode'){G.mode='join';G.err='';G.form.code='';render();setTimeout(()=>{const b=document.querySelector('[data-cb="0"]');if(b)b.focus()},30)}
+ else if(d.act==='gcancel'){G.mode='';G.pending=false;G.preview=null;G.err='';G.form.code='';if(location.search)history.replaceState(null,'',location.pathname+location.hash);render()}
+ else if(d.act==='editnick'){nickSheet('Change your nickname')}
+ else if(d.act==='nicksave'){setNick().then(ok=>{if(ok){closeSheet();toast('Saved. Hi '+G.nick+'!');const a=G.after;G.after=null;render();if(a)a()}else{toast(G.err||'Could not save')}})}
+ else if(d.act==='nickcardsave'){setNick().then(ok=>{if(ok){toast('Saved. Hi '+G.nick+'!');render()}else toast(G.err||'Could not save')})}
+ else if(d.act==='nickskip'){G.nskip=true;save('ep26-nskip',true);render()}
+ else if(d.act==='grename'){renameSheet()}
+ else if(d.act==='grenamesave'){const g=grp(),v=($('#gnamein').value||'').trim().slice(0,40);if(g&&v)sb.from('groups').update({name:v}).eq('id',g.id).then(({error})=>{if(error)toast('Could not rename');else{g.name=v;closeSheet();render();toast('Renamed')}})}
  else if(d.act==='gleave'){G.confirmLeave=true;render()}
  else if(d.act==='gleaveno'){G.confirmLeave=false;render()}
  else if(d.act==='gleaveyes'){gAction('leave')}
- else if(d.act==='gnew'){G.gid=null;G.pending=true;G.form.code='';G.members=[];subscribe();render()}
+ else if(d.act==='gnew'){G.gid=null;G.pending=false;G.mode='';G.form.code='';G.members=[];subscribe();render()}
  else if(d.act==='gcopy'){copyText(d.link,'Invite link copied')}
  else if(d.act==='ginvite'){const g=grp();if(navigator.share)navigator.share({title:"Echoes Planner '26",text:'Join '+(g?g.name:'our group')+' on Echoes Planner: code '+(g?g.code:''),url:d.link}).catch(()=>{});else copyText(d.link,'Invite link copied')}
  else if(d.act==='gmeet'){const g=grp();if(!g)return;const k='meet_'+d.day,v=(G.form[k]??g[k]??'').trim().slice(0,80);sb.from('groups').update({[k]:v||null}).eq('id',g.id).then(({error})=>{if(error)toast('Could not save');else{g[k]=v;toast('Meeting point saved')}})}
@@ -631,16 +687,28 @@ document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.datase
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();const ms=e.target.closest&&e.target.closest('[data-mst]');if(ms&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.mapStage=S.mapStage===ms.dataset.mst?null:ms.dataset.mst;render()}});
 const copyText=(t,ok)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(ok),()=>{window.prompt('Copy this link:',t)})};
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value.toLowerCase().trim();rerenderSV()}const f=e.target.dataset&&e.target.dataset.f;if(f)G.form[f]=e.target.value});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.f==='code'){e.preventDefault();gAction('join')}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nickin'){e.preventDefault();$('[data-act=nicksave]').click()}
+ const cb=e.target.dataset&&e.target.dataset.cb;if(cb!==undefined&&e.key==='Backspace'&&!e.target.value){const p=document.querySelector(`[data-cb="${+cb-1}"]`);if(p){p.focus();p.value=''}}});
+// six-box code entry
+const readBoxes=()=>[...document.querySelectorAll('[data-cb]')].map(x=>x.value.toUpperCase()).join('');
+document.addEventListener('input',e=>{const cb=e.target.dataset&&e.target.dataset.cb;if(cb===undefined)return;
+ let v=e.target.value.toUpperCase().replace(/[^A-Z2-9]/g,'');
+ if(v.length>1){const all=v.slice(0,6);document.querySelectorAll('[data-cb]').forEach((x,i)=>x.value=all[i]||'');}else e.target.value=v;
+ const code=readBoxes();G.form.code=code;
+ if(v&&v.length===1){const n=document.querySelector(`[data-cb="${+cb+1}"]`);if(n)n.focus()}
+ if(code.length===6)withNick(()=>gAction('join'))});
 document.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k!==undefined){S.checks[k]=e.target.checked;render()}});
 window.addEventListener('hashchange',()=>{closeSheet();render();if(location.hash==='#schedule')toSched();else window.scrollTo(0,0)});
 $('#wave').innerHTML=Array.from({length:26},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*80}%;animation-delay:${(i%7)*.12}s"></i>`).join('');
 const qs=new URLSearchParams(location.search);
+{const fd0=festDay(istNow());if(fd0)S.day=fd0}
 if(qs.get('p')){const ids=decode(qs.get('p'));if(ids){S.friend=new Set(ids);S.open.more=true;setTimeout(()=>toast("A friend's plan is loaded. Their picks show as F marks."),400)}}
-if(qs.get('g')){G.form.code=qs.get('g').toUpperCase().slice(0,6);G.gid=null;G.pending=true;setTimeout(()=>{const el=document.getElementById('group');if(el)el.scrollIntoView({behavior:'smooth'});const n=document.getElementById('gnick');if(n)n.focus()},500)}
+if(qs.get('g')){G.form.code=qs.get('g').toUpperCase().slice(0,6);G.gid=null;G.pending=true;loadPreview(G.form.code);setTimeout(()=>{const el=document.getElementById('group');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},500)}
 render();
 if(location.hash==='#schedule')setTimeout(toSched,50);
 if(sb){(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;await loadMine();await loadGroups();render()}}catch(e){}})()}
+window.addEventListener('online',()=>{strip();if(sb&&S.picks.size)pushPlan()});window.addEventListener('offline',strip);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 const tick=setInterval(()=>{strip();if(route()==='plan'&&S.view==='grid')rerenderSV()},60000);
 }
 </script>
