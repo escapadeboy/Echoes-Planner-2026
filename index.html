@@ -58,7 +58,7 @@ main{padding:16px 0 60px}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .chip[aria-pressed=true]{border-color:var(--neon);color:var(--neon);background:rgba(232,240,0,.1)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
-input[type=search],textarea,input[type=text]{background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:16px;min-height:44px}
+input[type=search],textarea,input[type=text],input[type=password]{background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:16px;min-height:44px}
 input[type=search]{flex:1 1 200px}
 .filters{margin:12px 0;display:grid;gap:10px}
 .btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
@@ -201,6 +201,8 @@ footer .credit{font-weight:700;color:var(--ink)}footer .credit a{color:var(--lin
 .zone-sched>*{position:relative}.zone-sched .eyebrow{color:var(--link)}
 .btn .ic{width:18px;height:18px;display:inline-block;vertical-align:-3px;margin-right:6px}
 .share-wa{border-color:rgba(37,211,102,.6)}.share-wa .ic{color:#25d366}.share-ig .ic{color:#f58ab8}
+.savecard{border-style:solid}.savecard p{font-size:15px}
+#ahandle,#apin{box-sizing:border-box}
 /* group flow v2 */
 .gcard{margin-top:18px;border:1px solid rgba(143,211,255,.35);border-radius:16px;padding:14px 16px;background:linear-gradient(150deg,rgba(143,211,255,.1),rgba(6,31,29,.5) 60%);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 .gcard h2{margin:0;font-size:24px}.gcard h2 span{color:var(--cs)}
@@ -475,7 +477,7 @@ const flag=(s,names)=>{const c=clashesOf(s),t=tightOf(s);const nm=L=>names?' wit
 const flagCls=s=>S.picks.has(s.i)?(clashesOf(s).length?'clash':tightOf(s).length?'tight':''):'';
 const SB_URL='https://eikqbvuuonplwhdfprta.supabase.co',SB_KEY='sb_publishable_rzJTGA5YKbZuzoi0WQm-SQ_T9R2TWoT';
 let sb=null;try{if(window.supabase)sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){sb=null}
-const G={user:null,nick:'',groups:[],gid:load('ep26-gid',null),members:[],err:'',busy:false,chan:null,form:{nick:'',gname:'',code:''},confirmLeave:false,synced:false,mode:'',preview:null,nskip:load('ep26-nskip',false),after:null};
+const G={ident:load('ep26-id',null),user:null,nick:'',groups:[],gid:load('ep26-gid',null),members:[],err:'',busy:false,chan:null,form:{nick:'',gname:'',code:''},confirmLeave:false,synced:false,mode:'',preview:null,nskip:load('ep26-nskip',false),after:null};
 async function ensureUser(){if(!sb)return null;if(G.user)return G.user;
  try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;return G.user}
   const {data,error}=await sb.auth.signInAnonymously();if(error)throw error;G.user=data.user;return G.user}catch(e){G.err='Could not connect right now. Your plan is still saved on this phone.';return null}}
@@ -483,9 +485,10 @@ const logE=(event,set_id=null)=>{if(sb&&G.user)sb.from('usage_events').insert({u
 let pushT=null;
 const setSync=()=>{const el=document.getElementById('sync');if(el)el.textContent=sb&&G.user?(G.synced?' · saved':' · saving…'):''};
 function pushPlan(){if(!sb)return;G.synced=false;setSync();clearTimeout(pushT);pushT=setTimeout(async()=>{const u=await ensureUser();if(!u){setSync();return}
- const {error}=await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks]});G.synced=!error;setSync()},700)}
+ let {error}=await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks],checks:S.checks});if(error&&/checks/.test(error.message||''))({error}=await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks]}));G.synced=!error;setSync()},700)}
 async function loadMine(){const u=G.user;if(!u)return;
- const [p,pl]=await Promise.all([sb.from('profiles').select('nickname').eq('id',u.id).maybeSingle(),sb.from('plans').select('picks').eq('user_id',u.id).maybeSingle()]);
+ const [p,pl]=await Promise.all([sb.from('profiles').select('nickname').eq('id',u.id).maybeSingle(),sb.from('plans').select('*').eq('user_id',u.id).maybeSingle()]);
+ if(pl.data&&pl.data.checks&&Object.keys(pl.data.checks).length&&!Object.keys(S.checks).length)S.checks=pl.data.checks;
  if(p.data){G.nick=p.data.nickname;G.form.nick=G.form.nick||G.nick}
  const remote=pl.data?pl.data.picks:null;
  if(remote&&remote.length&&!S.picks.size){S.picks=new Set(remote.filter(i=>SETS[i]));G.synced=true}
@@ -521,9 +524,37 @@ function renameSheet(){const g=grp();if(!g)return;
  $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Rename group</h3>
   <div class="row"><input type="text" id="gnamein" maxlength="40" value="${esc(g.name)}" style="flex:1 1 200px"><button class="btn sky" data-act="grenamesave">Save</button></div>`;
  document.body.classList.add('open');setTimeout(()=>{const i=$('#gnamein');if(i)i.select()},50)}
-async function withNick(next){if(G.nick){next();return}nickSheet('What should friends call you?',next)}
+async function withNick(next){if(G.nick){next();return}acctSheet('save',next,'Save your name to plan together')}
+const ACCT_ERR={not_signed_in:"Couldn't connect. Check your signal and try again.",bad_handle:'Use your Instagram handle or name (2–30 letters or numbers).',bad_pin:'Your PIN needs exactly 4 digits.',taken:'That name is already saved by someone else. Log in, or try a different one.',not_found:'No saved plan under that name. Check the spelling, or save a new one.',wrong_pin:"That PIN doesn't match. Try again.",locked:'Too many wrong tries. Try again in 15 minutes.'};
+function acctSheet(mode,after,title){G.after=after||null;G.amode=mode;const save=mode==='save';
+ $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">${esc(title||(save?'Save your plan':'Log in to your plan'))}</h3>
+  <p class="small muted" style="margin:0 0 12px">${save?'Pick a name and a 4-digit PIN. Use them to open your plan on any device. Friends in your groups see the name.':'Use the name and PIN you saved your plan with.'}</p>
+  <label class="small" for="ahandle">Instagram handle or name</label>
+  <input type="text" id="ahandle" maxlength="30" placeholder="@yourhandle" autocomplete="username" autocapitalize="none" value="${esc(G.ident?'@'+G.ident.handle:'')}" style="width:100%;margin:6px 0 12px">
+  <label class="small" for="apin">${save?'Choose a 4-digit PIN':'Your 4-digit PIN'}</label>
+  <input type="password" id="apin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="${save?'new-password':'current-password'}" placeholder="••••" style="width:100%;margin:6px 0 6px;letter-spacing:.4em;font-size:22px">
+  <p class="err" id="aerr" role="alert" style="min-height:20px;margin:4px 0 8px"></p>
+  <div class="row"><button class="btn sky" data-act="acctgo">${save?'Save my plan':'Log in'}</button><button class="lnk" data-act="${save?'acctlogin':'acctsave'}">${save?'I already saved one':'Save a new plan instead'}</button></div>
+  ${save?'<p class="small muted" style="margin:12px 0 0">Your PIN is stored scrambled, never as plain text. Forgot it? Message @escapade_boy.</p>':''}`;
+ document.body.classList.add('open');setTimeout(()=>{const i=$('#ahandle');if(i&&!i.value)i.focus();else{const p=$('#apin');if(p)p.focus()}},60)}
+function accountSheet(){$('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">${esc(G.ident.display)}</h3>
+  <p class="small muted" style="margin:0 0 14px">Your plan is saved as <strong>@${esc(G.ident.handle)}</strong>. Log in with it and your PIN on any device.</p>
+  <div class="row"><button class="btn" data-act="acctsave">Change name or PIN</button><button class="btn ghost" data-act="acctout">Log out on this device</button></div>`;document.body.classList.add('open')}
+async function acctGo(){const raw=($('#ahandle').value||'').trim(),pin=($('#apin').value||'').trim(),err=$('#aerr'),btn=$('[data-act=acctgo]');
+ if(!/^\d{4}$/.test(pin)){err.textContent=ACCT_ERR.bad_pin;return}if(raw.replace(/^@/,'').length<2){err.textContent=ACCT_ERR.bad_handle;return}
+ btn.disabled=true;btn.textContent='One moment…';const u=await ensureUser();if(!u){err.textContent=ACCT_ERR.not_signed_in;btn.disabled=false;btn.textContent='Try again';return}
+ try{if(G.amode==='save'){const {data,error}=await sb.rpc('claim_identity',{p_handle:raw,p_pin:pin,p_display:raw});if(error||data.error)throw (data&&data.error)||'not_signed_in';
+    G.ident={handle:data.handle,display:data.display};G.nick=data.display;save('ep26-id',G.ident);pushPlan();closeSheet();render();toast('Saved as @'+data.handle+'. Use it with your PIN on any device.');logE('share')}
+  else{const {data,error}=await sb.rpc('login_identity',{p_handle:raw,p_pin:pin});if(error||data.error)throw (data&&data.error)||'not_signed_in';
+    G.ident={handle:data.handle,display:data.display};G.nick=data.display;save('ep26-id',G.ident);
+    S.picks=new Set((data.picks||[]).filter(i=>SETS[i]));if(data.checks&&Object.keys(data.checks).length)S.checks=data.checks;G.synced=true;
+    closeSheet();await loadGroups();render();toast('Welcome back, '+data.display+' · '+S.picks.size+' sets loaded',1)}
+  const a=G.after;G.after=null;if(a)a()}
+ catch(e){err.textContent=ACCT_ERR[e]||ACCT_ERR.not_signed_in;btn.disabled=false;btn.textContent=G.amode==='save'?'Save my plan':'Log in'}}
+async function acctOut(){try{await sb.auth.signOut()}catch(e){}G.ident=null;save('ep26-id',null);G.user=null;G.nick='';G.groups=[];G.gid=null;G.members=[];save('ep26-gid',null);subscribe();
+ S.picks=new Set();S.checks={};closeSheet();render();toast('Logged out on this device')}
 async function loadPreview(code){if(!sb)return;try{const {data}=await sb.rpc('preview_group',{p_code:code});if(data&&data[0])G.preview=data[0];render()}catch(e){}}
-function youChip(){const el=$('#you');if(!el)return;el.innerHTML=sb&&G.nick?`<button class="youchip" data-act="editnick" aria-label="Change your nickname">You: ${esc(G.nick)} ✎</button>`:''}
+function youChip(){const el=$('#you');if(!el)return;el.innerHTML=sb&&(G.ident||G.nick)?`<button class="youchip" data-act="editnick" aria-label="Your account">You: ${esc(G.ident?G.ident.display:G.nick)} ✎</button>`:(sb?'<button class="youchip" data-act="acctlogin">Log in</button>':'')}
 function clampV([x,y,w,h]){w=Math.min(400,Math.max(100,w));h=w*.75;x=Math.min(400-w,Math.max(0,x));y=Math.min(300-h,Math.max(0,y));return[x,y,w,h]}
 function zoomMap(z){if(z==='fit'){S.mapView=null;S.hl=null}else{const [x,y,w,h]=mapView(),f=z==='in'?1/1.6:1.6,nw=w*f;S.mapView=clampV([x+(w-nw)/2,y+(h-nw*.75)/2,nw]);if(S.mapView[2]>=400)S.mapView=null}render()}
 function stageSheet(k){$('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><div id="stsheet">${stageCard(k)}</div>`;document.body.classList.add('open')}
@@ -656,7 +687,7 @@ function vPlan(){
     ${S.friend?`<p class="small" style="margin-top:10px"><strong>You're both at ${both.length} sets:</strong> ${both.map(s=>esc(s.artist)).join(', ')||'none yet'}.</p><div class="row"><button class="btn" data-act="copyfriend">Use their plan</button><button class="btn" data-act="merge">Add their picks to mine</button><button class="btn ghost" data-act="unfriend">Clear</button></div>`:'<p class="muted small" style="margin-top:8px">Their picks show as F marks on the schedule.</p>'}</section>`;
   if(!has) return `<section class="hero zone-plan"><span class="eyebrow">Your picks</span><h2 class="disp">My <span style="color:var(--neon)">plan</span></h2>
    <p>Nothing here yet. Browse all 37 sets across Red Riddler, Corona Striker, The Dragon and The Big Trees, and tap any set to add it. Clashes get flagged for you.</p>
-   <button class="btn pri" data-act="tosched">Add from schedule ↓</button></section>
+   <div class="row"><button class="btn pri" data-act="tosched">Add from schedule ↓</button>${sb&&!G.ident?'<button class="btn" data-act="acctlogin">Log in to a saved plan</button>':''}</div></section>
    ${groupPanel()}
    ${vSchedule()}
    <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Compare with a friend</summary><div>${compare}</div></details>`;
@@ -676,7 +707,7 @@ function vPlan(){
   <button class="lnk" data-act="tosched">+ Add from schedule</button></div>
   ${S.pview==='river'?'<span class="rsub">Your day as a river · tap a set for details</span>':''}
   <div class="pdays">${days}</div>
-  ${sb&&!G.nick&&!G.nskip?`<div class="nickcard"><p><strong>Add your name</strong> so friends can see your picks when you plan together.</p><input type="text" data-f="nick" maxlength="24" placeholder="Your nickname" value="${esc(G.form.nick||'')}" aria-label="Your nickname" autocomplete="nickname"><button class="btn sky" data-act="nickcardsave">Save</button><button class="lnk" data-act="nickskip">Skip</button></div>`:''}
+  ${sb&&!G.ident&&!G.nskip?`<div class="nickcard savecard"><p><strong>Save your plan</strong> under your Instagram handle or name with a 4-digit PIN, and open it on any phone or laptop.</p><button class="btn sky" data-act="acctsave">Save my plan</button><button class="lnk" data-act="acctlogin">I already saved one</button><button class="lnk" data-act="nickskip">Not now</button></div>`:''}
   ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> after the walk you\'d catch under 40 min of the earlier set':''}</p>`:''}
   <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Share, compare or export</summary><div>
    <div class="toolrow" style="margin-top:0"><section class="panel"><h3 class="disp" style="font-size:22px;margin:0 0 6px">Share with friends</h3><p class="small muted">Send the link, and friends see your plan next to theirs. Or send the code to paste under "Compare with a friend".</p><div class="code" id="mycode">${code}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="copylink">Copy share link</button><button class="btn share-wa" data-act="sharewa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.9 7.9c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.7 1.9.6.4 1 .6 1.3.7.2.1.4 0 .5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.4 0 .5-.2 1.3-.9 1.7-.6.4-1.5.6-3.2-.1-1.8-.7-3.3-2.2-4.3-3.7-.9-1.4-1-2.6-.6-3.4z" fill="currentColor"/></svg>WhatsApp</button><button class="btn share-ig" data-act="shareig"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram</button><button class="btn" data-act="copy">Copy code</button><button class="btn" data-act="ics">Download calendar file</button></div></section>
@@ -908,7 +939,11 @@ document.addEventListener('click',e=>{
  else if(d.act==='gjoinmode'){G.mode='join';G.err='';G.form.code='';render();setTimeout(()=>{const b=document.querySelector('[data-cb="0"]');if(b)b.focus()},30)}
  else if(d.act==='gcancel'){G.mode='';G.pending=false;G.preview=null;G.err='';G.form.code='';if(location.search)history.replaceState(null,'',location.pathname+location.hash);render()}
  else if(d.act==='mapfull'){S.mapFull=!S.mapFull;if(S.mapFull&&isPhone()&&!S.mapView&&innerHeight>innerWidth)S.mapView=clampV([75,56,250,187.5]);document.body.classList.toggle('mapfull',S.mapFull);render()}
- else if(d.act==='editnick'){nickSheet('Change your nickname')}
+ else if(d.act==='editnick'){if(G.ident)accountSheet();else acctSheet('save')}
+ else if(d.act==='acctsave'){acctSheet('save',G.after)}
+ else if(d.act==='acctlogin'){acctSheet('login',G.after)}
+ else if(d.act==='acctgo'){acctGo()}
+ else if(d.act==='acctout'){acctOut()}
  else if(d.act==='nicksave'){setNick().then(ok=>{if(ok){closeSheet();toast('Saved. Hi '+G.nick+'!');const a=G.after;G.after=null;render();if(a)a()}else{toast(G.err||'Could not save')}})}
  else if(d.act==='nickcardsave'){setNick().then(ok=>{if(ok){toast('Saved. Hi '+G.nick+'!');render()}else toast(G.err||'Could not save')})}
  else if(d.act==='nickskip'){G.nskip=true;save('ep26-nskip',true);render()}
@@ -929,11 +964,11 @@ document.addEventListener('click',e=>{
  else if(d.act==='clear'){S.confirmClear=true;render()}
  else if(d.act==='clearyes'){S.picks.clear();S.confirmClear=false;render();pushPlan()}
  else if(d.act==='clearno'){S.confirmClear=false;render()}
- else if(d.act==='uncheck'){S.checks={};render()}
+ else if(d.act==='uncheck'){S.checks={};render();if(sb&&G.user)pushPlan()}
 });
 $('#back').addEventListener('click',closeSheet);
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)S.open[k]=e.target.open},true);
-document.addEventListener('keydown',e=>{const ig=e.target.closest&&e.target.closest('[data-ig]');if(ig&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ig.click();return}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='ahandle'||e.target.id==='apin')){e.preventDefault();acctGo();return}const ig=e.target.closest&&e.target.closest('[data-ig]');if(ig&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ig.click();return}
  if(e.key==='Escape'){if(S.mapFull){S.mapFull=false;document.body.classList.remove('mapfull');render()}closeSheet()}const ms=e.target.closest&&e.target.closest('[data-mst]');if(ms&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.mapStage=S.mapStage===ms.dataset.mst?null:ms.dataset.mst;render()}});
 const copyText=(t,ok)=>{(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(ok),()=>{window.prompt('Copy this link:',t)})};
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value.toLowerCase().trim();rerenderSV()}const f=e.target.dataset&&e.target.dataset.f;if(f)G.form[f]=e.target.value});
@@ -947,7 +982,7 @@ document.addEventListener('input',e=>{const cb=e.target.dataset&&e.target.datase
  const code=readBoxes();G.form.code=code;
  if(v&&v.length===1){const n=document.querySelector(`[data-cb="${+cb+1}"]`);if(n)n.focus()}
  if(code.length===6)withNick(()=>gAction('join'))});
-document.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k!==undefined){S.checks[k]=e.target.checked;render()}});
+document.addEventListener('change',e=>{const k=e.target.dataset.ck;if(k!==undefined){S.checks[k]=e.target.checked;render();if(sb&&G.user)pushPlan()}});
 window.addEventListener('hashchange',()=>{closeSheet();render();if(location.hash==='#schedule')toSched();else window.scrollTo(0,0)});
 $('#wave').innerHTML=Array.from({length:26},(_,i)=>`<i style="height:${20+Math.abs(Math.sin(i*.7)*Math.cos(i*.23))*80}%;animation-delay:${(i%7)*.12}s"></i>`).join('');
 document.querySelectorAll('#wave i').forEach(el=>WAVE0.push(el.style.height));
@@ -957,7 +992,7 @@ if(qs.get('p')){const ids=decode(qs.get('p'));if(ids){S.friend=new Set(ids);S.op
 if(qs.get('g')){G.form.code=qs.get('g').toUpperCase().slice(0,6);G.gid=null;G.pending=true;loadPreview(G.form.code);setTimeout(()=>{const el=document.getElementById('group');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},500)}
 render();
 if(location.hash==='#schedule')setTimeout(toSched,50);
-if(sb){(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;await loadMine();await loadGroups();render()}}catch(e){}})()}
+if(sb){(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;if(G.ident){const {data}=await sb.rpc('my_identity');if(!data){G.ident=null;save('ep26-id',null);setTimeout(()=>toast('You logged in on another device. Log in again here to keep syncing.'),800)}else{G.ident={handle:data.handle,display:data.display};save('ep26-id',G.ident)}}await loadMine();await loadGroups();render()}}catch(e){}})()}
 window.addEventListener('online',()=>{strip();if(sb&&S.picks.size)pushPlan()});window.addEventListener('offline',strip);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 const tick=setInterval(()=>{strip();if(route()==='plan'&&S.view==='grid')rerenderSV()},60000);
