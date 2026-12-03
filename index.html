@@ -421,6 +421,12 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--mist);fo
 /* Instagram handles are real links, tappable on their own */
 .ltext{flex:1;min-width:0}.ltext .igs{display:flex;flex-wrap:wrap;gap:0 10px}.ltext a.ig{margin-left:0}
 .set .igt{z-index:2}.set .igt a{pointer-events:auto;position:relative;z-index:2;color:inherit;text-decoration:none;padding:2px 0}.set .igt a:hover{text-decoration:underline}
+
+/* your own checklist items */
+.ckm{align-items:center}.ckm label{display:flex;gap:12px;align-items:flex-start;flex:1;cursor:pointer;min-width:0}.ckm label span{overflow-wrap:anywhere}
+.ckdel{all:unset;flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:22px;line-height:1;color:var(--mist);cursor:pointer}
+.ckdel:hover,.ckdel:focus-visible{background:rgba(255,255,255,.08);color:#fff;outline:2px solid var(--neon);outline-offset:-2px}
+.ckadd{display:flex;gap:8px;margin-top:12px}.ckadd input{flex:1;min-width:0}.ckadd .btn{flex:none}
 </style>
 </head>
 <body>
@@ -932,10 +938,20 @@ function vInfo(){return `${venueMap()}<h2 class="disp sechead" style="margin:0 0
 <section class="panel"><h3>About this planner</h3><ul><li>Unofficial and fan-made; not affiliated with the festival</li><li>Times copied from the official schedule post, last checked Dec 3, 2026</li><li>Set lengths aren't published — allow time to move between stages</li><li>Genres come from artist pages and press; "Fresh find" marks acts we couldn't pin to a style yet, so tap play or their Instagram and find out</li></ul></section>
 </div>`}
 
-function vCheck(){const all=Object.values(CHECK).flat().length,done=Object.values(S.checks).filter(Boolean).length;
+function vCheck(){const mine=Array.isArray(S.checks._mine)?S.checks._mine:[];
+ const all=Object.values(CHECK).flat().length+mine.length,done=Object.entries(S.checks).filter(([k,v])=>k!=='_mine'&&v===true).length;
+ const own=`<section class="panel mine"><h3>Your own items</h3>${mine.length?`<div class="bar"><i style="width:${mine.filter(m=>S.checks['mine|'+m.id]).length/mine.length*100}%"></i></div>`:''}
+  ${mine.map(m=>{const k='mine|'+m.id,on=!!S.checks[k];return `<div class="ck ckm ${on?'done':''}"><label><input type="checkbox" data-ck="${esc(k)}" ${on?'checked':''}><span>${esc(m.t)}</span></label><button class="ckdel" data-act="ckdel" data-id="${esc(m.id)}" aria-label="Delete ${esc(m.t)}">×</button></div>`}).join('')}
+  <form class="ckadd" id="ckadd"><input id="ckin" type="text" maxlength="80" placeholder="Add something, e.g. sunscreen" aria-label="Add your own checklist item" autocomplete="off"><button class="btn" type="submit">Add</button></form>
+  ${mine.length?'':'<p class="muted" style="margin:8px 0 0;font-size:13px">Anything else you need to pack or do. Only you see these.</p>'}</section>`;
  return `<h2 class="disp sechead" style="margin:0">Your <span>checklist</span></h2><p class="muted" style="margin:4px 0 14px">${done} of ${all} done · saved in this browser</p><div class="cards">${Object.entries(CHECK).map(([g,items])=>{const d=items.filter(t=>S.checks[g+'|'+t]).length;
-  return `<section class="panel"><h3>${g}</h3><div class="bar"><i style="width:${d/items.length*100}%"></i></div>${items.map(t=>{const k=g+'|'+t,on=!!S.checks[k];return `<label class="ck ${on?'done':''}"><input type="checkbox" data-ck="${esc(k)}" ${on?'checked':''}><span>${esc(t)}</span></label>`}).join('')}</section>`}).join('')}</div>
+  return `<section class="panel"><h3>${g}</h3><div class="bar"><i style="width:${d/items.length*100}%"></i></div>${items.map(t=>{const k=g+'|'+t,on=!!S.checks[k];return `<label class="ck ${on?'done':''}"><input type="checkbox" data-ck="${esc(k)}" ${on?'checked':''}><span>${esc(t)}</span></label>`}).join('')}</section>`}).join('')}${own}</div>
   <p style="margin-top:14px"><button class="btn ghost" data-act="uncheck">Untick everything</button></p>`}
+// your own checklist items live in S.checks._mine, so they save and sync with the rest of the checklist
+document.addEventListener('submit',e=>{if(e.target.id!=='ckadd')return;e.preventDefault();const t=$('#ckin').value.trim().slice(0,80);if(!t)return;
+ const mine=Array.isArray(S.checks._mine)?S.checks._mine:[];if(mine.length>=40){toast('That’s plenty! Delete one to add more',0);return}
+ if(mine.some(m=>m.t.toLowerCase()===t.toLowerCase())){toast('Already on your list',0);return}
+ S.checks._mine=[...mine,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t}];render();if(sb&&G.user)pushPlan();const i=$('#ckin');if(i)i.focus()});
 
 const closeSheet=()=>document.body.classList.remove('open');
 
@@ -1037,7 +1053,8 @@ document.addEventListener('click',e=>{
  else if(d.act==='clear'){S.confirmClear=true;render()}
  else if(d.act==='clearyes'){S.picks.clear();S.confirmClear=false;render();pushPlan()}
  else if(d.act==='clearno'){S.confirmClear=false;render()}
- else if(d.act==='uncheck'){S.checks={};render();if(sb&&G.user)pushPlan()}
+ else if(d.act==='uncheck'){S.checks=S.checks._mine?{_mine:S.checks._mine}:{};render();if(sb&&G.user)pushPlan()}
+ else if(d.act==='ckdel'){S.checks._mine=(S.checks._mine||[]).filter(m=>m.id!==d.id);delete S.checks['mine|'+d.id];render();toast('Removed from your checklist',0);if(sb&&G.user)pushPlan()}
 });
 $('#back').addEventListener('click',closeSheet);
 document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)S.open[k]=e.target.open},true);
