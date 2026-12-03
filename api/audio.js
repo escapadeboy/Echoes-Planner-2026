@@ -16,6 +16,7 @@ module.exports = async function handler(req, res) {
     const v = r.headers.get(h); if (v) res.setHeader(h, v);
   }
   if (!r.headers.get('accept-ranges')) res.setHeader('accept-ranges', 'bytes');
+  if (/\.m4a$/i.test(u.pathname)) res.setHeader('content-type', 'audio/mp4'); // Apple labels previews audio/x-m4p, which some browsers refuse
   res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, immutable');
   res.end(Buffer.from(await r.arrayBuffer()));
 };
