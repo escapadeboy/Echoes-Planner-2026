@@ -474,9 +474,7 @@ body.disc-open #disc{display:block}body.disc-open{overflow:hidden}body.disc-open
 .dpromo .dpi{font-size:26px}.dpromo strong{display:block;font-size:17px}.dpromo>span:nth-child(2) span{font-size:14px;opacity:.85}.dpromo .dgo{margin-left:auto;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--neon);color:#0a1f1d;font-size:16px}
 .padd{font-weight:800;font-size:18px}.padd.on{background:var(--neon);color:#0a1f1d}
 @media(max-width:760px){
- body.disc-open nav.tabs{background:rgba(4,17,15,.96)}
  .dinner{padding:112px 20px calc(86px + env(safe-area-inset-bottom))}
-  nav.tabs a{padding:8px 4px;font-size:14px}nav.tabs .tdisc span{display:none}
  .dname{font-size:clamp(28px,8vw,38px)}
 }
 @media(max-height:700px){.dcov{width:min(56vw,240px,30vh)}.dname{font-size:28px}.dinner{gap:8px}}
@@ -491,6 +489,20 @@ body.disc-open #disc{display:block}body.disc-open{overflow:hidden}body.disc-open
 #dcount{font-weight:700;color:#fff}
 @media(max-width:760px){.dnext{bottom:calc(78px + env(safe-area-inset-bottom))}.dinner{padding-bottom:calc(140px + env(safe-area-inset-bottom))}}
 @media(max-height:700px){.dnext .dchev{width:20px;height:20px}}
+
+/* tab bar: icons only show on phones; on desktop the tabs stay a text row */
+nav.tabs .tic{display:contents}nav.tabs .ti{display:none}nav.tabs .tlab{order:-1}
+@media(max-width:760px){
+ nav.tabs{background:#020c0b;border-top:1px solid rgba(232,240,0,.22);box-shadow:0 -10px 30px rgba(0,0,0,.55);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:0;backdrop-filter:none}
+ nav.tabs a{flex:1;flex-direction:column;gap:3px;padding:4px 2px 2px;min-height:56px;border-radius:14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.62);background:none!important;letter-spacing:.01em}
+ nav.tabs .tic{display:grid;place-items:center;position:relative;width:60px;height:30px;border-radius:999px;transition:background .2s}
+ nav.tabs .ti{display:block;width:22px;height:22px}nav.tabs .tlab{order:0}
+ nav.tabs a[aria-current=page]{color:#fff}
+ nav.tabs a[aria-current=page] .tic{background:var(--neon);color:#0a1f1d}
+ nav.tabs a:focus-visible{outline:2px solid var(--neon);outline-offset:-2px}
+ nav.tabs .count{position:absolute;top:-5px;right:6px;min-width:18px;height:18px;box-sizing:border-box;padding:0 5px;border-radius:999px;background:#ff6b5a;color:#fff;font-size:11px;line-height:18px;text-align:center;border:2px solid #020c0b}
+ nav.tabs .count:empty,nav.tabs .count.zero{display:none}
+}
 </style>
 </head>
 <body>
@@ -507,10 +519,10 @@ body.disc-open #disc{display:block}body.disc-open{overflow:hidden}body.disc-open
 </header>
 <div class="strip" id="strip" aria-live="polite"></div>
 <nav class="tabs" aria-label="Sections">
-  <a href="#plan" data-v="plan">Plan <span class="count" id="cnt">0</span></a>
-  <a href="#discover" data-v="discover" class="tdisc"><span aria-hidden="true">🎧</span> Discover</a>
-  <a href="#info" data-v="info">Info</a>
-  <a href="#checklist" data-v="checklist">Checklist</a>
+  <a href="#plan" data-v="plan"><span class="tic"><svg class="ti" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count" id="cnt">0</span></span><span class="tlab">Plan</span></a>
+  <a href="#discover" data-v="discover" class="tdisc"><span class="tic"><svg class="ti" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15a2 2 0 0 1 2-2h1v7H6a2 2 0 0 1-2-2zM20 15a2 2 0 0 0-2-2h-1v7h1a2 2 0 0 0 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tlab">Discover</span></a>
+  <a href="#info" data-v="info"><span class="tic"><svg class="ti" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v6M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tlab">Info</span></a>
+  <a href="#checklist" data-v="checklist"><span class="tic"><svg class="ti" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 12l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tlab">Checklist</span></a>
 </nav>
 <main id="main"></main>
 <footer>
@@ -1115,7 +1127,7 @@ function render(){const v=route();const sc=document.getElementById('sched'),befo
  const sc2=document.getElementById('sched');if(before!==null&&sc2&&before<window.innerHeight*.6){window.scrollBy(0,sc2.getBoundingClientRect().top-before)}
  document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='discover')openDisc();else if(document.body.classList.contains('disc-open'))closeDisc();dSync();if(P.cur!==null)paintPlayer();
- $('#cnt').textContent=S.picks.size;fitSets();strip();youChip();persist();refreshPv();const ss=$('#stsheet');if(ss&&S.mapStage)ss.innerHTML=stageCard(S.mapStage)}
+ $('#cnt').textContent=S.picks.size;$('#cnt').classList.toggle('zero',!S.picks.size);fitSets();strip();youChip();persist();refreshPv();const ss=$('#stsheet');if(ss&&S.mapStage)ss.innerHTML=stageCard(S.mapStage)}
 function rerenderSV(){const sv=$('#sv');if(sv)sv.innerHTML=S.view==='grid'?grid():list();fitSets()}
 // a timeline card whose content doesn't fit moves its preview to a small cover next to the +
 function fitSets(){document.querySelectorAll('.tl .set').forEach(c=>{c.classList.remove('compact');if(c.querySelector('.pvp')&&c.scrollHeight>c.clientHeight+1)c.classList.add('compact')})}
