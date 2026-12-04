@@ -1503,7 +1503,7 @@ if(qs.get('g')){G.form.code=qs.get('g').toUpperCase().slice(0,6);G.gid=null;G.pe
 render();
 if(location.hash==='#schedule')setTimeout(toSched,50);
 if(sb){loadTop();setInterval(loadTop,300000)}
-if(load('ep26-new','')!==NEWV&&!qs.get('p')&&!qs.get('g')&&location.hash!=='#discover')setTimeout(()=>{if(!document.body.classList.contains('open')&&!document.body.classList.contains('disc-open'))whatsNew()},1400);
+if(!load('ep26-new','')&&!qs.get('p')&&!qs.get('g')&&location.hash!=='#discover')setTimeout(()=>{if(!document.body.classList.contains('open')&&!document.body.classList.contains('disc-open'))whatsNew()},1400);
 if(G.ident)save('ep26-had',1);
 if(sb){(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;if(G.ident){const {data}=await sb.rpc('my_identity');if(!data){G.ident=null;save('ep26-id',null);setTimeout(()=>toast('You logged in on another device. Log in again here to keep syncing.'),800)}else{G.ident={handle:data.handle,display:data.display};save('ep26-id',G.ident)}}await loadMine();await loadGroups();render()}}catch(e){}})()}
 window.addEventListener('online',()=>{strip();if(sb&&S.picks.size)pushPlan()});window.addEventListener('offline',strip);
