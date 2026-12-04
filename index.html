@@ -504,8 +504,8 @@ body.disc-open #disc{display:block}body.disc-open{overflow:hidden}body.disc-open
 .prb{all:unset;cursor:pointer;display:block;min-width:0;border-radius:8px}.prb:focus-visible{outline:2px solid var(--neon);outline-offset:2px}
 .pr .rm{width:34px;height:34px;font-size:13px;opacity:.6;margin-left:10px}.pr .rm:hover{opacity:1}
 .lth{font-family:Anton,sans-serif;font-weight:400;font-size:18px;letter-spacing:.02em;color:var(--mist);margin:16px 0 6px}.list .lth:first-child{margin-top:0}
-.li{grid-template-columns:minmax(0,1fr) auto!important}.li>.lhead{min-width:0}.lname{all:unset;cursor:pointer;display:block;min-width:0}
-.li .nm{display:block}.lsub{display:block;font-size:13.5px;color:var(--mist);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li{grid-template-columns:minmax(0,1fr) auto!important}.li>.lhead{min-width:0}.lname{all:unset;cursor:pointer;display:block;min-width:0;width:100%;max-width:100%;overflow:hidden}
+.li .nm{display:block}.lsub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px;line-height:1.35;color:var(--mist);margin-top:2px;overflow:hidden}
 .li .acts{gap:2px}.igb{width:40px;height:44px;display:grid;place-items:center;color:var(--mist)}.igb .igi{width:18px;height:18px}
 .hott{font-size:.85em}
 .tlhw{position:sticky;top:0;z-index:6;overflow:hidden;background:var(--bg);padding:4px 0 6px;margin-bottom:-2px}
