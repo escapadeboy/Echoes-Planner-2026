@@ -1,5 +1,5 @@
 // Echoes Planner '26 service worker: keeps the app usable with weak or no signal.
-const V = 'ep26-v14';
+const V = 'ep26-v15';
 const AUD = 'ep26-audio'; // previews kept on the phone (artists in your plan, and ones you've played)
 const CORE = ['/', '/index.html', '/vendor/supabase.js', '/manifest.webmanifest', '/img/icon-192.png', '/img/icon-512.png'];
 self.addEventListener('install', e => {
