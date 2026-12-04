@@ -692,8 +692,8 @@ const DAYN={sat:'Saturday · Dec 5',sun:'Sunday · Dec 6'};
 
 const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-view',window.innerWidth<600?'list':'grid'),open:{},layers:new Set(['water','toilets','aid']),mapStage:null,pview:load('ep26-pview','river'),stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
-const persist=()=>{save('ep26-picks',[...S.picks]);save('ep26-checks',S.checks);save('ep26-day',S.day);save('ep26-view',S.view);};
+const S={picks:new Set(load('ep26-picks',[])),checks:load('ep26-checks',{}),day:load('ep26-day','sat'),view:load('ep26-tlv','grid'),open:{},layers:new Set(['water','toilets','aid']),mapStage:null,pview:load('ep26-pview','river'),stages:new Set(SK),types:new Set(),q:'',friend:null,confirmClear:false};
+const persist=()=>{save('ep26-picks',[...S.picks]);save('ep26-checks',S.checks);save('ep26-day',S.day);save('ep26-tlv',S.view);};
 
 const lvl=(s,o)=>{if(o.i===s.i||o.day!==s.day||o.st===s.st)return 0;if(Math.abs(o.start-s.start)<30)return 2;
  const [a,b]=o.start<s.start?[o,s]:[s,o];if(a.end<=b.start)return 0;return (b.start-walk(a.st,b.st)-a.start)<40?1:0};
