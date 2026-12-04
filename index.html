@@ -586,6 +586,8 @@ nav.tabs a.hintt{color:var(--neon)}
 .sunch strong{display:block;font-size:14.5px}.sunch span{display:block;font-size:12.5px;color:var(--mist);white-space:nowrap}
 .suncard .row{margin:0}
 @media(max-width:600px){.suncard{padding:14px 12px}.suncard .sunsun{display:none}.suncard h3{font-size:21px}}
+.panel.guide{position:relative}.gsrc{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--neon);opacity:.9;margin-bottom:2px}
+.panel.guide li strong{color:var(--ink,#efe8d6)}
 /* set reminders */
 .remind{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(127,211,255,.45);background:rgba(127,211,255,.08)}
 .remind.on{border-color:rgba(232,240,0,.45);background:rgba(232,240,0,.07)}
@@ -711,10 +713,10 @@ const PRESETS=[
  {n:'Live by day, techno by night',top:['HENGE','Monophonik','Yussef Dayes','Joris Voorn'],d:'Live bands in the afternoon, house and techno after dark, all four stages.',ids:[['sat','Amit Nadig'],['sat','Sulk'],['sat','Akashalive'],['sat','Ulloo'],['sat','HENGE'],['sat','Sweely'],['sat','Monophonik'],['sun','Tamil'],['sun','Lubiana'],['sun','Yussef'],['sun','Anyasa'],['sun','Joris']]},
  {n:'The headliners',top:['Thievery Corporation','Parra for Cuva','Yussef Dayes','MEUTE'],d:'Thievery Corporation, Parra for Cuva, Yussef Dayes and MEUTE, with the easy sets around them.',ids:[['sat','Sulk'],['sat','Hashbass'],['sat','When Chai'],['sat','Thievery'],['sat','Parra'],['sun','Tamil'],['sun','Lubiana'],['sun','Curtain'],['sun','Yussef'],['sun','Cosmo'],['sun','MEUTE']]}
 ].map(p=>({...p,ids:p.ids.map(([d,a])=>byName(d,a))}));
-const CHECK={'Tickets & essentials':['Ticket QR saved offline','Government photo ID','Phone fully charged','Power bank charged','Cards and some cash','Emergency contacts saved'],
-'Wear & carry':['Comfortable walking shoes','Light jacket for the evening','Sunscreen and sunglasses','Earplugs','Small crossbody bag','Personal medication'],
-'Before you leave':['Weather checked','Entry, baggage and re-entry rules checked','Bottle policy checked','Way home sorted (cab or sober driver)','Meeting point agreed'],
-'Group prep':['Everyone has tickets','Plans shared with share codes','Sunday finale agreed','Departure time agreed']};
+const CHECK={'Tickets & essentials':['Ticket QR open (it unlocks at 12 PM)','Government photo ID','Phone fully charged','Power bank charged','Cards and some cash','Emergency contacts saved'],
+'Wear & carry':['Comfortable walking shoes','Light jacket for the evening','Sunscreen (not a spray) and sunglasses','Earplugs','Wallet or clutch, max 6 × 9 in (no backpacks)','Empty water bottle','Medicine you need, sealed'],
+'Before you leave':['Weather checked','No vapes, lighters, sprays, umbrellas or cameras','Everything you need with you (no re-entry)','Carpool or public transport sorted (parking is limited)','Way home sorted (cab or sober driver)','Meeting point agreed'],
+'Group prep':['Everyone has tickets','Collect wristbands together at the box office','Plans shared with share codes','Sunday finale agreed','Departure time agreed']};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1143,7 +1145,12 @@ function venueMap(){
  </section>`}
 
 function vInfo(){return `${venueMap()}<h2 class="disp sechead" style="margin:0 0 14px">Festival <span>info</span></h2><div class="cards">
-<section class="panel"><h3>When &amp; where</h3><ul><li>Saturday Dec 5 and Sunday Dec 6, 2026</li><li>Gates open 1 PM both days; first sets 2 PM</li><li>Last sets start 8:45 PM</li><li>Venue: Echoes of Earth, north of Bengaluru · <a class="venue" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Open in Google Maps ↗</a></li><li>Check the festival's official channels for entry and parking details</li></ul></section>
+<section class="panel guide"><span class="gsrc">From the official E-guide</span><h3>🎟️ Entry</h3><ul><li><strong>Ticket QR unlocks at 12 PM</strong> on the day. Have it open before you reach the gate.</li><li><strong>Box office</strong> at the entry gate, 12:30 PM to 10 PM. Collect your wristband there.</li><li>Booked for friends? <strong>Collect wristbands together</strong>; staff fasten them on your wrist, and loose bands aren't handed out.</li><li>Bring a <strong>government photo ID</strong>.</li><li><strong>No re-entry.</strong> A lost or damaged season-pass wristband isn't replaced.</li></ul></section>
+<section class="panel guide"><span class="gsrc">From the official E-guide</span><h3>👜 Bags</h3><ul><li><strong>Allowed:</strong> wallets and clutches up to 6 × 9 in (frisked by hand)</li><li><strong>Not allowed:</strong> backpacks, totes, side bags or anything bigger than A4, and duffel, trolley or carry-on bags</li><li><strong>Paid lockers</strong> near the box office, first come first served</li></ul></section>
+<section class="panel guide"><span class="gsrc">From the official E-guide</span><h3>✅ You can bring</h3><ul><li>Empty water bottles (refill at the RO water stations)</li><li>Power banks</li><li>Gum, in sealed packs</li><li>Medicine you need, sealed, not full sheets</li><li>Kids' food and toys (no plastic toys), and pets with their food</li></ul></section>
+<section class="panel guide"><span class="gsrc">From the official E-guide</span><h3>🚫 Leave at home</h3><ul><li>Vapes, lighters and any cigarettes or tobacco</li><li>Outside food, drinks or alcohol; plastics</li><li>Any sprays: perfume, deodorant, bug spray, pepper spray</li><li>Umbrellas, shade shelters, helmets, selfie sticks</li><li>DSLRs, GoPros, drones, pocket or pro cameras</li><li>Anything sharp, glass, mirror or metal; lasers and speakers</li><li>Drugs: zero tolerance</li></ul></section>
+<section class="panel"><h3>When &amp; where</h3><ul><li>Saturday Dec 5 and Sunday Dec 6, 2026</li><li>Box office 12:30 PM · gates open 1 PM both days; first sets 2 PM</li><li>Last sets start 8:45 PM</li><li>Venue: The Foothills of Nandi, Bengaluru · <a class="venue" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Open in Google Maps ↗</a></li><li>Food and non-alcoholic drinks are sold inside</li></ul></section>
+<section class="panel guide"><span class="gsrc">From the official E-guide</span><h3>🚌 Getting there</h3><ul><li><strong>Parking is pay-and-park and limited.</strong> Carpool or take public transport if you can.</li><li>Nearest bus stop: <strong>Karahalli</strong></li><li>Nearest railway station: <strong>Devanahalli</strong></li></ul></section>
 <section class="panel"><h3>Stages</h3><ul>${SK.map(k=>`<li><span class="stg" style="--c:${STAGES[k].c}">${STAGES[k].n}</span></li>`).join('')}<li><span class="stg" style="--c:var(--gs)">Greener Side</span> workshops, exhibits and activities</li></ul></section>
 <section class="panel"><h3>Greener Side</h3><ul><li>Best visited between 1 and 3 PM, while it's light</li><li>Ukulele and Darbuka workshops by Kadence both days (4:30 and 5:30)</li><li>Intuitive Music Exploration with XENKAT at 3:00</li><li>Full list in the timeline's Greener Side column</li></ul></section>
 <section class="panel"><h3>Getting around</h3><ul><li>Agree on the next stage before a set ends</li><li>Pick one meeting point per group, once you see the layout</li><li>Don't rely on mobile signal — open this page before you go</li><li>Eat before the evening run; most nights are back to back after 6 PM</li></ul></section>
