@@ -541,6 +541,17 @@ body.wnm .sheet{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(460
 .wnsub{margin:0;color:var(--mist);font-size:15px}
 body.wnm .wns img{border:1.5px solid rgba(232,240,0,.45)}
 .remind.flash{animation:acflash 1.4s ease}
+/* one-time Discover hint */
+.navhint{position:fixed;z-index:17;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);border:0;border-radius:16px;padding:12px 12px 12px 14px;background:var(--neon);color:#0a1f1d;font:inherit;font-size:15px;text-align:left;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 4px rgba(232,240,0,.18);cursor:pointer}
+.navhint::after{content:'';position:absolute;left:calc(var(--ax) - 7px);bottom:-6px;width:14px;height:14px;background:var(--neon);transform:rotate(45deg);border-radius:2px}
+.navhint.below::after{bottom:auto;top:-6px}
+.navhint .nhi{font-size:20px}.navhint .nhx{margin-left:4px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(10,31,29,.12);font-size:12px}
+@media (prefers-reduced-motion:no-preference){.navhint{animation:cin .35s ease-out}
+ nav.tabs.navpulse{animation:navpulse 1.4s ease-out 2}
+ nav.tabs a.hintt .tic{animation:hintbob .7s ease-in-out 4 alternate}}
+@keyframes navpulse{0%{box-shadow:0 0 0 0 rgba(232,240,0,.7)}100%{box-shadow:0 0 0 16px rgba(232,240,0,0)}}
+@keyframes hintbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+nav.tabs a.hintt{color:var(--neon)}
 /* set reminders */
 .remind{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(127,211,255,.45);background:rgba(127,211,255,.08)}
 .remind.on{border-color:rgba(232,240,0,.45);background:rgba(232,240,0,.07)}
@@ -1122,7 +1133,16 @@ document.addEventListener('submit',e=>{if(e.target.id!=='ckadd')return;e.prevent
  if(mine.some(m=>m.t.toLowerCase()===t.toLowerCase())){toast('Already on your list',0);return}
  S.checks._mine=[...mine,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t}];render();if(sb&&G.user)pushPlan();const i=$('#ckin');if(i)i.focus()});
 
-const closeSheet=()=>document.body.classList.remove('open','wnm');
+const closeSheet=()=>{const w=document.body.classList.contains('wnm');document.body.classList.remove('open','wnm');if(w)setTimeout(navHint,600)};
+function navHint(){const B=document.body.classList;if(load('ep26-navhint',0)||load('ep26-dhint',0)||B.contains('open')||B.contains('disc-open')||location.hash==='#discover'||$('#navhint'))return;
+ const a=document.querySelector('nav.tabs a[data-v=discover]'),nav=document.querySelector('nav.tabs');if(!a||!nav||!a.offsetParent)return;save('ep26-navhint',1);
+ nav.classList.add('navpulse');a.classList.add('hintt');
+ document.body.insertAdjacentHTML('beforeend',`<button class="navhint" id="navhint" data-act="navhintgo"><span class="nhi" aria-hidden="true">🎧</span><span><strong>Discover</strong> · hear every artist in 30 sec</span><span class="nhx" aria-hidden="true">✕</span></button>`);
+ const h=$('#navhint'),r=a.getBoundingClientRect(),W=h.offsetWidth,cx=r.left+r.width/2,left=Math.max(12,Math.min(innerWidth-W-12,cx-W/2));
+ h.style.left=left+'px';h.style.setProperty('--ax',(cx-left)+'px');
+ if(isPhone()){h.style.bottom=(innerHeight-r.top+14)+'px'}else{h.style.top=(r.bottom+12)+'px';h.classList.add('below')}
+ const end=()=>{const x=$('#navhint');if(x)x.remove();nav.classList.remove('navpulse');a.classList.remove('hintt');document.removeEventListener('pointerdown',away,true)};
+ const away=e=>{if(!e.target.closest('#navhint'))end()};setTimeout(()=>document.addEventListener('pointerdown',away,true),50);setTimeout(end,8000);navHint.end=end}
 
 
 // ===== Add to Home Screen (PWA) =====
@@ -1436,6 +1456,7 @@ document.addEventListener('click',e=>{
  else if(d.act==='ptest'){pushTest()}
  else if(d.act==='dcard'){save('ep26-dc-'+d.ck,1);uncoach();render()}
  else if(d.act==='coachx'){uncoach()}
+ else if(d.act==='navhintgo'){if(navHint.end)navHint.end();if(!e.target.closest('.nhx'))location.hash='#discover'}
  else if(d.act==='coachgo'){uncoach();goPlan();setTimeout(()=>{const c=$('#actcard');if(c){c.scrollIntoView({behavior:reduceMo()?'auto':'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}},120)}
  else if(d.act==='install'){installApp()}
  else if(d.act==='whatsnew'){whatsNew()}
@@ -1504,6 +1525,7 @@ render();
 if(location.hash==='#schedule')setTimeout(toSched,50);
 if(sb){loadTop();setInterval(loadTop,300000)}
 if(!load('ep26-new','')&&!qs.get('p')&&!qs.get('g')&&location.hash!=='#discover')setTimeout(()=>{if(!document.body.classList.contains('open')&&!document.body.classList.contains('disc-open'))whatsNew()},1400);
+else if(!qs.get('p')&&!qs.get('g'))setTimeout(navHint,2200);
 if(G.ident)save('ep26-had',1);
 if(sb){(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;if(G.ident){const {data}=await sb.rpc('my_identity');if(!data){G.ident=null;save('ep26-id',null);setTimeout(()=>toast('You logged in on another device. Log in again here to keep syncing.'),800)}else{G.ident={handle:data.handle,display:data.display};save('ep26-id',G.ident)}}await loadMine();await loadGroups();render()}}catch(e){}})()}
 window.addEventListener('online',()=>{strip();if(sb&&S.picks.size)pushPlan()});window.addEventListener('offline',strip);
