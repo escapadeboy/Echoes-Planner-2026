@@ -531,6 +531,12 @@ nav.tabs .tic{display:contents}nav.tabs .ti{display:none}nav.tabs .tlab{order:-1
 /* save as image */
 .imgrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.imgrow .btn{display:inline-flex;align-items:center;gap:8px}.imgrow .ic{width:20px;height:20px}
 .imgprev{display:flex;gap:10px;overflow-x:auto}.imgprev img{height:min(56vh,520px);border-radius:14px;border:1px solid var(--line)}
+.perks{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:8px;font-size:15px;line-height:1.4}.perks li{position:relative;padding-left:28px}.perks li::before{content:'';position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:var(--neon) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230a1f1d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.newpill{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(232,240,0,.55);background:rgba(232,240,0,.1);color:#fff;font:inherit;font-size:14px;font-weight:700}
+.wn{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -4px 0;gap:0}.wn::-webkit-scrollbar{display:none}
+.wns{flex:0 0 100%;scroll-snap-align:start;padding:0 4px;box-sizing:border-box}.wns img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:16px;border:1px solid var(--line);background:#082826}
+.wns h4{margin:12px 0 4px;font-size:19px}.wns p{margin:0 0 10px;font-size:15px;line-height:1.45;opacity:.88}.wns .row{margin:0}
+.wnf{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.wnd{display:flex;gap:6px}.wnd i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}.wnd i.on{background:var(--neon);width:22px;border-radius:4px}
 .isteps{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:16px}.isteps li::marker{color:var(--neon);font-weight:800}
 </style>
 </head>
@@ -540,7 +546,7 @@ nav.tabs .tic{display:contents}nav.tabs .ti{display:none}nav.tabs .tlab{order:-1
   <div>
     <h1>Echoes Planner <span>'26</span></h1>
     <p>Build your weekend at Echoes of Earth · Bengaluru · Dec 5–6, 2026 · Gates 1 PM</p>
-    <div class="row" style="gap:6px 14px"><a class="venue pill" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Venue on Google Maps ↗</a><span id="you"></span></div>
+    <div class="row" style="gap:6px 14px"><a class="venue pill" href="https://maps.app.goo.gl/eRYdzuLKnP4ECm727" target="_blank" rel="noopener">Venue on Google Maps ↗</a><button class="newpill" data-act="whatsnew">✨ What's new</button><span id="you"></span></div>
   </div>
   <div class="wave" id="wave" aria-hidden="true"></div>
   <svg class="riverhead" viewBox="0 0 1200 48" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#2aa39a" stop-opacity="0"/><stop offset=".25" stop-color="#2aa39a"/><stop offset=".7" stop-color="#5fc6e8"/><stop offset="1" stop-color="#5fc6e8" stop-opacity=".2"/></linearGradient></defs>
@@ -682,6 +688,7 @@ function renameSheet(){const g=grp();if(!g)return;
  $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Rename group</h3>
   <div class="row"><input type="text" id="gnamein" maxlength="40" value="${esc(g.name)}" style="flex:1 1 200px"><button class="btn sky" data-act="grenamesave">Save</button></div>`;
  document.body.classList.add('open');setTimeout(()=>{const i=$('#gnamein');if(i)i.select()},50)}
+const HAD=()=>!!(G.ident||load('ep26-had',0));
 async function withNick(next){if(G.nick){next();return}acctSheet('save',next,'Save your name to plan together')}
 const ACCT_ERR={not_signed_in:"Couldn't connect. Check your signal and try again.",bad_handle:'Use a nickname or your Instagram handle (2–30 letters or numbers).',bad_pin:'Your PIN needs exactly 4 digits.',taken:'That name is already saved by someone else. Log in, or try a different one.',not_found:'No saved plan under that name. Check the spelling, or save a new one.',wrong_pin:"That PIN doesn't match. Try again.",locked:'Too many wrong tries. Try again in 15 minutes.'};
 function acctSheet(mode,after,title){G.after=after||null;G.amode=mode;const save=mode==='save';
@@ -692,7 +699,7 @@ function acctSheet(mode,after,title){G.after=after||null;G.amode=mode;const save
   <label class="small" for="apin">${save?'Choose a 4-digit PIN':'Your 4-digit PIN'}</label>
   <input type="password" id="apin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="${save?'new-password':'current-password'}" placeholder="••••" style="width:100%;margin:6px 0 6px;letter-spacing:.4em;font-size:22px">
   <p class="err" id="aerr" role="alert" style="min-height:20px;margin:4px 0 8px"></p>
-  <div class="row"><button class="btn sky" data-act="acctgo">${save?'Save my plan':'Log in'}</button><button class="lnk" data-act="${save?'acctlogin':'acctsave'}">${save?'I already saved one':'Save a new plan instead'}</button></div>
+  <div class="row"><button class="btn sky" data-act="acctgo">${save?'Save my plan':'Log in'}</button>${save?(HAD()?'<button class="lnk" data-act="acctlogin">Log in</button>':''):'<button class="lnk" data-act="acctsave">Save a new plan instead</button>'}</div>
   ${save?'<p class="small muted" style="margin:12px 0 0">Your PIN is stored scrambled, never as plain text. Forgot it? Message @escapade_boy.</p>':''}`;
  document.body.classList.add('open');setTimeout(()=>{const i=$('#ahandle');if(i&&!i.value)i.focus();else{const p=$('#apin');if(p)p.focus()}},60)}
 function accountSheet(){$('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">${esc(G.ident.display)}</h3>
@@ -702,9 +709,9 @@ async function acctGo(){const raw=($('#ahandle').value||'').trim(),pin=($('#apin
  if(!/^\d{4}$/.test(pin)){err.textContent=ACCT_ERR.bad_pin;return}if(raw.replace(/^@/,'').length<2){err.textContent=ACCT_ERR.bad_handle;return}
  btn.disabled=true;btn.textContent='One moment…';const u=await ensureUser();if(!u){err.textContent=ACCT_ERR.not_signed_in;btn.disabled=false;btn.textContent='Try again';return}
  try{if(G.amode==='save'){const {data,error}=await sb.rpc('claim_identity',{p_handle:raw,p_pin:pin,p_display:raw});if(error||data.error)throw (data&&data.error)||'not_signed_in';
-    G.ident={handle:data.handle,display:data.display};G.nick=data.display;save('ep26-id',G.ident);pushPlan();closeSheet();render();toast('Saved as @'+data.handle+'. Use it with your PIN on any device.');logE('share')}
+    G.ident={handle:data.handle,display:data.display};G.nick=data.display;save('ep26-id',G.ident);save('ep26-had',1);pushPlan();closeSheet();render();toast('Saved as @'+data.handle+'. Use it with your PIN on any device.');logE('share')}
   else{const {data,error}=await sb.rpc('login_identity',{p_handle:raw,p_pin:pin});if(error||data.error)throw (data&&data.error)||'not_signed_in';
-    G.ident={handle:data.handle,display:data.display};G.nick=data.display;save('ep26-id',G.ident);
+    G.ident={handle:data.handle,display:data.display};G.nick=data.display;save('ep26-id',G.ident);save('ep26-had',1);
     S.picks=new Set((data.picks||[]).filter(i=>SETS[i]));if(data.checks&&Object.keys(data.checks).length)S.checks=data.checks;G.synced=true;
     closeSheet();await loadGroups();render();toast('Welcome back, '+data.display+' · '+S.picks.size+' sets loaded',1)}
   const a=G.after;G.after=null;if(a)a()}
@@ -855,7 +862,7 @@ function vPlan(){
     ${S.friend?`<p class="small" style="margin-top:10px"><strong>You're both at ${both.length} sets:</strong> ${both.map(s=>esc(s.artist)).join(', ')||'none yet'}.</p><div class="row"><button class="btn" data-act="copyfriend">Use their plan</button><button class="btn" data-act="merge">Add their picks to mine</button><button class="btn ghost" data-act="unfriend">Clear</button></div>`:'<p class="muted small" style="margin-top:8px">Their picks show as F marks on the schedule.</p>'}</section>`;
   if(!has) return `<section class="hero zone-plan"><span class="eyebrow">Your picks</span><h2 class="disp">My <span style="color:var(--neon)">plan</span></h2>
    <p>Nothing here yet. Browse all 37 sets across Red Riddler, Corona Striker, The Dragon and The Big Trees, and tap any set to add it. Clashes get flagged for you.</p>
-   <div class="row"><button class="btn pri" data-act="tosched">Add from schedule ↓</button>${sb&&!G.ident?'<button class="btn" data-act="acctlogin">Log in to a saved plan</button>':''}</div></section>
+   <div class="row"><button class="btn pri" data-act="tosched">Add from schedule ↓</button>${sb&&!G.ident&&HAD()?'<button class="btn" data-act="acctlogin">Log in to your saved plan</button>':''}</div></section>
    ${groupPanel()}
    ${vSchedule()}
    <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Compare with a friend</summary><div>${compare}</div></details>
@@ -877,7 +884,7 @@ function vPlan(){
   ${S.pview==='river'?'<span class="rsub">Your day as a river · tap a set for details</span>':''}
   <div class="pdays">${days}</div>
   ${S.picks.size?`<div class="imgrow"><button class="btn" data-act="saveimg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Save plan as image</button>${STANDALONE?'':'<button class="btn" data-act="install"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Add to Home Screen</button>'}</div>`:''}
-  ${sb&&!G.ident?`<div class="nickcard savecard"><p><strong>Save your plan</strong> under a nickname or your Instagram handle with a 4-digit PIN, and open it on any phone or laptop.</p><button class="btn sky" data-act="acctsave">Save my plan</button><button class="lnk" data-act="acctlogin">I already saved one</button></div>`:''}
+  ${sb&&!G.ident?`<div class="nickcard savecard"><p><strong>Save your plan</strong> under a nickname or your Instagram handle with a 4-digit PIN, and open it on any phone or laptop.</p><button class="btn sky" data-act="acctsave">Save my plan</button>${HAD()?'<button class="lnk" data-act="acctlogin">Log in</button>':''}</div>`:''}
   ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> after the walk you\'d catch under 40 min of the earlier set':''}</p>`:''}
   <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Share, compare or export</summary><div>
    <div class="toolrow" style="margin-top:0"><section class="panel"><h3 class="disp" style="font-size:22px;margin:0 0 6px">Share with friends</h3><p class="small muted">Send the link, and friends see your plan next to theirs. Or send the code to paste under "Compare with a friend".</p><div class="code" id="mycode">${code}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="copylink">Copy share link</button><button class="btn share-wa" data-act="sharewa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.9 7.9c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.7 1.9.6.4 1 .6 1.3.7.2.1.4 0 .5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.4 0 .5-.2 1.3-.9 1.7-.6.4-1.5.6-3.2-.1-1.8-.7-3.3-2.2-4.3-3.7-.9-1.4-1-2.6-.6-3.4z" fill="currentColor"/></svg>WhatsApp</button><button class="btn share-ig" data-act="shareig"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram</button><button class="btn" data-act="copy">Copy code</button><button class="btn" data-act="ics">Download calendar file</button></div></section>
@@ -1076,9 +1083,24 @@ function installApp(){if(DEFER){const d=DEFER;DEFER=null;closeSheet();d.prompt()
   ${G.ident?'':`<p class="small muted" style="margin:10px 0 0">On iPhone the home-screen app keeps its own copy, so <strong>save online first</strong>, then log in once inside the app to bring your plan with you.</p>`}`
   :`<ol class="isteps"><li>Open your browser menu <strong>⋮</strong></li><li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong></li></ol><p class="small muted" style="margin:10px 0 0">On a laptop, look for the install icon at the right of the address bar.</p>`;
  $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Add to Home Screen</h3>
-  <p class="muted" style="margin:0 0 10px">Open the planner like an app, full screen, even with no signal.</p>${steps}
+  <p class="muted" style="margin:0 0 6px">Open the planner like an app, full screen.</p>${PERKS(false)}${steps}
   ${IOSDEV&&!G.ident&&sb?'<div class="row" style="margin-top:14px"><button class="btn sky" data-act="nsaveyes">Save online first</button></div>':''}`;
  $('#toast').style.display='none';document.body.classList.add('open')}
+
+const NEWV='dec4';
+const WN=[
+ {img:'/img/new/home.jpg',t:'Add to Home Screen',d:'The planner now opens like an app. Your plan, checklist and the previews of your picks work with no signal at the venue.',a:STANDALONE?'':'<button class="btn pri" data-act="install">Add to Home Screen</button>'},
+ {img:'/img/new/discover.jpg',t:'Swipe the lineup',d:'Hear 30 seconds of every artist, Reels-style. Add sets to your plan as you go.',a:'<button class="btn" data-act="wngo" data-h="#discover">Try it</button>'},
+ {img:'/img/new/hot.jpg',t:'Most picked',d:'See which sets everyone is adding right now, and tap Hear to listen.'},
+ {img:'/img/new/image.jpg',t:'Save your plan as an image',d:'Keep your plan in your photos, or send it to friends. Find it under My plan.'}];
+function whatsNew(){save('ep26-new',NEWV);
+ $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><span class="eyebrow">New in the planner</span><h3 id="sh-t" class="disp" style="margin-top:2px">What's new</h3>
+  <div class="wn" id="wn" tabindex="-1">${WN.map((w,k)=>`<div class="wns" role="group" aria-label="${k+1} of ${WN.length}"><img src="${w.img}" alt="" width="640" height="400" loading="${k?'lazy':'eager'}"><h4>${w.t}</h4><p>${w.d}</p>${w.a?`<div class="row">${w.a}</div>`:''}</div>`).join('')}</div>
+  <div class="wnf"><div class="wnd" aria-hidden="true">${WN.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div><button class="btn sky" data-act="wnnext">Next</button></div>`;
+ $('#toast').style.display='none';document.body.classList.add('open');
+ const w=$('#wn');w.addEventListener('scroll',()=>{const k=Math.round(w.scrollLeft/w.clientWidth);document.querySelectorAll('.wnd i').forEach((d,j)=>d.classList.toggle('on',j===k));const b=$('[data-act=wnnext]');if(b)b.textContent=k>=WN.length-1?'Got it':'Next'},{passive:true});
+ setTimeout(()=>{const b=$('[data-act=wnnext]');if(b)b.focus()},0)}
+function wnNext(){const w=$('#wn');if(!w)return closeSheet();const k=Math.round(w.scrollLeft/w.clientWidth);if(k>=WN.length-1){closeSheet();return}w.scrollTo({left:(k+1)*w.clientWidth,behavior:reduceMo()?'auto':'smooth'})}
 const offMsg=()=>{P.playing=false;paintPlayer();refreshPv();vizLoop();toast('This preview needs signal. Ones in your plan play offline.',0)};
 // ===== Previews for offline: anything in your plan or already played is kept on the phone =====
 const AUDC='ep26-audio';
@@ -1244,10 +1266,11 @@ function fitSets(){document.querySelectorAll('.tl .set').forEach(c=>{c.classList
 addEventListener('resize',()=>{clearTimeout(fitSets.t);fitSets.t=setTimeout(fitSets,150)});
 
 // gentle one-time nudges: save the plan after the 3rd add, start a group after the 5th
+const PERKS=(online)=>`<ul class="perks"><li><strong>Works with no signal.</strong> Your plan and checklist stay on your phone.</li><li><strong>Previews play offline.</strong> The 30-second clips of your picks save to your phone.</li>${online?'<li><strong>Save online too</strong> to open your plan on any device.</li>':''}</ul>`;
 function nudge(){const n=S.picks.size;if(!sb)return;
  const show=(html,sel)=>setTimeout(()=>{if(document.body.classList.contains('open'))return;$('#toast').style.display='none';clearTimeout(toast.h);$('#sheet').innerHTML=html;document.body.classList.add('open');setTimeout(()=>{const b=$('#sheet '+sel);if(b)b.focus()},0)},2000);
  if(n===3&&!load('ep26-nsave',0)&&!(STANDALONE&&G.ident)){save('ep26-nsave',1);show(`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Nice picks! Save your plan?</h3>
-  <p class="muted" style="margin:0 0 14px">${STANDALONE?'Save it online with a nickname and a 4-digit PIN, so it is safe and opens on any device.':'Add the planner to your home screen so it opens like an app, even with no signal. Or save it online to open it on any device.'}</p>
+  <p class="muted" style="margin:0 0 10px">${STANDALONE?'Your plan already works offline in this app. Save it online with a nickname and a 4-digit PIN too, so it is safe and opens on any device.':'Add the planner to your home screen. It opens like an app and keeps working at the venue.'}</p>${STANDALONE?'':PERKS(!G.ident)}
   <div class="row">${STANDALONE?'':'<button class="btn pri" data-act="install">Add to Home Screen</button>'}${G.ident?'':`<button class="btn ${STANDALONE?'pri':''}" data-act="nsaveyes">Save online</button>`}</div>`,'.btn.pri');return}
  if(n===5&&!G.gid&&!(G.groups&&G.groups.length)&&!load('ep26-ngrp',0)){save('ep26-ngrp',1);show(`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Going with friends?</h3>
   <p class="muted" style="margin:0 0 14px">Start a group and share it on WhatsApp. Everyone adds their own sets, and you'll see who's going where and where to meet.</p>
@@ -1312,6 +1335,9 @@ document.addEventListener('click',e=>{
  else if(d.act==='gstart'){withNick(()=>gAction('create'))}
  else if(d.act==='nsaveyes'){acctSheet('save')}
  else if(d.act==='install'){installApp()}
+ else if(d.act==='whatsnew'){whatsNew()}
+ else if(d.act==='wnnext'){wnNext()}
+ else if(d.act==='wngo'){closeSheet();location.hash=d.h}
  else if(d.act==='saveimg'){imgSheet()}else if(d.act==='imgshare'){imgShare()}else if(d.act==='imgdl'){imgDl()}
  else if(d.act==='ngrpyes'){closeSheet();if(location.hash==='#discover'||location.hash==='#info'||location.hash==='#checklist')location.hash='#plan';setTimeout(()=>{const b=document.querySelector('[data-act="gstart"]');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.click()}},350)}
  else if(d.act==='gjoinmode'){G.mode='join';G.err='';G.form.code='';render();setTimeout(()=>{const b=document.querySelector('[data-cb="0"]');if(b)b.focus()},30)}
@@ -1372,6 +1398,8 @@ if(qs.get('g')){G.form.code=qs.get('g').toUpperCase().slice(0,6);G.gid=null;G.pe
 render();
 if(location.hash==='#schedule')setTimeout(toSched,50);
 if(sb){loadTop();setInterval(loadTop,300000)}
+if(load('ep26-new','')!==NEWV&&!qs.get('p')&&!qs.get('g')&&location.hash!=='#discover')setTimeout(()=>{if(!document.body.classList.contains('open')&&!document.body.classList.contains('disc-open'))whatsNew()},1400);
+if(G.ident)save('ep26-had',1);
 if(sb){(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;if(G.ident){const {data}=await sb.rpc('my_identity');if(!data){G.ident=null;save('ep26-id',null);setTimeout(()=>toast('You logged in on another device. Log in again here to keep syncing.'),800)}else{G.ident={handle:data.handle,display:data.display};save('ep26-id',G.ident)}}await loadMine();await loadGroups();render()}}catch(e){}})()}
 window.addEventListener('online',()=>{strip();if(sb&&S.picks.size)pushPlan()});window.addEventListener('offline',strip);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
