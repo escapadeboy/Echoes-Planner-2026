@@ -507,6 +507,24 @@ nav.tabs .tic{display:contents}nav.tabs .ti{display:none}nav.tabs .tlab{order:-1
  nav.tabs .count{position:absolute;top:-5px;right:6px;min-width:18px;height:18px;box-sizing:border-box;padding:0 5px;border-radius:999px;background:#ff6b5a;color:#fff;font-size:11px;line-height:18px;text-align:center;border:2px solid #0a1a18}
  nav.tabs .count:empty,nav.tabs .count.zero{display:none}
 }
+
+/* most picked */
+.hot{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:linear-gradient(90deg,#ff8a3d,#ff5f6d);color:#fff;white-space:nowrap}
+.hott{font-size:13px}.dhot{margin:6px 0 0;font-weight:800;font-size:14px;color:#ffb48a}
+.hotrow{margin:0 0 16px}.hothead{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.hothead h3{margin:0;font-size:24px}.hothead h3 span{color:var(--neon)}
+.hotscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.hotc{flex:none;width:156px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.hotc.on{border-color:rgba(232,240,0,.55)}
+.hcov{position:relative;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:var(--link);background:linear-gradient(150deg,rgba(95,214,198,.2),rgba(255,255,255,.04))}.hcov>svg{width:34%;height:34%}
+.hplay{all:unset;cursor:pointer;position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--neon);color:#0a1f1d;box-shadow:0 4px 14px rgba(0,0,0,.4)}.hplay .ic{width:18px;height:18px}
+.hotc strong{font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hmeta{font-size:12px;opacity:.8;display:flex;align-items:center;gap:5px}
+.hacts{display:flex;gap:6px;margin-top:auto}.hbtn{all:unset;cursor:pointer;flex:1;text-align:center;font-size:13px;font-weight:700;padding:8px 6px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none}
+.hadd{all:unset;cursor:pointer;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid var(--neon);color:var(--neon);font-weight:800}.hadd.on{background:var(--neon);color:#0a1f1d}
+.hbtn:focus-visible,.hadd:focus-visible,.hplay:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* save as image */
+.imgrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.imgrow .btn{display:inline-flex;align-items:center;gap:8px}.imgrow .ic{width:20px;height:20px}
+.imgprev{display:flex;gap:10px;overflow-x:auto}.imgprev img{height:min(56vh,520px);border-radius:14px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -743,7 +761,7 @@ function vSchedule(){
   const chipsSt=SK.map(k=>`<button class="chip" data-st="${k}" aria-pressed="${S.stages.has(k)}"><span class="dot" style="--c:${STAGES[k].c}"></span>${STAGES[k].n}</button>`).join('');
   const chipsTy=Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-ty="${k}" aria-pressed="${S.types.has(k)}">${v}</button>`).join('');
   const nAct=(SK.length-S.stages.size)+S.types.size;
-  return `<section id="sched" class="zone-sched"><a class="dpromo" href="#discover"><span class="dpi" aria-hidden="true">🎧</span><span><strong>Swipe the lineup</strong><span>Hear 30 seconds of every artist, Reels-style. Add sets as you go.</span></span><span class="dgo" aria-hidden="true">▶</span></a><span class="eyebrow">Browse all sets</span><h2 class="disp sechead" style="margin-top:0">The <span>schedule</span></h2><p class="muted small" style="margin:4px 0 12px">All 37 sets across four stages, plus the Greener Side. Tap any set to add it; tap again to remove it.</p>
+  return `<section id="sched" class="zone-sched">${hotRow()}<a class="dpromo" href="#discover"><span class="dpi" aria-hidden="true">🎧</span><span><strong>Swipe the lineup</strong><span>Hear 30 seconds of every artist, Reels-style. Add sets as you go.</span></span><span class="dgo" aria-hidden="true">▶</span></a><span class="eyebrow">Browse all sets</span><h2 class="disp sechead" style="margin-top:0">The <span>schedule</span></h2><p class="muted small" style="margin:4px 0 12px">All 37 sets across four stages, plus the Greener Side. Tap any set to add it; tap again to remove it.</p>
   <div class="schedctl">
    <div class="seg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · Dec 5</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · Dec 6</button></div>
    <div class="seg" role="group" aria-label="View"><button data-view="list" aria-pressed="${S.view==='list'}">List</button><button data-view="grid" aria-pressed="${S.view==='grid'}">Timeline</button></div>
@@ -759,7 +777,7 @@ function grid(){
   let hours='',lines='';for(let h=14;h<=22;h++){hours+=`<span style="top:${y(h*60)}px">${h>12?h-12:h}${h<12?'am':'pm'}</span>`;lines+=`<div class="hl" style="top:${y(h*60)+44}px"></div>`}
   const cols=SK.map(k=>{const L=SETS.filter(s=>s.day===S.day&&s.st===k);
     return `<div class="col" style="--h:${H}px">${L.map(s=>{const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-      return `<div class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px"><button class="hit" data-set="${s.i}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}"></button>${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}</span><span class="a">${esc(s.artist)}</span><span class="gq">${esc(genreOf(s.i))}</span>${artOf(s).ig.length?`<span class="igt">${artOf(s).ig.map(h=>`<a href="https://www.instagram.com/${h}/" target="_blank" rel="noopener" aria-label="${esc(s.artist)} on Instagram: @${h}">@${esc(h)}</a>`).join(' ')}</span>`:''}${pvPill(s)}${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</div>`}).join('')}</div>`}).join('');
+      return `<div class="set ${on?'on':''} ${flagCls(s)} ${visible(s)?'':'dim'}" style="top:${y(s.start)+1}px;height:${(s.end-s.start)*px-3}px"><button class="hit" data-set="${s.i}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}, ${fmt(s.start)}, ${STAGES[k].n}"></button>${fr?'<span class="fr">F</span>':''}<span class="pl" aria-hidden="true">${on?'✓':'+'}</span><span class="t">${fmtS(s.start)}${isHot(s.i)?' <span class="hott" title="Most picked">🔥</span>':''}</span><span class="a">${esc(s.artist)}</span><span class="gq">${esc(genreOf(s.i))}</span>${artOf(s).ig.length?`<span class="igt">${artOf(s).ig.map(h=>`<a href="https://www.instagram.com/${h}/" target="_blank" rel="noopener" aria-label="${esc(s.artist)} on Instagram: @${h}">@${esc(h)}</a>`).join(' ')}</span>`:''}${pvPill(s)}${others(s.i).length?`<span class="gn">${others(s.i).length} going</span>`:''}</div>`}).join('')}</div>`}).join('');
   const gsG=[];GS[S.day].forEach(g=>{const l=gsG[gsG.length-1];if(l&&l[0]===g[0])l[1].push(g);else gsG.push([g[0],[g]])});
   const gs=gsG.map(([t,it])=>`<div class="gsitem" style="top:${y(mins(t))}px"><b>${fmtS(mins(t))}</b> ${it.map(g=>`<div class="gsrow"${it.length>1?'':' style="display:inline"'}>${esc(g[1])}<br><span class="muted">${esc(g[2])}</span></div>`).join('')}</div>`).join('');
   const n=istNow(),fd=festDay(n),nl=fd===S.day&&n.m>t0&&n.m<t1?`<div class="nowline" style="top:${y(n.m)+44}px"></div>`:'';
@@ -767,7 +785,7 @@ function grid(){
    <div class="hours" style="--h:${H}px">${hours}</div>${cols}<div class="col" style="--h:${H}px">${gs}</div>${lines}${nl}</div></div></div>`;
 }
 function liRow(s){const on=S.picks.has(s.i),fr=S.friend&&S.friend.has(s.i);
-  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><div class="lmid"><div class="lhead">${coverBtn(s)}<div class="ltext"><button style="all:unset;cursor:pointer;display:block;min-width:0" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="genre">${esc(genreOf(s.i))}</div></button>${artOf(s).ig.length?`<span class="igs">${igLinks(s)}</span>`:''}</div></div><button style="all:unset;cursor:pointer;display:block" data-set="${s.i}" tabindex="-1" aria-hidden="true"><div class="meta"><span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button></div><div class="acts"><button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div></div>`}
+  return `<div class="li ${on?'on':''} ${flagCls(s)}"><div class="tm">${fmtS(s.start)}</div><div class="lmid"><div class="lhead">${coverBtn(s)}<div class="ltext"><button style="all:unset;cursor:pointer;display:block;min-width:0" data-set="${s.i}"><div class="nm">${esc(s.artist)}</div><div class="genre">${esc(genreOf(s.i))}</div></button>${artOf(s).ig.length?`<span class="igs">${igLinks(s)}</span>`:''}</div></div><button style="all:unset;cursor:pointer;display:block" data-set="${s.i}" tabindex="-1" aria-hidden="true"><div class="meta">${hot(s.i)}<span class="stg" style="--c:${STAGES[s.st].c}">${STAGES[s.st].n}</span>${s.types.map(t=>`<span class="tag">${TYPES[t]}</span>`).join('')}${fr?'<span class="tag" style="color:var(--cs)">Friend going</span>':''}${others(s.i).length?`<span class="going">${others(s.i).length} from your group</span>`:''}${on?flag(s):''}</div></button></div><div class="acts"><button class="add" data-tog="${s.i}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}" aria-pressed="${on}"><i>${on?'✓':'+'}</i></button></div></div>`}
 function list(){const L=SETS.filter(s=>s.day===S.day&&visible(s)).sort((a,b)=>a.start-b.start||SK.indexOf(a.st)-SK.indexOf(b.st));
   return L.length?`<div class="list">${L.map(liRow).join('')}</div>`:'<p class="empty">No sets match these filters.</p>'}
 
@@ -841,7 +859,7 @@ function vPlan(){
   const days=['sat','sun'].map(d=>{const L=all.filter(s=>s.day===d).sort((a,b)=>a.start-b.start);
     let body='';L.forEach((s,j)=>{const prev=L[j-1];if(prev&&s.start-prev.end>=45)body+=`<div class="gapr">${fmtS(prev.end)}–${fmtS(s.start)} · free time</div>`;
       if(prev&&prev.st!==s.st)body+=`<div class="walk">↓ about ${walk(prev.st,s.st)} min walk to ${STAGES[s.st].n}</div>`;
-      body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${flag(s,'nowalk')}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}${igLinks(s)}</span></span><span class="acts">${pvBtn(s)}<button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></span></div>`});
+      body+=`<div class="pr"><span class="tm">${fmtS(s.start)}</span><span><strong>${esc(s.artist)}</strong><span class="sub"><span><span class="sd" style="--c:${STAGES[s.st].c}"></span>${STAGES[s.st].n}</span>${hot(s.i)}${flag(s,'nowalk')}${others(s.i).length?`<span class="going">with ${others(s.i).map(m=>esc(m.nick)).join(', ')}</span>`:''}${igLinks(s)}</span></span><span class="acts">${pvBtn(s)}<button class="rm" data-tog="${s.i}" aria-label="Remove ${esc(s.artist)}">✕</button></span></div>`});
     if(S.pview==='river'&&L.length)body=riverDay(L);
     return `<div class="pday ${S.day===d?'act':''}"><h3 class="disp">${d==='sat'?'Saturday':'Sunday'} <span>${d==='sat'?'Dec 5':'Dec 6'}</span></h3>${body||`<p class="empty">Nothing picked for ${d==='sat'?'Saturday':'Sunday'} yet. <button class="lnk" data-act="tosched">Add from schedule</button></p>`}</div>`}).join('');
   const code=encode([...S.picks]);
@@ -851,6 +869,7 @@ function vPlan(){
   <button class="lnk" data-act="tosched">+ Add from schedule</button></div>
   ${S.pview==='river'?'<span class="rsub">Your day as a river · tap a set for details</span>':''}
   <div class="pdays">${days}</div>
+  ${S.picks.size?`<div class="imgrow"><button class="btn" data-act="saveimg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Save plan as image</button><span class="small muted">For your photos, works with no signal</span></div>`:''}
   ${sb&&!G.ident&&!G.nskip?`<div class="nickcard savecard"><p><strong>Save your plan</strong> under a nickname or your Instagram handle with a 4-digit PIN, and open it on any phone or laptop.</p><button class="btn sky" data-act="acctsave">Save my plan</button><button class="lnk" data-act="acctlogin">I already saved one</button><button class="lnk" data-act="nickskip">Not now</button></div>`:''}
   ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> after the walk you\'d catch under 40 min of the earlier set':''}</p>`:''}
   <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Share, compare or export</summary><div>
@@ -1059,7 +1078,7 @@ function dCard(it,k,clone){
   <div class="dinner">
    <button class="dcov" data-dplay="${k}" aria-label="Play or pause ${esc(it.artist)}"><span class="dtile">${NOTE}${img}</span><span class="dpp" aria-hidden="true">${ICP}</span><span class="deq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
    <div class="dprog"><i></i></div>
-   <div class="dtext"><h2 class="disp dname">${esc(it.artist)}</h2><p class="dgenre">${esc(genreOf(s.i))}</p>${r&&(r.track||r.trackName)?`<p class="dtrack">♪ ${esc(r.track||r.trackName)}${(r.by||r.artistName)&&(r.by||r.artistName).toLowerCase()!==it.artist.toLowerCase()?` · ${esc(r.by||r.artistName)}`:''}</p>`:''}
+   <div class="dtext"><h2 class="disp dname">${esc(it.artist)}</h2><p class="dgenre">${esc(genreOf(s.i))}</p>${isHot(s.i)?'<p class="dhot">🔥 Most picked</p>':''}${r&&(r.track||r.trackName)?`<p class="dtrack">♪ ${esc(r.track||r.trackName)}${(r.by||r.artistName)&&(r.by||r.artistName).toLowerCase()!==it.artist.toLowerCase()?` · ${esc(r.by||r.artistName)}`:''}</p>`:''}
     <div class="dslots">${it.sets.map(dChip).join('')}</div><div class="dflag">${it.sets.map(x=>flag(x,'walk')).join('')}</div></div>
    <div class="dacts">${it.sets.map(x=>dAdd(x,it.sets.length>1)).join('')}${a.ig.length?`<a class="dig" href="https://www.instagram.com/${a.ig[0]}/" target="_blank" rel="noopener" aria-label="${esc(it.artist)} on Instagram"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg><span>@${esc(a.ig[0])}</span></a>`:''}</div>
   </div>${dNext(k)}</section>`}
@@ -1074,7 +1093,7 @@ function buildDisc(){const el=$('#disc');if(!AV.ready){el.innerHTML=discShell();
  D.list=discItems();el.innerHTML=discShell();const f=$('#dfeed');
  if(!D.list.length){f.innerHTML=`<div class="dload">You've added every artist here to your plan 🎉<br><button class="btn ghost" data-dfil="all">Show everyone</button></div>`;D.built=D.f;$('#dstart').hidden=true;return}
  const n=D.list.length;f.innerHTML=(n>1?dCard(D.list[n-1],n-1,true):'')+D.list.map((it,k)=>dCard(it,k)).join('')+(n>1?dCard(D.list[0],0,true):'');
- D.built=D.f;if(D.idx<0){const pv=D.list.filter(x=>x.kind==='pv').length;D.idx=pv?Math.floor(Math.random()*pv):0}D.idx=Math.min(D.idx,n-1);
+ D.built=D.f;if(D.target){const t=D.list.findIndex(x=>x.artist===D.target);if(t>=0)D.idx=t;D.target=null}if(D.idx<0){const pv=D.list.filter(x=>x.kind==='pv').length;D.idx=pv?Math.floor(Math.random()*pv):0}D.idx=Math.min(D.idx,n-1);
  requestAnimationFrame(()=>{const c=realCard(D.idx);if(c)f.scrollTop=c.offsetTop;watchFeed()});
  $('#dstart').hidden=D.started;dSync()}
 const realCard=k=>document.querySelector(`#dfeed .dcard[data-k="${k}"]:not([data-clone])`);
@@ -1123,6 +1142,64 @@ document.addEventListener('keydown',e=>{if(!document.body.classList.contains('di
  else if(e.key==='ArrowUp'||e.key==='k'||e.key==='PageUp'){e.preventDefault();if(!D.started)discStart();discGo(-1)}
  else if(e.key===' '){e.preventDefault();if(!D.started){discStart();return}const it=D.list[D.idx];if(it&&it.kind==='pv')playSet(it.sets[0].i)}
  else if(e.key==='Escape'){location.hash='#plan'}});
+
+// ===== Most picked: totals from everyone's plans (no names), refreshed every few minutes =====
+const TP={top:[]};
+const isHot=i=>TP.top.includes(i);
+const hot=(i,cls='hot')=>isHot(i)?`<span class="${cls}">🔥 Most picked</span>`:'';
+async function loadTop(){if(!sb)return;try{const {data,error}=await sb.rpc('top_picks');if(error||!data)return;
+ const top=data.slice(0,8).map(r=>+r.set_id);if(top.join()===TP.top.join())return;TP.top=top;
+ const a=document.activeElement;if(a&&a.closest&&a.closest('#main input,#main textarea'))return;render()}catch(e){}}
+function hotRow(){if(TP.top.length<3)return'';
+ return `<section class="hotrow" aria-label="Most picked right now"><div class="hothead"><h3 class="disp">🔥 Most <span>picked</span></h3><span class="small muted">What everyone's adding right now</span></div>
+ <div class="hotscroll">${TP.top.map(i=>{const s=SETS[i],on=S.picks.has(i),a=artOf(s),pv=hasPv(s);
+  return `<article class="hotc ${on?'on':''}"><div class="hcov">${NOTE}${covImg(s,200)}${pv?`<button class="hplay" data-hotplay="${i}" aria-label="Hear ${esc(s.artist)} in Discover">${ICP}</button>`:''}</div>
+   <strong>${esc(s.artist)}</strong><span class="hmeta"><span class="sd" style="--c:${STAGES[s.st].c}"></span>${s.day==='sat'?'Sat':'Sun'} ${fmtS(s.start)} · ${STAGES[s.st].n}</span>
+   <div class="hacts">${pv?`<button class="hbtn" data-hotplay="${i}">▶ Hear</button>`:(a.ig.length?`<a class="hbtn" href="https://www.instagram.com/${a.ig[0]}/" target="_blank" rel="noopener">Instagram ↗</a>`:'')}<button class="hadd ${on?'on':''}" data-tog="${i}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(s.artist)}">${on?'✓':'+'}</button></div></article>`}).join('')}</div></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hotplay]');if(!b)return;const i=+b.dataset.hotplay,s=SETS[i];
+ D.f='all';D.seeded=1;D.target=s.artist;D.built='';D.started=true;if(!(P.cur===i&&P.playing))playSet(i);location.hash='#discover'});
+
+// ===== Save my plan as an image (made in the browser, works offline) =====
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||'#5fd6c6';
+function fitText(ctx,t,w){if(ctx.measureText(t).width<=w)return t;while(t.length>1&&ctx.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'}
+function drawPlan(days){const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b3b37');g.addColorStop(.55,'#062320');g.addColorStop(1,'#03100e');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='rgba(95,214,198,.25)';x.lineWidth=3;for(let k=0;k<3;k++){x.beginPath();for(let px=0;px<=W;px+=20){const py=318+k*16+Math.sin(px/90+k)*10;px?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+ x.fillStyle='#5fd6c6';x.font='700 28px "DM Sans",sans-serif';x.fillText("ECHOES OF EARTH '26 · BENGALURU",72,112);
+ x.fillStyle='#f4efe2';x.font='96px Anton,Impact,sans-serif';x.fillText('My Echoes',72,220);const tw=x.measureText('My Echoes ').width;x.fillStyle='#e8f000';x.fillText('plan',72+tw,220);
+ const who=G.ident?'@'+G.ident.handle:(G.nick||'');x.fillStyle='rgba(244,239,226,.75)';x.font='500 30px "DM Sans",sans-serif';x.fillText((who?who+' · ':'')+(days.length>1?'Dec 5–6':days[0][0]==='sat'?'Saturday, Dec 5':'Sunday, Dec 6')+' · Gates 1 PM',72,276);
+ // measure, then shrink rows if needed
+ const rows=days.reduce((n,[d,L])=>n+L.length,0),walks=days.reduce((n,[d,L])=>n+L.filter((s,j)=>j&&L[j-1].st!==s.st).length,0);
+ const need=days.length*92+rows*118+walks*44,avail=H-380-190,k=Math.min(1,avail/need);let y=380;
+ for(const [d,L] of days){x.fillStyle='#e8f000';x.font=`${Math.round(50*k)}px Anton,Impact,sans-serif`;x.fillText(d==='sat'?'SATURDAY · DEC 5':'SUNDAY · DEC 6',72,y+50*k);x.fillStyle='rgba(232,240,0,.35)';x.fillRect(72,y+66*k,936,3);y+=92*k;
+  L.forEach((s,j)=>{const prev=L[j-1];
+   if(prev&&prev.st!==s.st){x.fillStyle='#5fd6c6';x.font=`600 ${Math.round(26*k)}px "DM Sans",sans-serif`;x.fillText(`↓ about ${walk(prev.st,s.st)} min walk to ${STAGES[s.st].n}`,250,y+30*k);y+=44*k}
+   const col=cssv(STAGES[s.st].c.slice(4,-1));x.fillStyle=col;x.fillRect(72,y+8*k,8,96*k);
+   x.fillStyle='#f4efe2';x.font=`${Math.round(46*k)}px Anton,Impact,sans-serif`;x.fillText(fmtS(s.start),100,y+56*k);
+   x.font=`700 ${Math.round(42*k)}px "DM Sans",sans-serif`;x.fillText(fitText(x,s.artist,760),250,y+52*k);
+   const cl=clashesOf(s),ti=tightOf(s);x.font=`600 ${Math.round(29*k)}px "DM Sans",sans-serif`;x.fillStyle=col;const st=STAGES[s.st].n;x.fillText(st,250,y+92*k);let sx=250+x.measureText(st).width;
+   x.fillStyle='rgba(244,239,226,.65)';const rest=` · till ${fmtS(s.end)}`;x.fillText(rest,sx,y+92*k);sx+=x.measureText(rest).width;
+   if(cl.length||ti.length){x.fillStyle=cl.length?'#ff6b5a':'#ffb347';x.font=`700 ${Math.round(25*k)}px "DM Sans",sans-serif`;x.fillText(fitText(x,(cl.length?'  ⚠ clash with ':'  ⏱ tight with ')+(cl[0]||ti[0]).artist,1008-sx),sx,y+92*k)}
+   y+=118*k})
+  y+=24*k}
+ x.fillStyle='rgba(255,255,255,.08)';x.fillRect(0,H-170,W,170);x.fillStyle='#f4efe2';x.font='700 34px "DM Sans",sans-serif';x.fillText('Plan yours 👉 echoes-planner-2026.vercel.app',72,H-100);
+ x.fillStyle='rgba(244,239,226,.6)';x.font='500 24px "DM Sans",sans-serif';x.fillText('Unofficial fan-made planner · check the festival for any changes',72,H-56);
+ return c}
+async function planImages(){try{await document.fonts.ready}catch(e){}
+ const all=[...S.picks].map(i=>SETS[i]);const sat=all.filter(s=>s.day==='sat').sort((a,b)=>a.start-b.start),sun=all.filter(s=>s.day==='sun').sort((a,b)=>a.start-b.start);
+ const days=[['sat',sat],['sun',sun]].filter(d=>d[1].length);if(!days.length)return[];
+ const groups=(sat.length+sun.length<=11||days.length===1)?[days]:days.map(d=>[d]);
+ return Promise.all(groups.map(async ds=>{const c=drawPlan(ds);const blob=await new Promise(r=>c.toBlob(r,'image/png'));return {blob,url:URL.createObjectURL(blob),name:'echoes-plan-'+ds.map(d=>d[0]).join('-')+'.png'}}))}
+async function imgSheet(){$('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Your plan as an image</h3><p class="muted" style="margin:0">Making it…</p>`;document.body.classList.add('open');
+ const imgs=await planImages();G.imgs=imgs;if(!imgs.length){closeSheet();toast('Add a few sets first',0);return}
+ const canShare=!!(navigator.canShare&&navigator.canShare({files:imgs.map(m=>new File([m.blob],m.name,{type:'image/png'}))}));
+ $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Your plan as an image</h3>
+  <p class="muted" style="margin:0 0 12px">Save it to your photos so you have it even with no signal. ${canShare?'':'On a phone you can also press and hold the image to save it.'}</p>
+  <div class="imgprev">${imgs.map(m=>`<img src="${m.url}" alt="Your Echoes plan">`).join('')}</div>
+  <div class="row" style="margin-top:12px">${canShare?'<button class="btn pri" data-act="imgshare">Save or share</button>':''}<button class="btn ${canShare?'':'pri'}" data-act="imgdl">Download</button></div>`;
+ ensureUser().then(()=>logE('share'))}
+async function imgShare(){const imgs=G.imgs||[];try{await navigator.share({files:imgs.map(m=>new File([m.blob],m.name,{type:'image/png'})),title:'My Echoes plan',text:'Plan yours: https://echoes-planner-2026.vercel.app'})}catch(e){if(e&&e.name!=='AbortError')imgDl()}}
+function imgDl(){(G.imgs||[]).forEach(m=>{const a=document.createElement('a');a.href=m.url;a.download=m.name;document.body.appendChild(a);a.click();a.remove()})}
 
 const VIEWS={plan:vPlan,discover:vPlan,info:vInfo,checklist:vCheck};
 function route(){const v=(location.hash||'#plan').slice(1);return VIEWS[v]?v:'plan'}
@@ -1205,6 +1282,7 @@ document.addEventListener('click',e=>{
  else if(d.act==='gjoin'){withNick(()=>gAction('join'))}
  else if(d.act==='gstart'){withNick(()=>gAction('create'))}
  else if(d.act==='nsaveyes'){acctSheet('save')}
+ else if(d.act==='saveimg'){imgSheet()}else if(d.act==='imgshare'){imgShare()}else if(d.act==='imgdl'){imgDl()}
  else if(d.act==='ngrpyes'){closeSheet();if(location.hash==='#discover'||location.hash==='#info'||location.hash==='#checklist')location.hash='#plan';setTimeout(()=>{const b=document.querySelector('[data-act="gstart"]');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.click()}},350)}
  else if(d.act==='gjoinmode'){G.mode='join';G.err='';G.form.code='';render();setTimeout(()=>{const b=document.querySelector('[data-cb="0"]');if(b)b.focus()},30)}
  else if(d.act==='gcancel'){G.mode='';G.pending=false;G.preview=null;G.err='';G.form.code='';if(location.search)history.replaceState(null,'',location.pathname+location.hash);render()}
@@ -1263,6 +1341,7 @@ if(qs.get('p')){const ids=decode(qs.get('p'));if(ids){S.friend=new Set(ids);S.op
 if(qs.get('g')){G.form.code=qs.get('g').toUpperCase().slice(0,6);G.gid=null;G.pending=true;loadPreview(G.form.code);setTimeout(()=>{const el=document.getElementById('group');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},500)}
 render();
 if(location.hash==='#schedule')setTimeout(toSched,50);
+if(sb){loadTop();setInterval(loadTop,300000)}
 if(sb){(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session){G.user=session.user;if(G.ident){const {data}=await sb.rpc('my_identity');if(!data){G.ident=null;save('ep26-id',null);setTimeout(()=>toast('You logged in on another device. Log in again here to keep syncing.'),800)}else{G.ident={handle:data.handle,display:data.display};save('ep26-id',G.ident)}}await loadMine();await loadGroups();render()}}catch(e){}})()}
 window.addEventListener('online',()=>{strip();if(sb&&S.picks.size)pushPlan()});window.addEventListener('offline',strip);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
