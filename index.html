@@ -552,6 +552,8 @@ body.wnm .wns img{border:1.5px solid rgba(232,240,0,.45)}
 @keyframes navpulse{0%{box-shadow:0 0 0 0 rgba(232,240,0,.7)}100%{box-shadow:0 0 0 16px rgba(232,240,0,0)}}
 @keyframes hintbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 nav.tabs a.hintt{color:var(--neon)}
+#main>#sched:first-child{margin-top:0;padding-top:4px;border-top:0}
+#main>#sched:first-child .sechead+p{margin-bottom:10px}
 /* set reminders */
 .remind{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(127,211,255,.45);background:rgba(127,211,255,.08)}
 .remind.on{border-color:rgba(232,240,0,.45);background:rgba(232,240,0,.07)}
@@ -836,7 +838,7 @@ function vSchedule(){
   const chipsSt=SK.map(k=>`<button class="chip" data-st="${k}" aria-pressed="${S.stages.has(k)}"><span class="dot" style="--c:${STAGES[k].c}"></span>${STAGES[k].n}</button>`).join('');
   const chipsTy=Object.entries(TYPES).map(([k,v])=>`<button class="chip" data-ty="${k}" aria-pressed="${S.types.has(k)}">${v}</button>`).join('');
   const nAct=(SK.length-S.stages.size)+S.types.size;
-  return `<section id="sched" class="zone-sched">${hotRow()}<a class="dpromo" href="#discover"><span class="dpi" aria-hidden="true">🎧</span><span><strong>Swipe the lineup</strong><span>Hear 30 seconds of every artist, Reels-style. Add sets as you go.</span></span><span class="dgo" aria-hidden="true">▶</span></a><span class="eyebrow">Browse all sets</span><h2 class="disp sechead" style="margin-top:0">The <span>schedule</span></h2><p class="muted small" style="margin:4px 0 12px">All 37 sets across four stages, plus the Greener Side. Tap any set to add it; tap again to remove it.</p>
+  return `<section id="sched" class="zone-sched"><span class="eyebrow">Browse all sets</span><h2 class="disp sechead" style="margin-top:0">The <span>schedule</span></h2><p class="muted small" style="margin:4px 0 12px">Tap + on any set to add it to your plan.</p>
   <div class="schedctl">
    <div class="seg" role="group" aria-label="Day"><button data-day="sat" aria-pressed="${S.day==='sat'}">Sat · Dec 5</button><button data-day="sun" aria-pressed="${S.day==='sun'}">Sun · Dec 6</button></div>
    <div class="seg" role="group" aria-label="View"><button data-view="list" aria-pressed="${S.view==='list'}">List</button><button data-view="grid" aria-pressed="${S.view==='grid'}">Timeline</button></div>
@@ -845,7 +847,8 @@ function vSchedule(){
   ${S.friend?`<p class="small">Showing your friend's plan as <span class="stg" style="--c:var(--cs)">F</span> marks. <button class="btn ghost small" data-act="unfriend">Hide</button></p>`:''}
   <div style="height:12px"></div>
   <div id="sv">${S.view==='grid'?grid():list()}</div>
-  <p class="muted small">Timeline blocks run until the next set on that stage; real set lengths aren't published.</p></section>`;
+  <p class="muted small">Timeline blocks run until the next set on that stage; real set lengths aren't published.</p></section>
+  <section class="zone-sched schedx">${hotRow()}<a class="dpromo" href="#discover"><span class="dpi" aria-hidden="true">🎧</span><span><strong>Swipe the lineup</strong><span>Hear 30 seconds of every artist, Reels-style. Add sets as you go.</span></span><span class="dgo" aria-hidden="true">▶</span></a></section>`;
 }
 function grid(){
   const t0=14*60,t1=22*60,px=1.7,H=(t1-t0)*px+16,y=m=>(m-t0)*px+8;
