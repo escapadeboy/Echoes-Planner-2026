@@ -1074,7 +1074,7 @@ function buildDisc(){const el=$('#disc');if(!AV.ready){el.innerHTML=discShell();
  D.list=discItems();el.innerHTML=discShell();const f=$('#dfeed');
  if(!D.list.length){f.innerHTML=`<div class="dload">You've added every artist here to your plan 🎉<br><button class="btn ghost" data-dfil="all">Show everyone</button></div>`;D.built=D.f;$('#dstart').hidden=true;return}
  const n=D.list.length;f.innerHTML=(n>1?dCard(D.list[n-1],n-1,true):'')+D.list.map((it,k)=>dCard(it,k)).join('')+(n>1?dCard(D.list[0],0,true):'');
- D.built=D.f;D.idx=Math.min(D.idx,n-1);
+ D.built=D.f;if(D.idx<0){const pv=D.list.filter(x=>x.kind==='pv').length;D.idx=pv?Math.floor(Math.random()*pv):0}D.idx=Math.min(D.idx,n-1);
  requestAnimationFrame(()=>{const c=realCard(D.idx);if(c)f.scrollTop=c.offsetTop;watchFeed()});
  $('#dstart').hidden=D.started;dSync()}
 const realCard=k=>document.querySelector(`#dfeed .dcard[data-k="${k}"]:not([data-clone])`);
@@ -1102,7 +1102,7 @@ function dSync(){const f=$('#dfeed');if(!f)return;
  f.querySelectorAll('.dmini').forEach(b=>{const on=S.picks.has(+b.dataset.tog);b.classList.toggle('on',on);b.textContent=on?'✓':'+'})}
 function discProg(a){if(!document.body.classList.contains('disc-open'))return;const it=D.list[D.idx];if(!it||it.kind!=='pv'||it.sets[0].i!==P.cur)return;const c=realCard(D.idx);const b=c&&c.querySelector('.dprog i');if(b&&a.duration)b.style.width=(a.currentTime/a.duration*100)+'%'}
 function discEnded(){if(!document.body.classList.contains('disc-open')||!D.started)return;const it=D.list[D.idx];if(it&&it.kind==='pv'&&it.sets[0].i===P.cur)discGo(1)}
-function openDisc(){document.body.classList.add('disc-open');if(D.built!==D.f||!$('#dfeed')||!$('#dfeed').children.length)buildDisc();else dSync();
+function openDisc(){if(!D.seeded){D.seeded=1;D.idx=-1;if(S.picks.size>=3)D.f='mine'}document.body.classList.add('disc-open');if(D.built!==D.f||!$('#dfeed')||!$('#dfeed').children.length)buildDisc();else dSync();
  if(D.started)playItem(D.idx);setTimeout(()=>{const f=$('#dfeed');if(f)f.focus({preventScroll:true})},50)}
 function closeDisc(){document.body.classList.remove('disc-open');clearTimeout(D.more)}
 // lock-screen and headphone controls
@@ -1137,10 +1137,19 @@ function rerenderSV(){const sv=$('#sv');if(sv)sv.innerHTML=S.view==='grid'?grid(
 function fitSets(){document.querySelectorAll('.tl .set').forEach(c=>{c.classList.remove('compact');if(c.querySelector('.pvp')&&c.scrollHeight>c.clientHeight+1)c.classList.add('compact')})}
 addEventListener('resize',()=>{clearTimeout(fitSets.t);fitSets.t=setTimeout(fitSets,150)});
 
+// gentle one-time nudges: save the plan after the 3rd add, start a group after the 5th
+function nudge(){const n=S.picks.size;if(!sb)return;
+ const show=(html,sel)=>setTimeout(()=>{if(document.body.classList.contains('open'))return;$('#toast').style.display='none';clearTimeout(toast.h);$('#sheet').innerHTML=html;document.body.classList.add('open');setTimeout(()=>{const b=$('#sheet '+sel);if(b)b.focus()},0)},2000);
+ if(n===3&&!G.ident&&!G.nskip&&!load('ep26-nsave',0)){save('ep26-nsave',1);show(`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Nice picks! Save your plan?</h3>
+  <p class="muted" style="margin:0 0 14px">Right now it's only in this browser. Save it under a nickname or your Instagram handle with a 4-digit PIN, and it'll be on your phone tomorrow even if this tab gets cleared.</p>
+  <div class="row"><button class="btn pri" data-act="nsaveyes">Save my plan</button><button class="btn ghost" data-act="close">Not now</button></div>`,'.btn.pri');return}
+ if(n===5&&!G.gid&&!(G.groups&&G.groups.length)&&!load('ep26-ngrp',0)){save('ep26-ngrp',1);show(`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Going with friends?</h3>
+  <p class="muted" style="margin:0 0 14px">Start a group and share it on WhatsApp. Everyone adds their own sets, and you'll see who's going where and where to meet.</p>
+  <div class="row"><button class="btn sky" data-act="ngrpyes">Start a group</button><button class="btn ghost" data-act="close">Not now</button></div>`,'.btn.sky')}}
 function toggle(i){i=+i;const s=SETS[i];
  if(S.picks.has(i)){S.picks.delete(i);toast('Removed '+s.artist,1);render();pushPlan();ensureUser().then(()=>logE('remove',i));return}
  const c=clashesOf(s);if(c.length){conflict(s,c);return}
- const t=tightOf(s);S.picks.add(i);toast('Added '+s.artist+' · '+(s.day==='sat'?'Sat':'Sun')+' '+fmt(s.start)+(t.length?' · tight with '+t[0].artist:''),1);render();document.querySelectorAll(`[data-tog="${i}"]`).forEach(b=>{b.classList.add('ripple');setTimeout(()=>b.classList.remove('ripple'),800)});pushPlan();ensureUser().then(()=>logE('add',i))}
+ const t=tightOf(s);S.picks.add(i);toast('Added '+s.artist+' · '+(s.day==='sat'?'Sat':'Sun')+' '+fmt(s.start)+(t.length?' · tight with '+t[0].artist:''),1);render();document.querySelectorAll(`[data-tog="${i}"]`).forEach(b=>{b.classList.add('ripple');setTimeout(()=>b.classList.remove('ripple'),800)});pushPlan();ensureUser().then(()=>logE('add',i));nudge()}
 function conflict(s,c){
  const row=o=>`<div style="--c:${STAGES[o.st].c}"><strong>${esc(o.artist)}</strong><br><span class="small muted">${STAGES[o.st].n} · ${fmtS(o.start)}–${fmtS(o.end)} · about ${walk(s.st,o.st)} min walk apart</span></div>`;
  $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><p class="flag bad" style="margin:0"><i></i>Clash</p><h3 id="sh-t" class="disp">${esc(s.artist)} clashes with your plan</h3>
@@ -1151,7 +1160,7 @@ function conflict(s,c){
   <button class="btn" data-cf="both" data-i="${s.i}">Keep both</button><button class="btn ghost" data-act="close">Cancel</button></div>`;
  $('#toast').style.display='none';clearTimeout(toast.h);document.body.classList.add('open');setTimeout(()=>$('#sheet .btn.pri').focus(),0)}
 function resolve(kind,i){const s=SETS[i],c=clashesOf(s);if(kind==='swap')c.forEach(o=>S.picks.delete(o.i));S.picks.add(i);closeSheet();
- toast(kind==='swap'?'Swapped in '+s.artist:'Added '+s.artist+' · clash kept',1);render();pushPlan();ensureUser().then(()=>logE('add',i))}
+ toast(kind==='swap'?'Swapped in '+s.artist:'Added '+s.artist+' · clash kept',1);render();pushPlan();ensureUser().then(()=>logE('add',i));nudge()}
 
 async function ics(){
  const L=[...S.picks].map(i=>SETS[i]);const p=n=>String(n).padStart(2,'0');
@@ -1195,6 +1204,8 @@ document.addEventListener('click',e=>{
  else if(d.act==='copylink'){const u=location.origin+location.pathname+'?p='+encode([...S.picks]);copyText(u,'Share link copied');logE('share')}
  else if(d.act==='gjoin'){withNick(()=>gAction('join'))}
  else if(d.act==='gstart'){withNick(()=>gAction('create'))}
+ else if(d.act==='nsaveyes'){acctSheet('save')}
+ else if(d.act==='ngrpyes'){closeSheet();if(location.hash==='#discover'||location.hash==='#info'||location.hash==='#checklist')location.hash='#plan';setTimeout(()=>{const b=document.querySelector('[data-act="gstart"]');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.click()}},350)}
  else if(d.act==='gjoinmode'){G.mode='join';G.err='';G.form.code='';render();setTimeout(()=>{const b=document.querySelector('[data-cb="0"]');if(b)b.focus()},30)}
  else if(d.act==='gcancel'){G.mode='';G.pending=false;G.preview=null;G.err='';G.form.code='';if(location.search)history.replaceState(null,'',location.pathname+location.hash);render()}
  else if(d.act==='mapfull'){S.mapFull=!S.mapFull;if(S.mapFull&&isPhone()&&!S.mapView&&innerHeight>innerWidth)S.mapView=clampV([75,56,250,187.5]);document.body.classList.toggle('mapfull',S.mapFull);render()}
