@@ -531,6 +531,11 @@ body.toasting .coach,body.open .coach,body.disc-open .coach{display:none}
 nav.tabs a.tdot .tic::before{content:'';position:absolute;top:-2px;left:-4px;width:9px;height:9px;border-radius:50%;background:#ff6b5e;box-shadow:0 0 0 2px #04110f}
 @media(min-width:761px){nav.tabs a.tdot .tlab::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6b5e;margin-left:6px;vertical-align:2px}nav.tabs a.tdot .tic::before{display:none}}
 nav.tabs a.tdot .tic{position:relative}
+/* set reminders */
+.remind{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(127,211,255,.45);background:rgba(127,211,255,.08)}
+.remind.on{border-color:rgba(232,240,0,.45);background:rgba(232,240,0,.07)}
+.remind .rmi{font-size:26px;line-height:1}.remind p{margin:0;flex:1 1 200px;font-size:15px;line-height:1.4}.remind p strong{display:block}.remind p span{display:block;color:var(--mist);font-size:14px}
+.remind .rmb{display:flex;align-items:center;gap:12px}
 /* tab bar: icons only show on phones; on desktop the tabs stay a text row */
 nav.tabs .tic{display:contents}nav.tabs .ti{display:none}nav.tabs .tlab{order:-1}
 @media(max-width:760px){
@@ -684,7 +689,7 @@ const logE=(event,set_id=null)=>{if(sb&&G.user)sb.from('usage_events').insert({u
 let pushT=null;
 const setSync=()=>{const el=document.getElementById('sync');if(el)el.textContent=sb&&G.user?(G.synced?' · saved':' · saving…'):''};
 function pushPlan(){if(!sb)return;G.synced=false;setSync();clearTimeout(pushT);pushT=setTimeout(async()=>{const u=await ensureUser();if(!u){setSync();return}
- let {error}=await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks],checks:S.checks});if(error&&/checks/.test(error.message||''))({error}=await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks]}));G.synced=!error;setSync()},700)}
+ let {error}=await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks],checks:S.checks});if(error&&/checks/.test(error.message||''))({error}=await sb.from('plans').upsert({user_id:u.id,picks:[...S.picks]}));G.synced=!error;setSync();pushSync()},700)}
 async function loadMine(){const u=G.user;if(!u)return;
  const [p,pl]=await Promise.all([sb.from('profiles').select('nickname').eq('id',u.id).maybeSingle(),sb.from('plans').select('*').eq('user_id',u.id).maybeSingle()]);
  if(pl.data&&pl.data.checks&&Object.keys(pl.data.checks).length&&!Object.keys(S.checks).length)S.checks=pl.data.checks;
@@ -920,6 +925,7 @@ function vPlan(){
   ${actCard()}
   ${S.pview==='river'?'<span class="rsub">Your day as a river · tap a set for details</span>':''}
   <div class="pdays">${days}</div>
+  ${remindRow()}
   ${S.picks.size?`<div class="imgrow"><button class="btn" data-act="saveimg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Save plan as image</button>${STANDALONE?'':'<button class="btn" data-act="install"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Add to Home Screen</button>'}</div>`:''}
   ${sb&&!G.ident?`<div class="nickcard savecard"><p><strong>Save your plan</strong> under a nickname or your Instagram handle with a 4-digit PIN, and open it on any phone or laptop.</p><button class="btn sky" data-act="acctsave">Save my plan</button>${HAD()?'<button class="lnk" data-act="acctlogin">Log in</button>':''}</div>`:''}
   ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> after the walk you\'d catch under 40 min of the earlier set':''}</p>`:''}
@@ -1020,7 +1026,7 @@ function paintPlayer(){const el=$('#player');if(P.cur===null){el.hidden=true;el.
   <div class="pprog"><i id="pprog"></i></div>`;
  if(P.playing)vizLoop()}
 const UNIT_PER_MIN=31;
-window.__ep=()=>({P,S,D});
+window.__ep=()=>({P,S,D,SETS,STAGES});
 function mapView(){return S.mapView||[0,0,400,300]}
 function nearest(k,kind){const [x,y]=STGXY[k];let best=null;PLACES.forEach((p,i)=>{if(p[0]!==kind)return;const d=Math.hypot(p[2]-x,p[3]-y);if(!best||d<best.d)best={i,d,p}});if(!best)return null;best.min=Math.max(1,Math.round(best.d/UNIT_PER_MIN));return best}
 function liveInfo(){const n=istNow(),fd=festDay(n);if(!fd)return{live:{},route:null};const live={};SETS.forEach(x=>{if(x.day===fd&&x.start<=n.m&&n.m<x.end)live[x.st]=x});
@@ -1321,6 +1327,23 @@ addEventListener('resize',()=>{clearTimeout(fitSets.t);fitSets.t=setTimeout(fitS
 
 // gentle one-time nudges: save the plan after the 3rd add, start a group after the 5th
 const PERKS=(online)=>`<ul class="perks"><li><strong>Works with no signal.</strong> Your plan and checklist stay on your phone.</li><li><strong>Previews play offline.</strong> The 30-second clips of your picks save to your phone.</li>${online?'<li><strong>Save online too</strong> to open your plan on any device.</li>':''}</ul>`;
+const VAPID='BFMeEtlqS9VJZ5MpGOTZndzdXeMiOS_kHq8aLAlqMhCBdtVdGhyr5Nyd3lGGMX_s8TvwZJHwHEBFdZsNGo0JDME';
+const PUSHOK=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+const b64u=x=>{const p='='.repeat((4-x.length%4)%4),r=atob((x+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const pushSub=async()=>{if(!PUSHOK)return null;const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()};
+function remindRow(){if(!S.picks.size||!sb)return'';
+ if(IOSDEV&&!STANDALONE)return `<div class="remind"><span class="rmi" aria-hidden="true">🔔</span><p><strong>Set reminders</strong><span>Add the planner to your home screen to get a notification 15 minutes before each set.</span></p><button class="btn" data-act="install">Add to Home Screen</button></div>`;
+ if(!PUSHOK)return'';
+ if(Notification.permission==='denied')return `<div class="remind"><span class="rmi" aria-hidden="true">🔕</span><p><strong>Reminders are blocked</strong><span>Allow notifications for this site in your browser settings to get set reminders.</span></p></div>`;
+ if(load('ep26-push',0))return `<div class="remind on"><span class="rmi" aria-hidden="true">🔔</span><p><strong>Reminders on</strong><span>You'll get a notification 15 minutes before each set in your plan.</span></p><div class="rmb"><button class="btn" data-act="ptest">Send me a test</button><button class="lnk" data-act="poff">Turn off</button></div></div>`;
+ return `<div class="remind"><span class="rmi" aria-hidden="true">🔔</span><p><strong>Remind me before my sets</strong><span>A notification 15 minutes before each set in your plan, with the stage.</span></p><button class="btn sky" data-act="pon">Turn on</button></div>`}
+async function pushOn(){try{const perm=await Notification.requestPermission();if(perm!=='granted'){render();toast('Notifications were not allowed',0);return}
+  const r=await navigator.serviceWorker.ready;let sub=await r.pushManager.getSubscription();if(!sub)sub=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+  await ensureUser();const {error}=await sb.rpc('push_save',{p_sub:sub.toJSON(),p_picks:[...S.picks]});if(error)throw error;
+  save('ep26-push',1);render();toast("Reminders on. You'll get one 15 min before each set",0)}catch(e){console.warn(e);toast("Couldn't turn on reminders. Try again in a moment",0)}}
+async function pushOff(){try{const sub=await pushSub();if(sub){if(sb)await sb.rpc('push_del',{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}save('ep26-push',0);render();toast('Reminders off',0)}
+async function pushTest(){try{const sub=await pushSub();if(!sub){save('ep26-push',0);render();return}const r=await fetch('/api/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({test:1,sub:sub.toJSON()})});toast(r.ok?'Test sent. It should arrive in a few seconds':"Couldn't send the test. Check your connection",0)}catch(e){toast("Couldn't send the test. Check your connection",0)}}
+function pushSync(){if(!load('ep26-push',0)||!sb)return;pushSub().then(sub=>{if(sub)sb.rpc('push_save',{p_sub:sub.toJSON(),p_picks:[...S.picks]})}).catch(()=>{})}
 function planCard(){const n=S.picks.size;if(!n)return null;
  if(n>=3&&!STANDALONE&&!load('ep26-dc-inst',0))return 'inst';
  if(n>=3&&STANDALONE&&sb&&!G.ident&&!load('ep26-dc-save',0))return 'save';
@@ -1397,6 +1420,9 @@ document.addEventListener('click',e=>{
  else if(d.act==='gjoin'){withNick(()=>gAction('join'))}
  else if(d.act==='gstart'){withNick(()=>gAction('create'))}
  else if(d.act==='nsaveyes'){acctSheet('save')}
+ else if(d.act==='pon'){pushOn()}
+ else if(d.act==='poff'){pushOff()}
+ else if(d.act==='ptest'){pushTest()}
  else if(d.act==='dcard'){save('ep26-dc-'+d.ck,1);uncoach();render()}
  else if(d.act==='coachx'){uncoach()}
  else if(d.act==='coachgo'){uncoach();goPlan();setTimeout(()=>{const c=$('#actcard');if(c){c.scrollIntoView({behavior:reduceMo()?'auto':'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}},120)}

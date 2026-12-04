@@ -1,5 +1,5 @@
 // Echoes Planner '26 service worker: keeps the app usable with weak or no signal.
-const V = 'ep26-v15';
+const V = 'ep26-v16';
 const AUD = 'ep26-audio'; // previews kept on the phone (artists in your plan, and ones you've played)
 const CORE = ['/', '/index.html', '/vendor/supabase.js', '/manifest.webmanifest', '/img/icon-192.png', '/img/icon-512.png'];
 self.addEventListener('install', e => {
@@ -52,4 +52,21 @@ self.addEventListener('fetch', e => {
       return m || f;
     }));
   }
+});
+
+// set reminders sent from /api/push
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Echoes '26", {
+    body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag, icon: '/img/icon-192.png', data: { url: d.url || '/#plan' }
+  }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const url = (e.notification.data && e.notification.data.url) || '/#plan';
+  e.waitUntil(clients.matchAll({ type: 'window', includeUncontrolled: true }).then(ws => {
+    for (const w of ws) { if ('focus' in w) { if ('navigate' in w) w.navigate(url).catch(() => {}); return w.focus(); } }
+    return clients.openWindow(url);
+  }));
 });
