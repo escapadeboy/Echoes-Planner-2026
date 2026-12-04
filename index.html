@@ -578,6 +578,14 @@ nav.tabs a.hintt{color:var(--neon)}
  .seg .dd,.vseg .vl{display:none}.vseg button{padding:0 12px}
 }
 .set.on .gq{color:#0a1f1d;opacity:.8}
+.suncard{position:relative;display:flex;gap:14px;align-items:flex-start;margin:12px 0 6px;padding:16px;border-radius:18px;border:1.5px solid #ffb547;background:linear-gradient(135deg,rgba(255,181,71,.18),rgba(255,107,94,.08));box-shadow:0 0 0 4px rgba(255,181,71,.08)}
+.suncard .sunsun{font-size:34px;line-height:1;flex:none}.suncard h3{margin:0 0 4px;font-size:23px;padding-right:36px}.suncard p{margin:0 0 10px;font-size:15px;color:var(--mist)}
+.suncard .x{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:15px}
+.sunpk{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}.sunpk::-webkit-scrollbar{display:none}
+.sunch{flex:none;text-align:left;border:1px solid rgba(255,181,71,.45);background:rgba(4,17,15,.45);color:inherit;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}
+.sunch strong{display:block;font-size:14.5px}.sunch span{display:block;font-size:12.5px;color:var(--mist);white-space:nowrap}
+.suncard .row{margin:0}
+@media(max-width:600px){.suncard{padding:14px 12px}.suncard .sunsun{display:none}.suncard h3{font-size:21px}}
 /* set reminders */
 .remind{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid rgba(127,211,255,.45);background:rgba(127,211,255,.08)}
 .remind.on{border-color:rgba(232,240,0,.45);background:rgba(232,240,0,.07)}
@@ -973,6 +981,7 @@ function vPlan(){
   <div class="seg pvseg" role="group" aria-label="Plan view"><button data-pv="list" aria-pressed="${S.pview==='list'}">List</button><button data-pv="river" aria-pressed="${S.pview==='river'}">River</button></div>
   <button class="lnk" data-act="tosched">+ Add from schedule</button></div>
   ${actCard()}
+  ${sunCard()}
   ${S.pview==='river'?'<span class="rsub">Your day as a river · tap a set for details</span>':''}
   <div class="pdays">${days}</div>
   ${remindRow()}
@@ -1414,6 +1423,11 @@ function actCard(){const k=planCard();if(!k)return'';const x=`<button class="x" 
  if(k==='inst')return `<section class="actcard" id="actcard">${x}<img src="/img/icon-192.png" alt="" width="52" height="52"><div><h3 class="disp">Make your plan work at the venue</h3><p>Signal is patchy at big festivals. Add the planner to your home screen and it opens like an app, even offline.</p>${PERKS(false)}<div class="row"><button class="btn pri" data-act="install">Add to Home Screen</button>${sb&&!G.ident?'<button class="btn ghost" data-act="acctsave">Save online</button>':''}</div></div></section>`;
  if(k==='save')return `<section class="actcard" id="actcard">${x}<img src="/img/icon-192.png" alt="" width="52" height="52"><div><h3 class="disp">Keep your plan safe</h3><p>It already works offline here. Save it online with a nickname and a 4-digit PIN too, so it opens on any device.</p><div class="row"><button class="btn pri" data-act="acctsave">Save online</button></div></div></section>`;
  return `<section class="actcard grp" id="actcard">${x}<span class="acti" aria-hidden="true">👯</span><div><h3 class="disp">Going with friends?</h3><p>Start a group and share it on WhatsApp. See who's going to which set, and where to meet.</p><div class="row"><button class="btn sky" data-act="ngrpyes">Start a group</button></div></div></section>`}
+function sunCard(){const all=[...S.picks].map(i=>SETS[i]);if(!all.length||all.some(x=>x.day==='sun')||load('ep26-dc-sun',0))return'';
+ const ids=[...TP.top.filter(i=>SETS[i]&&SETS[i].day==='sun'),25,23,19,30,31].filter((v,k,a)=>a.indexOf(v)===k).slice(0,3);
+ return `<section class="suncard" id="suncard"><button class="x" data-act="dcard" data-ck="sun" aria-label="Hide this">✕</button><span class="sunsun" aria-hidden="true">☀️</span><div><h3 class="disp">Saturday's sorted. Plan your Sunday?</h3><p>Nothing picked for Dec 6 yet. Most picked on Sunday:</p>
+  <div class="sunpk">${ids.map(i=>{const x=SETS[i];return `<button class="sunch" data-det="${i}"><strong>${esc(x.artist)}</strong><span>${fmt(x.start)} · ${STAGES[x.st].n}</span></button>`}).join('')}</div>
+  <div class="row"><button class="btn pri" data-act="sunhear">🎧 Hear Sunday's lineup</button><button class="btn ghost" data-act="sunbrowse">Browse Sunday</button></div></div></section>`}
 function coach(){if(!planCard()||document.getElementById('coach'))return;const k=planCard();
  document.body.insertAdjacentHTML('beforeend',`<div class="coach" id="coach" role="status"><button class="cgo" data-act="coachgo">${k==='inst'?'📶 Make your plan work offline':k==='save'?'🔒 Keep your plan safe':'👯 Plan with friends'} <span aria-hidden="true">→</span></button><button class="cx" data-act="coachx" aria-label="Dismiss">✕</button></div>`)}
 const uncoach=()=>{const c=$('#coach');if(c)c.remove()};
@@ -1488,6 +1502,8 @@ document.addEventListener('click',e=>{
  else if(d.act==='coachx'){uncoach()}
  else if(d.act==='tsearch'){S.so=!(S.so||S.q);if(!S.so){S.q=''}render();if(S.so)setTimeout(()=>{const q=$('#q');if(q)q.focus()},0)}
  else if(d.act==='tfilt'){S.open.filt=!S.open.filt;render()}
+ else if(d.act==='sunhear'){D.f='sun';D.seeded=1;D.idx=0;D.built='';D.target=null;location.hash='#discover'}
+ else if(d.act==='sunbrowse'){S.day='sun';render();setTimeout(toSched,60)}
  else if(d.act==='acx'){S.open.ac=!S.open.ac;render()}
  else if(d.act==='navhintgo'){if(navHint.end)navHint.end();if(!e.target.closest('.nhx'))location.hash='#discover'}
  else if(d.act==='coachgo'){uncoach();goPlan();setTimeout(()=>{const c=$('#actcard');if(c){c.scrollIntoView({behavior:reduceMo()?'auto':'smooth',block:'center'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1600)}},120)}
