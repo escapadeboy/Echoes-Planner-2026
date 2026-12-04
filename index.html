@@ -14,6 +14,12 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#082826">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Echoes '26">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -525,6 +531,7 @@ nav.tabs .tic{display:contents}nav.tabs .ti{display:none}nav.tabs .tlab{order:-1
 /* save as image */
 .imgrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}.imgrow .btn{display:inline-flex;align-items:center;gap:8px}.imgrow .ic{width:20px;height:20px}
 .imgprev{display:flex;gap:10px;overflow-x:auto}.imgprev img{height:min(56vh,520px);border-radius:14px;border:1px solid var(--line)}
+.isteps{margin:6px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:16px}.isteps li::marker{color:var(--neon);font-weight:800}
 </style>
 </head>
 <body>
@@ -869,8 +876,8 @@ function vPlan(){
   <button class="lnk" data-act="tosched">+ Add from schedule</button></div>
   ${S.pview==='river'?'<span class="rsub">Your day as a river · tap a set for details</span>':''}
   <div class="pdays">${days}</div>
-  ${S.picks.size?`<div class="imgrow"><button class="btn" data-act="saveimg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Save plan as image</button><span class="small muted">For your photos, works with no signal</span></div>`:''}
-  ${sb&&!G.ident&&!G.nskip?`<div class="nickcard savecard"><p><strong>Save your plan</strong> under a nickname or your Instagram handle with a 4-digit PIN, and open it on any phone or laptop.</p><button class="btn sky" data-act="acctsave">Save my plan</button><button class="lnk" data-act="acctlogin">I already saved one</button><button class="lnk" data-act="nickskip">Not now</button></div>`:''}
+  ${S.picks.size?`<div class="imgrow"><button class="btn" data-act="saveimg"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3v12H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg> Save plan as image</button>${STANDALONE?'':'<button class="btn" data-act="install"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM11 18h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> Add to Home Screen</button>'}</div>`:''}
+  ${sb&&!G.ident?`<div class="nickcard savecard"><p><strong>Save your plan</strong> under a nickname or your Instagram handle with a 4-digit PIN, and open it on any phone or laptop.</p><button class="btn sky" data-act="acctsave">Save my plan</button><button class="lnk" data-act="acctlogin">I already saved one</button></div>`:''}
   ${nC||nT?`<p class="legend small muted">${nC?'<span class="flag bad"><i></i>Clash</span> starts within 30 min of another pick':''}${nT?'<span class="flag tight"><i></i>Tight</span> after the walk you\'d catch under 40 min of the earlier set':''}</p>`:''}
   <details class="more" data-k="more" ${S.open.more?'open':''}><summary>Share, compare or export</summary><div>
    <div class="toolrow" style="margin-top:0"><section class="panel"><h3 class="disp" style="font-size:22px;margin:0 0 6px">Share with friends</h3><p class="small muted">Send the link, and friends see your plan next to theirs. Or send the code to paste under "Compare with a friend".</p><div class="code" id="mycode">${code}</div><div class="row" style="margin-top:10px"><button class="btn pri" data-act="copylink">Copy share link</button><button class="btn share-wa" data-act="sharewa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.3 20.7l4.4-1.1A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.9 7.9c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.3 0 .6.4.7 1 1.4 1.7 1.9.6.4 1 .6 1.3.7.2.1.4 0 .5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.3.4.4 0 .5-.2 1.3-.9 1.7-.6.4-1.5.6-3.2-.1-1.8-.7-3.3-2.2-4.3-3.7-.9-1.4-1-2.6-.6-3.4z" fill="currentColor"/></svg>WhatsApp</button><button class="btn share-ig" data-act="shareig"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg>Instagram</button><button class="btn" data-act="copy">Copy code</button><button class="btn" data-act="ics">Download calendar file</button></div></section>
@@ -915,7 +922,7 @@ const coverBtn=s=>hasPv(s)?`<button class="lcov tile${P.cur===s.i?' on':''}${P.c
 const pvPill=s=>!hasPv(s)?'':`<button class="pvp${P.cur===s.i?' on':''}" data-play="${s.i}" aria-label="${P.cur===s.i&&P.playing?'Pause':'Play'} a preview of ${esc(s.artist)}"><span class="cov nocov">${NOTE}${covImg(s,60)}</span>${P.cur===s.i&&P.playing?ICS:ICP}<span>${P.cur===s.i&&P.playing?'Pause':'Preview'}</span></button>`;
 const pvBtn=s=>!hasPv(s)?'':`<button class="pvb" data-play="${s.i}" aria-label="Play a preview of ${esc(s.artist)}" title="Preview">${P.cur===s.i&&P.playing?ICS:ICP}</button>`;
 const AV={ready:false,map:{}};
-fetch('/api/previews').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.artists){AV.map=d.artists;AV.ready=true;render()}}).catch(()=>{});
+fetch('/api/previews').then(r=>r.ok?r.json():null).then(d=>{if(d&&d.artists){AV.map=d.artists;AV.ready=true;render();setTimeout(keepPlanAudio,3000)}}).catch(()=>{});
 const hasPv=s=>!!AV.map[s.artist];
 const artOfPv=(s,n=60)=>{const r=AV.map[s.artist];return r&&r.art?'/api/art?u='+encodeURIComponent(r.art.replace(/\d+x\d+bb/,n+'x'+n+'bb')):''};
 // every cover starts as the music-note tile; the album art fades in on top only once it has loaded.
@@ -937,7 +944,7 @@ function vizLoop(){cancelAnimationFrame(P.raf);const b=bars();if(!P.playing||RM.
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function audioFor(url){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}const direct=url;url='/api/audio?u='+encodeURIComponent(url);if(!P.a1){P.a1=new Audio();P.a1.crossOrigin='anonymous';P.a2=new Audio();
   [P.a1,P.a2].forEach(a=>{a.addEventListener('ended',()=>{P.playing=false;paintPlayer();refreshPv();vizLoop();discEnded()});a.addEventListener('timeupdate',()=>{const f=$('#pprog');if(f&&a.duration)f.style.width=(a.currentTime/a.duration*100)+'%';discProg(a)})});
-  P.a1.addEventListener('error',()=>{if(P.fake||!P.a1.src)return;P.fake=true;P.a2.src=P.direct||P.a1.src;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{})})}
+  P.a1.addEventListener('error',()=>{if(!navigator.onLine){offMsg();return}if(P.fake||!P.a1.src)return;P.fake=true;P.a2.src=P.direct||P.a1.src;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{})})}
  try{if(!P.ctx&&!IOS){const AC=window.AudioContext||window.webkitAudioContext;if(AC){P.ctx=new AC();const src=P.ctx.createMediaElementSource(P.a1);P.an=P.ctx.createAnalyser();P.an.fftSize=256;src.connect(P.an);P.an.connect(P.ctx.destination)}}if(P.ctx&&P.ctx.state==='suspended')P.ctx.resume()}catch(e){}
  P.fake=false;P.direct=direct;P.a2.pause();P.a1.src=url;return P.a1}
 function stopAudio(){[P.a1,P.a2].forEach(a=>{if(a)a.pause()});P.playing=false;vizLoop()}
@@ -949,10 +956,10 @@ function playSet(i){const s=SETS[i];
  P.res=r;P.state='ok';const a=audioFor(r.previewUrl);
  // play() runs straight from the tap, before anything is awaited, so phones allow it
  const go=a.play();if(P.ctx&&P.ctx.state!=='running')P.ctx.resume().catch(()=>{});
- const direct=()=>{if(P.fake||P.cur!==i)return;P.fake=true;P.a1.pause();P.a2.src=P.direct;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{P.playing=false;paintPlayer();refreshPv();toast('Tap ▶ again to start the preview',0)})};
+ const direct=()=>{if(P.fake||P.cur!==i)return;P.fake=true;P.a1.pause();P.a2.src=P.direct;P.a2.play().then(()=>{P.playing=true;paintPlayer();refreshPv();vizLoop()}).catch(()=>{P.playing=false;paintPlayer();refreshPv();toast(navigator.onLine?'Tap ▶ again to start the preview':'This preview needs signal. Ones in your plan play offline.',0)})};
  P.playing=true;clearTimeout(P.wd);P.wd=setTimeout(()=>{if(P.cur===i&&!P.fake&&P.playing&&a.currentTime<.1)direct()},7000); // still silent after 7s: use Apple's file directly
- Promise.resolve(go).catch(e=>{if(e&&e.name==='NotAllowedError'){P.playing=false;paintPlayer();refreshPv();vizLoop();toast('Tap ▶ again to start the preview',0)}else direct()});
- paintPlayer();refreshPv();vizLoop();mediaMeta(s,r);ensureUser().then(()=>logE('preview',i))}
+ Promise.resolve(go).catch(e=>{if(!navigator.onLine){offMsg();return}if(e&&e.name==='NotAllowedError'){P.playing=false;paintPlayer();refreshPv();vizLoop();toast('Tap ▶ again to start the preview',0)}else direct()});
+ paintPlayer();refreshPv();vizLoop();mediaMeta(s,r);keepAudio(s);ensureUser().then(()=>logE('preview',i))}
 function closePlayer(){stopAudio();P.cur=null;P.res=null;P.sp=false;document.body.classList.remove('playing');paintPlayer();refreshPv()}
 function refreshPv(){try{dSync()}catch(e){}document.querySelectorAll('[data-play]').forEach(b=>{const on=+b.dataset.play===P.cur&&P.playing;b.classList.toggle('on',+b.dataset.play===P.cur);if(b.classList.contains('lcov')){b.classList.toggle('on',+b.dataset.play===P.cur);b.classList.toggle('is-play',on);b.setAttribute('aria-label',(on?'Pause':'Play')+' a preview of '+b.getAttribute('aria-label').replace(/^(Play|Pause) a preview of /,''));return}const im=b.querySelector('.cov');b.innerHTML=(im?im.outerHTML:'')+(on?ICS:ICP)+(b.classList.contains('pvp')?`<span>${on?'Pause':'Preview'}</span>`:'')})}
 function paintPlayer(){const el=$('#player');if(P.cur===null){el.hidden=true;el.innerHTML='';return}const s=SETS[P.cur],a=artOf(s),r=P.res;el.hidden=false;
@@ -1056,6 +1063,28 @@ document.addEventListener('submit',e=>{if(e.target.id!=='ckadd')return;e.prevent
  S.checks._mine=[...mine,{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),t}];render();if(sb&&G.user)pushPlan();const i=$('#ckin');if(i)i.focus()});
 
 const closeSheet=()=>document.body.classList.remove('open');
+
+
+// ===== Add to Home Screen (PWA) =====
+let DEFER=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e});addEventListener('appinstalled',()=>{DEFER=null;toast('Added to your home screen 🎉',0)});
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOSDEV=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+function installApp(){if(DEFER){const d=DEFER;DEFER=null;closeSheet();d.prompt();d.userChoice.then(c=>{if(c.outcome!=='accepted')DEFER=d}).catch(()=>{});return}
+ const share='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="display:inline-block;width:20px;height:20px;vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const steps=IOSDEV?`<ol class="isteps"><li>Tap ${share} <strong>Share</strong> in Safari's toolbar</li><li>Scroll and tap <strong>Add to Home Screen</strong></li><li>Tap <strong>Add</strong></li></ol>
+  ${G.ident?'':`<p class="small muted" style="margin:10px 0 0">On iPhone the home-screen app keeps its own copy, so <strong>save online first</strong>, then log in once inside the app to bring your plan with you.</p>`}`
+  :`<ol class="isteps"><li>Open your browser menu <strong>⋮</strong></li><li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong></li></ol><p class="small muted" style="margin:10px 0 0">On a laptop, look for the install icon at the right of the address bar.</p>`;
+ $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Add to Home Screen</h3>
+  <p class="muted" style="margin:0 0 10px">Open the planner like an app, full screen, even with no signal.</p>${steps}
+  ${IOSDEV&&!G.ident&&sb?'<div class="row" style="margin-top:14px"><button class="btn sky" data-act="nsaveyes">Save online first</button></div>':''}`;
+ $('#toast').style.display='none';document.body.classList.add('open')}
+const offMsg=()=>{P.playing=false;paintPlayer();refreshPv();vizLoop();toast('This preview needs signal. Ones in your plan play offline.',0)};
+// ===== Previews for offline: anything in your plan or already played is kept on the phone =====
+const AUDC='ep26-audio';
+const audKey=s=>{const r=AV.map[s.artist];return r&&r.preview?'/api/audio?u='+encodeURIComponent(r.preview):''};
+function keepAudio(s){try{const k=audKey(s);if(!k||!('caches' in window)||!navigator.onLine)return;caches.open(AUDC).then(c=>c.match(k).then(m=>m||fetch(k).then(r=>{if(r.ok&&r.status===200)return c.put(k,r)}))).catch(()=>{})}catch(e){}}
+function keepPlanAudio(){if(!AV.ready||!navigator.onLine)return;[...S.picks].forEach((i,n)=>setTimeout(()=>keepAudio(SETS[i]),n*400))}
 
 // ===== Discover: swipe through 30-second previews of the whole lineup, Reels-style =====
 const D={built:'',list:[],idx:0,started:false,f:'all',obs:null,t:null,more:null,lastPlayed:-1};
@@ -1217,16 +1246,16 @@ addEventListener('resize',()=>{clearTimeout(fitSets.t);fitSets.t=setTimeout(fitS
 // gentle one-time nudges: save the plan after the 3rd add, start a group after the 5th
 function nudge(){const n=S.picks.size;if(!sb)return;
  const show=(html,sel)=>setTimeout(()=>{if(document.body.classList.contains('open'))return;$('#toast').style.display='none';clearTimeout(toast.h);$('#sheet').innerHTML=html;document.body.classList.add('open');setTimeout(()=>{const b=$('#sheet '+sel);if(b)b.focus()},0)},2000);
- if(n===3&&!G.ident&&!G.nskip&&!load('ep26-nsave',0)){save('ep26-nsave',1);show(`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Nice picks! Save your plan?</h3>
-  <p class="muted" style="margin:0 0 14px">Right now it's only in this browser. Save it under a nickname or your Instagram handle with a 4-digit PIN, and it'll be on your phone tomorrow even if this tab gets cleared.</p>
-  <div class="row"><button class="btn pri" data-act="nsaveyes">Save my plan</button><button class="btn ghost" data-act="close">Not now</button></div>`,'.btn.pri');return}
+ if(n===3&&!load('ep26-nsave',0)&&!(STANDALONE&&G.ident)){save('ep26-nsave',1);show(`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Nice picks! Save your plan?</h3>
+  <p class="muted" style="margin:0 0 14px">${STANDALONE?'Save it online with a nickname and a 4-digit PIN, so it is safe and opens on any device.':'Add the planner to your home screen so it opens like an app, even with no signal. Or save it online to open it on any device.'}</p>
+  <div class="row">${STANDALONE?'':'<button class="btn pri" data-act="install">Add to Home Screen</button>'}${G.ident?'':`<button class="btn ${STANDALONE?'pri':''}" data-act="nsaveyes">Save online</button>`}</div>`,'.btn.pri');return}
  if(n===5&&!G.gid&&!(G.groups&&G.groups.length)&&!load('ep26-ngrp',0)){save('ep26-ngrp',1);show(`<button class="x" data-act="close" aria-label="Close">✕</button><h3 id="sh-t" class="disp">Going with friends?</h3>
   <p class="muted" style="margin:0 0 14px">Start a group and share it on WhatsApp. Everyone adds their own sets, and you'll see who's going where and where to meet.</p>
   <div class="row"><button class="btn sky" data-act="ngrpyes">Start a group</button><button class="btn ghost" data-act="close">Not now</button></div>`,'.btn.sky')}}
 function toggle(i){i=+i;const s=SETS[i];
  if(S.picks.has(i)){S.picks.delete(i);toast('Removed '+s.artist,1);render();pushPlan();ensureUser().then(()=>logE('remove',i));return}
  const c=clashesOf(s);if(c.length){conflict(s,c);return}
- const t=tightOf(s);S.picks.add(i);toast('Added '+s.artist+' · '+(s.day==='sat'?'Sat':'Sun')+' '+fmt(s.start)+(t.length?' · tight with '+t[0].artist:''),1);render();document.querySelectorAll(`[data-tog="${i}"]`).forEach(b=>{b.classList.add('ripple');setTimeout(()=>b.classList.remove('ripple'),800)});pushPlan();ensureUser().then(()=>logE('add',i));nudge()}
+ const t=tightOf(s);S.picks.add(i);toast('Added '+s.artist+' · '+(s.day==='sat'?'Sat':'Sun')+' '+fmt(s.start)+(t.length?' · tight with '+t[0].artist:''),1);render();document.querySelectorAll(`[data-tog="${i}"]`).forEach(b=>{b.classList.add('ripple');setTimeout(()=>b.classList.remove('ripple'),800)});pushPlan();ensureUser().then(()=>logE('add',i));keepAudio(s);nudge()}
 function conflict(s,c){
  const row=o=>`<div style="--c:${STAGES[o.st].c}"><strong>${esc(o.artist)}</strong><br><span class="small muted">${STAGES[o.st].n} · ${fmtS(o.start)}–${fmtS(o.end)} · about ${walk(s.st,o.st)} min walk apart</span></div>`;
  $('#sheet').innerHTML=`<button class="x" data-act="close" aria-label="Close">✕</button><p class="flag bad" style="margin:0"><i></i>Clash</p><h3 id="sh-t" class="disp">${esc(s.artist)} clashes with your plan</h3>
@@ -1237,7 +1266,7 @@ function conflict(s,c){
   <button class="btn" data-cf="both" data-i="${s.i}">Keep both</button><button class="btn ghost" data-act="close">Cancel</button></div>`;
  $('#toast').style.display='none';clearTimeout(toast.h);document.body.classList.add('open');setTimeout(()=>$('#sheet .btn.pri').focus(),0)}
 function resolve(kind,i){const s=SETS[i],c=clashesOf(s);if(kind==='swap')c.forEach(o=>S.picks.delete(o.i));S.picks.add(i);closeSheet();
- toast(kind==='swap'?'Swapped in '+s.artist:'Added '+s.artist+' · clash kept',1);render();pushPlan();ensureUser().then(()=>logE('add',i));nudge()}
+ toast(kind==='swap'?'Swapped in '+s.artist:'Added '+s.artist+' · clash kept',1);render();pushPlan();ensureUser().then(()=>logE('add',i));keepAudio(s);nudge()}
 
 async function ics(){
  const L=[...S.picks].map(i=>SETS[i]);const p=n=>String(n).padStart(2,'0');
@@ -1282,6 +1311,7 @@ document.addEventListener('click',e=>{
  else if(d.act==='gjoin'){withNick(()=>gAction('join'))}
  else if(d.act==='gstart'){withNick(()=>gAction('create'))}
  else if(d.act==='nsaveyes'){acctSheet('save')}
+ else if(d.act==='install'){installApp()}
  else if(d.act==='saveimg'){imgSheet()}else if(d.act==='imgshare'){imgShare()}else if(d.act==='imgdl'){imgDl()}
  else if(d.act==='ngrpyes'){closeSheet();if(location.hash==='#discover'||location.hash==='#info'||location.hash==='#checklist')location.hash='#plan';setTimeout(()=>{const b=document.querySelector('[data-act="gstart"]');if(b){b.scrollIntoView({block:'center',behavior:'smooth'});b.click()}},350)}
  else if(d.act==='gjoinmode'){G.mode='join';G.err='';G.form.code='';render();setTimeout(()=>{const b=document.querySelector('[data-cb="0"]');if(b)b.focus()},30)}
